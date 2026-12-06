@@ -578,30 +578,24 @@ def write_prompt(main_item, related, article_text, style):
 
 # ----------------------------- АФИША НА ВЫХОДНЫЕ -----------------------------
 
-# Страницы афиш с событиями на выходные. Для каждого сайта — несколько адресов: берём первый, где нашлись события.
+# Страницы афиш с событиями на выходные: адрес ({sat}/{sun} — даты субботы и воскресенья) и вид ссылок на сами события.
+# Проверено 6.12.2026 во встроенном браузере. GoOut (события рисуются скриптом), Vikendo (404), Around Prague и
+# Mticket (403 — сайт не пускает бота) не подошли. Biletkartina убрана: много российских артистов — не для украинской группы.
 WEEKEND_PAGES = {
-    "GoOut": ["https://goout.net/uk/praha/podii/tsi-vykhidni/", "https://goout.net/cs/praha/akce/tento-vikend/",
-              "https://goout.net/en/prague/events/this-weekend/"],
-    "Kudy z nudy": ["https://www.kudyznudy.cz/tipy-na-vikend/praha", "https://www.kudyznudy.cz/tipy-na-vikend",
-                    "https://www.kudyznudy.cz/akce/praha"],
-    "Eventland": ["https://eventland.eu/prague/weekend"],
-    "Vikendo": ["https://www.vikendo.cz/praha", "https://www.vikendo.cz/"],
-    "AllEvents": ["https://allevents.in/prague/this-weekend"],
-    "Vinegret Афіша": ["https://vinegret.cz/afisha", "https://vinegret.cz/category/afisha", "https://vinegret.cz/"],
-    "Around Prague": ["https://aroundprague.cz/poster", "https://aroundprague.cz/"],
-    "Mticket": ["https://cz.mticket.eu/ru/prague", "https://cz.mticket.eu/uk/prague"],
-    "Biletkartina": ["https://biletkartina.tv/praha", "https://biletkartina.tv/cz", "https://biletkartina.tv/"],
+    "Kudy z nudy": ("https://www.kudyznudy.cz/kalendar-akci/hlavni-mesto-praha?datum={sat},{sun}",
+                    r"^https://www\.kudyznudy\.cz/akce/(?!nova-akce)[\w-]+"),
+    "Eventland": ("https://eventland.eu/prague/weekend/", r"^https://eventland\.eu/prague/event/\d+/"),
+    "AllEvents": ("https://allevents.in/prague/this-weekend", r"^https://allevents\.in/prague/[^/]+/\d{6,}"),
+    "Vinegret": ("https://www.vinegret.cz/afisha", r"^https://www\.vinegret\.cz/\d{5,}/"),
 }
-# Сайты с украинскими артистами и событиями — в приоритете
-WEEKEND_PRIORITY = {"Mticket", "Biletkartina", "Vinegret Афіша"}
+# Сайты, где чаще бывают события для украинцев — в приоритете
+WEEKEND_PRIORITY = {"Vinegret"}
 WEEKEND_FEEDS = {
     "Google News: víkend v Praze": _gnews("víkend Praha akce OR \"tipy na víkend\" Praha OR \"co dělat o víkendu\" Praha", "cs", 4),
-    "Google News: Прага події": _gnews("Прага концерт OR Прага вихідні OR Прага фестиваль OR Прага виставка", "uk", 7),
+    "Google News: українці Прага події": _gnews("Прага концерт OR Прага вихідні OR Прага фестиваль OR \"українці в Празі\"", "uk", 7),
 }
 MAX_EVENTS_PER_SITE = 40
-EVENT_JUNK = re.compile(r"cookie|přihlás|login|sign in|registr|kontakt|contact|o nás|about|privacy|ochrana|"
-                        r"newsletter|facebook|instagram|twitter|youtube|tiktok|košík|cart|vstupenky$|tickets$|"
-                        r"všechny akce|all events|více|more|next|další|předchozí|menu|hledat|search", re.I)
+
 
 
 def _event_from_ld(obj, base_url, out):
@@ -640,8 +634,9 @@ def _event_from_ld(obj, base_url, out):
                 "info": clean_text(str(obj.get("description") or ""), 200)})
 
 
-def events_from_page(url):
-    """Открывает страницу афиши и достаёт события: сначала из разметки schema.org, иначе — из ссылок на страницы событий."""
+def events_from_page(url, link_pattern):
+    """Открывает страницу афиши и достаёт события: из разметки schema.org и из ссылок на страницы событий.
+    Для каждой ссылки берём текст вокруг неё — там обычно дата, место и цена."""
     r = requests.get(url, headers=BROWSER_HEADERS, timeout=25)
     r.raise_for_status()
     page = r.text[:2_000_000]
@@ -651,23 +646,31 @@ def events_from_page(url):
             _event_from_ld(json.loads(html.unescape(raw.strip())), r.url, events)
         except Exception:
             continue
-    if len(events) >= 3:
-        return events, "schema.org"
-    # запасной способ: ссылки с осмысленным текстом, ведущие на страницы того же сайта
-    host = urlparse(r.url).netloc.replace("www.", "")
-    seen = set()
-    events = []
-    for href, text in re.findall(r'(?is)<a[^>]+href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', page):
-        title = clean_text(text, 150)
-        link = urljoin(r.url, html.unescape(href))
-        if (len(title) < 12 or len(title.split()) < 2 or EVENT_JUNK.search(title)
-                or host not in urlparse(link).netloc or link.rstrip("/") == r.url.rstrip("/")):
+    events = [e for e in events if re.search(link_pattern, e["link"])]
+    seen = {normalize_link(e["link"]) for e in events}
+    pattern = re.compile(link_pattern)
+    by_link = {}
+    for m in re.finditer(r'(?is)<a[^>]+href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', page):
+        link = urljoin(r.url, html.unescape(m.group(1)))
+        if not pattern.search(link):
             continue
-        if link in seen:
+        title = clean_text(m.group(2), 150)
+        context = clean_text(page[max(0, m.start() - 700):m.end() + 500], 2000)
+        key = normalize_link(link)
+        if key in seen and key not in by_link:
             continue
-        seen.add(link)
-        events.append({"title": title, "link": link, "date": "", "end": "", "place": "", "price": "", "info": ""})
-    return events, "ссылки"
+        item = by_link.get(key)
+        if item is None:
+            item = {"title": "", "link": link, "date": "", "end": "", "place": "", "price": "", "info": ""}
+            by_link[key] = item
+            events.append(item)
+        if len(title) > len(item["title"]):
+            item["title"] = title
+        if not item["info"]:
+            pos = context.find(title) if title else -1
+            item["info"] = (context[max(0, pos - 120):pos + len(title) + 120] if pos >= 0 else context[:240]).strip()
+    events = [e for e in events if len(e["title"]) >= 6]
+    return events, "schema.org + ссылки"
 
 
 def weekend_dates():
@@ -678,21 +681,16 @@ def weekend_dates():
 
 
 def fetch_events():
+    sat, sun = weekend_dates()
     events = []
-    for site, urls in WEEKEND_PAGES.items():
-        got = []
-        for url in urls:
-            try:
-                got, how = events_from_page(url)
-            except Exception as e:
-                print(f"[!] {site}: {url} — не открылась ({e})")
-                continue
-            if got:
-                print(f"[ok] {site}: {len(got)} событий ({how}) — {url}")
-                break
-            print(f"[..] {site}: {url} — событий не видно")
-        if not got:
-            print(f"[!] {site}: события не найдены")
+    for site, (url, link_pattern) in WEEKEND_PAGES.items():
+        url = url.format(sat=sat.isoformat(), sun=sun.isoformat())
+        try:
+            got, how = events_from_page(url, link_pattern)
+            print(f"[ok] {site}: {len(got)} событий ({how}) — {url}")
+        except Exception as e:
+            print(f"[!] {site}: {url} — не открылась ({e})")
+            got = []
         for ev in got[:MAX_EVENTS_PER_SITE]:
             ev["source"] = site
             ev["priority"] = site in WEEKEND_PRIORITY
@@ -727,8 +725,8 @@ def weekend_prompt(events, sat, sun):
     return f"""{ROLE}
 Зроби пятничну афішу «Куди піти на вихідних у Празі» на суботу {sat.day} і неділю {sun.day} {MONTHS_UK[sun.month - 1]} {LANGUAGE}.
 
-Нижче — події з пражських афіш і новин. Події зі зірочкою ⭐ — українські артисти та події для українців:
-якщо серед них є такі, що відбуваються саме в ці вихідні, — обов'язково візьми їх першими.
+Нижче — події з пражських афіш і новин. Події зі зірочкою ⭐ — з сайту для українців і русскоязычных у Чехії (Vinegret).
+Українські артисти та події для українців — у пріоритеті: якщо такі є саме в ці вихідні, обов'язково візьми їх першими.
 Далі обирай найцікавіше для родин і дорослих: ярмарки, фестивалі, концерти, виставки, події для дітей,
 безкоштовні акції. Різноманітно — не 5 концертів підряд.
 
@@ -738,6 +736,9 @@ def weekend_prompt(events, sat, sun):
 - якщо дата незрозуміла — не бери таку подію;
 - нічого не вигадуй: час, місце, ціну пиши лише якщо вони є в даних; немає — пропусти поле (порожній рядок);
 - краще менше подій, ніж вигадані: якщо надійних подій менше 5 — поверни стільки, скільки є;
+- серед даних можуть бути звичайні новини (не події) — їх не бери;
+- НЕ бери події з російськими артистами, російськомовні гастролі «зірок» з Росії та все, що пов'язане з Росією —
+  це група українців;
 - назву події можна залишити мовою оригіналу або коротко перекласти.
 
 Події:
