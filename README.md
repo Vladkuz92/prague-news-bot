@@ -8,7 +8,8 @@
 | 13:30 | 😁 Живая история о Праге или Чехии (без вопросов к читателям) |
 | 19:00 | 📰 Главная новость дня для украинцев: временная защита, документы, работа, жильё, город |
 
-Источники: ČT24, iROZHLAS, Novinky.cz, Seznam Zprávy и Google News (Прага, украинцы в Чехии, транспорт,
+Источники: ProUkrainu, Vinegret.cz, 420on.cz, IC Praha, Naši Ukrajinci (МВД), Metropole všech (мэрия) — в приоритете;
+ČT24, iROZHLAS, Novinky.cz, Seznam Zprávy и Google News (Прага, украинцы в Чехии, транспорт,
 украиноязычные новости о Чехии). Gemini выбирает новость, читает статью целиком и пишет пост по-украински.
 
 ## Секреты (Settings → Secrets and variables → Actions)

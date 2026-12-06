@@ -50,7 +50,8 @@ GEMINI_KEY = os.getenv("GEMINI_API_KEY", "")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "")  # можно задать вручную; иначе бот выберет сам
 GEMINI_API = "https://generativelanguage.googleapis.com/v1beta"
 PREFERRED_MODELS = [m.strip() for m in os.getenv("PREFERRED_MODELS", "gemini-3.6-flash").split(",") if m.strip()]
-GEMINI_TIME_BUDGET = 6 * 60  # не дольше 6 минут на один запрос к ИИ
+GEMINI_TIME_BUDGET = 8 * 60  # не дольше 8 минут на один запрос к ИИ
+GEMINI_TIMEOUT = 120         # сколько секунд ждать ответа одной модели (длинный пост пишется долго)
 
 FORCE = os.getenv("FORCE", "false").lower() == "true"     # запуск вручную — постить сразу
 DRY_RUN = os.getenv("DRY_RUN", "false").lower() == "true"  # не отправлять, только показать
@@ -63,13 +64,23 @@ ARTICLE_CHARS = 6000  # сколько текста статьи отдаём И
 PRAGUE_LAT, PRAGUE_LON = 50.0755, 14.4378
 
 
-def _gnews(query, lang="cs"):
+def _gnews(query, lang="cs", days=1):
     region = {"cs": "CZ", "uk": "UA"}[lang]
-    return (f"https://news.google.com/rss/search?q={quote_plus(query + ' when:1d')}"
+    return (f"https://news.google.com/rss/search?q={quote_plus(query + f' when:{days}d')}"
             f"&hl={lang}&gl={region}&ceid={region}:{lang}")
 
 
 FEEDS = {
+    # сайты для украинцев и иностранцев в Чехии (в приоритете при выборе новости)
+    "ProUkrainu": "https://proukrainu.blesk.cz/rss",
+    "Vinegret.cz": "https://vinegret.cz/feed",
+    "420on.cz": "https://420on.cz/feed",
+    "IC Praha": "https://www.icpraha.com/feed/",
+    "Google News: ProUkrainu": _gnews("site:proukrainu.blesk.cz", "uk", 2),
+    "Google News: Vinegret": _gnews("site:vinegret.cz", "uk", 2),
+    "Google News: 420on": _gnews("site:420on.cz", "uk", 2),
+    "Google News: Naši Ukrajinci": _gnews("site:nasiukrajinci.cz", "uk", 7),
+    "Google News: Metropole všech": _gnews("site:metropolevsech.eu", "cs", 7),
     # крупные чешские новостные сайты
     "ČT24": "https://ct24.ceskatelevize.cz/rss/hlavni-zpravy",
     "iROZHLAS": "https://www.irozhlas.cz/rss/irozhlas",
@@ -79,13 +90,20 @@ FEEDS = {
     # Google News: Прага, украинцы в Чехии, транспорт
     "Google News: Praha": _gnews("Praha"),
     "Google News: Ukrajinci v Česku": _gnews(
-        "Ukrajinci OR \"dočasná ochrana\" OR \"uprchlíci z Ukrajiny\" OR \"lex Ukrajina\" "
-        "OR \"humanitární dávka\" OR \"ministerstvo vnitra\" cizinci"),
+        "Ukrajinci OR \"dočasná ochrana\" OR \"uprchlíci z Ukrajiny\" OR \"lex Ukrajina\"", "cs", 3),
     "Google News: doprava Praha": _gnews(
         "DPP OR výluka OR tramvaje OR metro OR \"Lítačka\" Praha"),
     "Google News: Чехія (укр.)": _gnews(
         "Чехія українці OR Прага OR \"тимчасовий захист\" Чехія", "uk"),
 }
+
+# Источники, которые пишут прямо для украинцев — ИИ видит их со звёздочкой ⭐ и выбирает в первую очередь
+PRIORITY_SITES = re.compile(r"proukrainu|vinegret|420on|nasiukrajinci|naši ukrajinci|metropole|"
+                            r"icpraha|ic praha|integrační centrum", re.I)
+# Для страниц со старыми материалами (портал МВД, мэрия) — разрешаем возраст до 7 дней
+SLOW_FEEDS = {"Google News: Naši Ukrajinci": 7 * 24, "Google News: Metropole všech": 7 * 24,
+              "Google News: Ukrajinci v Česku": 3 * 24, "Google News: ProUkrainu": 48,
+              "Google News: Vinegret": 48, "Google News: 420on": 48}
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; PragueNewsBot/1.0)"}
 BROWSER_HEADERS = {
@@ -231,6 +249,7 @@ def fetch_news(feeds=None, max_age_hours=MAX_AGE_HOURS):
     now = dt.datetime.now(dt.timezone.utc)
     items = []
     for source, url in (feeds or FEEDS).items():
+        source_max_age = max(max_age_hours, SLOW_FEEDS.get(source, 0))
         try:
             resp = requests.get(url, headers=HEADERS, timeout=20)
             resp.raise_for_status()
@@ -249,7 +268,7 @@ def fetch_news(feeds=None, max_age_hours=MAX_AGE_HOURS):
             if stamp:
                 published = dt.datetime(*stamp[:6], tzinfo=dt.timezone.utc)
                 age_h = (now - published).total_seconds() / 3600
-                if age_h > max_age_hours or age_h < -2:
+                if age_h > source_max_age or age_h < -2:
                     continue
             else:
                 age_h = None
@@ -264,6 +283,7 @@ def fetch_news(feeds=None, max_age_hours=MAX_AGE_HOURS):
             else:
                 image = image_from_entry(entry)
             items.append({
+                "priority": bool(PRIORITY_SITES.search(real_source + " " + source + " " + link)),
                 "source": real_source,
                 "title": title,
                 "link": link,
@@ -416,7 +436,7 @@ def ask_gemini(prompt, required_field):
                 raise RuntimeError(f"Gemini не ответил вовремя: {last_error}")
             try:
                 r = requests.post(f"{GEMINI_API}/models/{model}:generateContent",
-                                  params={"key": GEMINI_KEY}, json=body, timeout=60)
+                                  params={"key": GEMINI_KEY}, json=body, timeout=GEMINI_TIMEOUT)
                 if r.status_code == 404:
                     models.remove(model)
                     raise LookupError(f"модель {model} недоступна")
@@ -445,7 +465,8 @@ def news_list(items):
     lines = []
     for i, it in enumerate(items):
         age = f"{it['age_h']:.0f} год. тому" if it["age_h"] is not None else "нещодавно"
-        lines.append(f"[{i}] ({it['source']}, {age}) {it['title']} — {it['summary'][:200]}")
+        star = "⭐ " if it.get("priority") else ""
+        lines.append(f"[{i}] {star}({it['source']}, {age}) {it['title']} — {it['summary'][:200]}")
     return "\n".join(lines)
 
 
@@ -470,7 +491,10 @@ PICK_WHAT = {
 def pick_prompt(items, recent_titles, style):
     recent = "\n".join(f"- {t}" for t in recent_titles) or "- (поки нічого)"
     return f"""{ROLE}
-Нижче — свіжі новини з чеських та українських сайтів за останню добу.
+Нижче — свіжі новини з чеських та українських сайтів.
+Новини зі зірочкою ⭐ — з сайтів, що пишуть саме для українців у Чехії (ProUkrainu, Vinegret, 420on,
+портал МВС Naši Ukrajinci, мерія Праги, Інтеграційний центр Праги). Якщо серед них є підходяща свіжа
+новина — обирай її в першу чергу.
 Обери {PICK_WHAT[style]}
 
 Уникай: реклами, результатів спортивних матчів, світських пліток, дрібних кримінальних новин,
@@ -656,7 +680,8 @@ def main():
         if key not in seen and key not in posted_links and it["title"].lower() not in posted_titles:
             seen.add(key)
             items.append(it)
-    items = sorted(items, key=lambda x: x["age_h"] if x["age_h"] is not None else 99)[:MAX_ITEMS_FOR_AI]
+    items = sorted(items, key=lambda x: (not x.get("priority"),
+                                         x["age_h"] if x["age_h"] is not None else 99))[:MAX_ITEMS_FOR_AI]
     if not items:
         print("Новых новостей не нашлось — пропускаем этот раз.")
         return
