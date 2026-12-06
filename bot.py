@@ -776,6 +776,8 @@ def build_weekend(events):
              else f"{sat.day} {MONTHS_UK[sat.month - 1]} – {sun.day} {MONTHS_UK[sun.month - 1]}")
     parts = [f"🎭 <b>Куди піти на вихідних у Празі · {dates}</b>"]
     for n, (e, ev) in enumerate(picked):
+        if "news.google.com" in ev["link"]:
+            ev["link"] = resolve_google_link(ev["link"])
         link = html.escape(ev["link"], quote=True)
         head = f'{NUM_EMOJI[n]} {esc(e.get("emoji"))} <b><a href="{link}">{esc(e.get("title"))}</a></b>'
         details = " · ".join(esc(e.get(k)) for k in ("when", "where", "price") if str(e.get(k) or "").strip())
