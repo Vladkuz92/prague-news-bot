@@ -73,8 +73,6 @@ def _gnews(query, lang="cs", days=1):
 FEEDS = {
     # сайты для украинцев и иностранцев в Чехии (в приоритете при выборе новости)
     "ProUkrainu": "https://proukrainu.blesk.cz/rss",
-    "Vinegret.cz": "https://vinegret.cz/feed",
-    "420on.cz": "https://420on.cz/feed",
     "IC Praha": "https://www.icpraha.com/feed/",
     "Google News: ProUkrainu": _gnews("site:proukrainu.blesk.cz", "uk", 2),
     "Google News: Vinegret": _gnews("site:vinegret.cz", "uk", 2),
