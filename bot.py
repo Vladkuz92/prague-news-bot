@@ -21,7 +21,7 @@ import os
 import re
 import sys
 import time
-from urllib.parse import quote_plus
+from urllib.parse import quote_plus, urljoin, urlparse
 from zoneinfo import ZoneInfo
 
 import feedparser
@@ -40,7 +40,10 @@ def _times(name, default):
 MORNING_TIMES = _times("MORNING_TIMES", "8:30")
 LIVELY_TIMES = _times("LIVELY_TIMES", "13:30")
 NEWS_TIMES = _times("NEWS_TIMES", "19:00")
-MANUAL_STYLE = os.getenv("POST_STYLE", "news")  # для ручного запуска: morning, lively или news
+WEEKEND_TIMES = _times("WEEKEND_TIMES", "17:00")  # афиша «Куди піти на вихідних» — только по пятницам
+WEEKEND_WEEKDAY = 4  # пятница (понедельник = 0)
+STYLES = ("morning", "lively", "news", "weekend", "weekend_check")
+MANUAL_STYLE = os.getenv("POST_STYLE", "news")  # для ручного запуска: morning, lively, news, weekend, weekend_check
 SLOT_WINDOW_MIN = 55  # GitHub иногда запускает с опозданием — допускаем до 55 минут
 LANGUAGE = os.getenv("POST_LANGUAGE", "українською мовою")
 
@@ -153,11 +156,14 @@ def current_slot():
     Если подходят несколько слотов, берётся самый поздний."""
     now = dt.datetime.now(TIMEZONE)
     if FORCE:
-        style = MANUAL_STYLE if MANUAL_STYLE in ("morning", "lively", "news") else "news"
+        style = MANUAL_STYLE if MANUAL_STYLE in STYLES else "news"
         return now.strftime("%Y-%m-%d %H:%M manual"), style
     minutes_now = now.hour * 60 + now.minute
     best = None
-    for times, style in ((MORNING_TIMES, "morning"), (LIVELY_TIMES, "lively"), (NEWS_TIMES, "news")):
+    plan = [(MORNING_TIMES, "morning"), (LIVELY_TIMES, "lively"), (NEWS_TIMES, "news")]
+    if now.weekday() == WEEKEND_WEEKDAY:
+        plan.append((WEEKEND_TIMES, "weekend"))
+    for times, style in plan:
         for t in times:
             h, m = (int(x) for x in t.split(":"))
             start = h * 60 + m
@@ -570,6 +576,217 @@ def write_prompt(main_item, related, article_text, style):
 {task}"""
 
 
+# ----------------------------- АФИША НА ВЫХОДНЫЕ -----------------------------
+
+# Страницы афиш с событиями на выходные. Для каждого сайта — несколько адресов: берём первый, где нашлись события.
+WEEKEND_PAGES = {
+    "GoOut": ["https://goout.net/uk/praha/podii/tsi-vykhidni/", "https://goout.net/cs/praha/akce/tento-vikend/",
+              "https://goout.net/en/prague/events/this-weekend/"],
+    "Kudy z nudy": ["https://www.kudyznudy.cz/tipy-na-vikend/praha", "https://www.kudyznudy.cz/tipy-na-vikend",
+                    "https://www.kudyznudy.cz/akce/praha"],
+    "Eventland": ["https://eventland.eu/prague/weekend"],
+    "Vikendo": ["https://www.vikendo.cz/praha", "https://www.vikendo.cz/"],
+    "AllEvents": ["https://allevents.in/prague/this-weekend"],
+    "Vinegret Афіша": ["https://vinegret.cz/afisha", "https://vinegret.cz/category/afisha", "https://vinegret.cz/"],
+    "Around Prague": ["https://aroundprague.cz/poster", "https://aroundprague.cz/"],
+    "Mticket": ["https://cz.mticket.eu/ru/prague", "https://cz.mticket.eu/uk/prague"],
+    "Biletkartina": ["https://biletkartina.tv/praha", "https://biletkartina.tv/cz", "https://biletkartina.tv/"],
+}
+# Сайты с украинскими артистами и событиями — в приоритете
+WEEKEND_PRIORITY = {"Mticket", "Biletkartina", "Vinegret Афіша"}
+WEEKEND_FEEDS = {
+    "Google News: víkend v Praze": _gnews("víkend Praha akce OR \"tipy na víkend\" Praha OR \"co dělat o víkendu\" Praha", "cs", 4),
+    "Google News: Прага події": _gnews("Прага концерт OR Прага вихідні OR Прага фестиваль OR Прага виставка", "uk", 7),
+}
+MAX_EVENTS_PER_SITE = 40
+EVENT_JUNK = re.compile(r"cookie|přihlás|login|sign in|registr|kontakt|contact|o nás|about|privacy|ochrana|"
+                        r"newsletter|facebook|instagram|twitter|youtube|tiktok|košík|cart|vstupenky$|tickets$|"
+                        r"všechny akce|all events|více|more|next|další|předchozí|menu|hledat|search", re.I)
+
+
+def _event_from_ld(obj, base_url, out):
+    """Ищет события в разметке schema.org (её используют многие афиши)."""
+    if isinstance(obj, list):
+        for o in obj:
+            _event_from_ld(o, base_url, out)
+        return
+    if not isinstance(obj, dict):
+        return
+    for key in ("@graph", "itemListElement", "item", "subEvent"):
+        if key in obj:
+            _event_from_ld(obj[key], base_url, out)
+    kind = obj.get("@type")
+    kinds = kind if isinstance(kind, list) else [kind]
+    if not any(isinstance(k, str) and k.endswith("Event") for k in kinds):
+        return
+    name = clean_text(str(obj.get("name") or ""), 150)
+    if not name:
+        return
+    loc = obj.get("location") or {}
+    if isinstance(loc, list):
+        loc = loc[0] if loc else {}
+    place = clean_text(str(loc.get("name") or "") if isinstance(loc, dict) else str(loc), 80)
+    offers = obj.get("offers") or {}
+    if isinstance(offers, list):
+        offers = offers[0] if offers else {}
+    price = ""
+    if isinstance(offers, dict) and (offers.get("price") or offers.get("lowPrice")):
+        price = f"{offers.get('price') or offers.get('lowPrice')} {offers.get('priceCurrency') or ''}".strip()
+    url = obj.get("url") or base_url
+    if isinstance(url, list):
+        url = url[0]
+    out.append({"title": name, "link": urljoin(base_url, str(url)), "date": str(obj.get("startDate") or "")[:16],
+                "end": str(obj.get("endDate") or "")[:16], "place": place, "price": price,
+                "info": clean_text(str(obj.get("description") or ""), 200)})
+
+
+def events_from_page(url):
+    """Открывает страницу афиши и достаёт события: сначала из разметки schema.org, иначе — из ссылок на страницы событий."""
+    r = requests.get(url, headers=BROWSER_HEADERS, timeout=25)
+    r.raise_for_status()
+    page = r.text[:2_000_000]
+    events = []
+    for raw in re.findall(r'(?is)<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page):
+        try:
+            _event_from_ld(json.loads(html.unescape(raw.strip())), r.url, events)
+        except Exception:
+            continue
+    if len(events) >= 3:
+        return events, "schema.org"
+    # запасной способ: ссылки с осмысленным текстом, ведущие на страницы того же сайта
+    host = urlparse(r.url).netloc.replace("www.", "")
+    seen = set()
+    events = []
+    for href, text in re.findall(r'(?is)<a[^>]+href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', page):
+        title = clean_text(text, 150)
+        link = urljoin(r.url, html.unescape(href))
+        if (len(title) < 12 or len(title.split()) < 2 or EVENT_JUNK.search(title)
+                or host not in urlparse(link).netloc or link.rstrip("/") == r.url.rstrip("/")):
+            continue
+        if link in seen:
+            continue
+        seen.add(link)
+        events.append({"title": title, "link": link, "date": "", "end": "", "place": "", "price": "", "info": ""})
+    return events, "ссылки"
+
+
+def weekend_dates():
+    """Ближайшие суббота и воскресенье."""
+    today = dt.datetime.now(TIMEZONE).date()
+    saturday = today + dt.timedelta(days=(5 - today.weekday()) % 7)
+    return saturday, saturday + dt.timedelta(days=1)
+
+
+def fetch_events():
+    events = []
+    for site, urls in WEEKEND_PAGES.items():
+        got = []
+        for url in urls:
+            try:
+                got, how = events_from_page(url)
+            except Exception as e:
+                print(f"[!] {site}: {url} — не открылась ({e})")
+                continue
+            if got:
+                print(f"[ok] {site}: {len(got)} событий ({how}) — {url}")
+                break
+            print(f"[..] {site}: {url} — событий не видно")
+        if not got:
+            print(f"[!] {site}: события не найдены")
+        for ev in got[:MAX_EVENTS_PER_SITE]:
+            ev["source"] = site
+            ev["priority"] = site in WEEKEND_PRIORITY
+            events.append(ev)
+    for it in fetch_news(WEEKEND_FEEDS):
+        events.append({"title": it["title"], "link": it["link"], "date": "", "end": "", "place": "", "price": "",
+                       "info": it["summary"] if it["summary"] != it["title"] else "", "source": it["source"],
+                       "priority": False})
+    seen, unique = set(), []
+    for ev in events:
+        key = normalize_link(ev["link"])
+        if key not in seen:
+            seen.add(key)
+            unique.append(ev)
+    return unique
+
+
+def events_list(events):
+    lines = []
+    for i, ev in enumerate(events):
+        star = "⭐ " if ev.get("priority") else ""
+        extra = " · ".join(x for x in (
+            f"дата: {ev['date']}" + (f" – {ev['end']}" if ev.get("end") else "") if ev.get("date") else "",
+            f"місце: {ev['place']}" if ev.get("place") else "",
+            f"ціна: {ev['price']}" if ev.get("price") else "",
+            ev.get("info", "")) if x)
+        lines.append(f"[{i}] {star}({ev['source']}) {ev['title']}" + (f" — {extra}" if extra else ""))
+    return "\n".join(lines)
+
+
+def weekend_prompt(events, sat, sun):
+    return f"""{ROLE}
+Зроби пятничну афішу «Куди піти на вихідних у Празі» на суботу {sat.day} і неділю {sun.day} {MONTHS_UK[sun.month - 1]} {LANGUAGE}.
+
+Нижче — події з пражських афіш і новин. Події зі зірочкою ⭐ — українські артисти та події для українців:
+якщо серед них є такі, що відбуваються саме в ці вихідні, — обов'язково візьми їх першими.
+Далі обирай найцікавіше для родин і дорослих: ярмарки, фестивалі, концерти, виставки, події для дітей,
+безкоштовні акції. Різноманітно — не 5 концертів підряд.
+
+ДУЖЕ ВАЖЛИВО:
+- обирай лише події, які ТОЧНО відбуваються в суботу {sat.isoformat()} або неділю {sun.isoformat()}
+  (або тривають у ці дні) і точно в Празі — це має випливати з даних нижче (дата, назва, опис);
+- якщо дата незрозуміла — не бери таку подію;
+- нічого не вигадуй: час, місце, ціну пиши лише якщо вони є в даних; немає — пропусти поле (порожній рядок);
+- краще менше подій, ніж вигадані: якщо надійних подій менше 5 — поверни стільки, скільки є;
+- назву події можна залишити мовою оригіналу або коротко перекласти.
+
+Події:
+{events_list(events)}
+
+Поверни ТІЛЬКИ JSON:
+{{
+  "events": [
+    {{"index": <номер події зі списку>, "emoji": "<одне емодзі>", "title": "<назва, до 70 символів>",
+      "when": "<день і час, напр. «сб 19:00» або «сб–нд», або порожньо>", "where": "<місце або порожньо>",
+      "price": "<ціна, «вхід вільний» або порожньо>", "about": "<одне коротке речення, чим цікаво>"}}
+  ],
+  "outro": "<коротке побажання гарних вихідних>"
+}}"""
+
+
+NUM_EMOJI = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣"]
+
+
+def build_weekend(events):
+    sat, sun = weekend_dates()
+    esc = lambda x: html.escape(str(x or "").strip())
+    answer = ask_gemini(weekend_prompt(events, sat, sun), "events")
+    picked, used = [], set()
+    for e in answer.get("events") or []:
+        i = e.get("index")
+        if isinstance(i, int) and 0 <= i < len(events) and i not in used and str(e.get("title") or "").strip():
+            used.add(i)
+            picked.append((e, events[i]))
+        if len(picked) == 5:
+            break
+    if not picked:
+        return "", []
+    dates = (f"{sat.day}–{sun.day} {MONTHS_UK[sun.month - 1]}" if sat.month == sun.month
+             else f"{sat.day} {MONTHS_UK[sat.month - 1]} – {sun.day} {MONTHS_UK[sun.month - 1]}")
+    parts = [f"🎭 <b>Куди піти на вихідних у Празі · {dates}</b>"]
+    for n, (e, ev) in enumerate(picked):
+        link = html.escape(ev["link"], quote=True)
+        head = f'{NUM_EMOJI[n]} {esc(e.get("emoji"))} <b><a href="{link}">{esc(e.get("title"))}</a></b>'
+        details = " · ".join(esc(e.get(k)) for k in ("when", "where", "price") if str(e.get(k) or "").strip())
+        block = head + (f"\n🕒 {details}" if details else "")
+        if str(e.get("about") or "").strip():
+            block += f"\n{esc(e.get('about'))}"
+        parts.append(block)
+    parts.append(esc(answer.get("outro") or "Гарних вихідних! ☀️"))
+    parts.append(esc(tag_line(["#Події", "#Афіша"])))
+    return "\n\n".join(parts), [ev for _, ev in picked]
+
+
 # ----------------------------- TELEGRAM -----------------------------
 
 GROUP_TAG = os.getenv("GROUP_HASHTAG", "#НовиниПраги")
@@ -644,7 +861,8 @@ def publish(text, image):
 # ----------------------------- ГЛАВНОЕ -----------------------------
 
 STYLE_NAMES = {"morning": "утро: погода + полезная новость", "lively": "живой короткий",
-               "news": "главная новость дня"}
+               "news": "главная новость дня", "weekend": "афиша на выходные",
+               "weekend_check": "проверка источников афиши (без ИИ и без поста)"}
 
 
 def main():
@@ -658,10 +876,46 @@ def main():
         print(f"В слоте {slot} пост уже был — выходим.")
         return
 
+    # ---- проверка источников афиши: только лог, без ИИ и без поста ----
+    if style == "weekend_check":
+        events = fetch_events()
+        print(f"\nВсего событий: {len(events)}. Примеры:")
+        by_site = {}
+        for ev in events:
+            by_site.setdefault(ev["source"], []).append(ev)
+        for site, evs in by_site.items():
+            print(f"\n== {site}: {len(evs)}")
+            for ev in evs[:5]:
+                print(f"   - {ev['title']} | {ev['date']} | {ev['place']} | {ev['link']}")
+        return
+
     if not DRY_RUN and (not TELEGRAM_TOKEN or not TELEGRAM_CHAT):
         sys.exit("Не заданы TELEGRAM_BOT_TOKEN или TELEGRAM_CHAT")
     if not GEMINI_KEY:
         sys.exit("Не задан GEMINI_API_KEY")
+
+    # ---- афиша на выходные ----
+    if style == "weekend":
+        events = fetch_events()
+        if not events:
+            print("Событий не нашлось — пропускаем.")
+            return
+        try:
+            text, picked = build_weekend(events)
+        except Exception as e:
+            print(f"[!] ИИ не ответил, афишу пропускаем: {e}")
+            return
+        if not text:
+            print("[!] ИИ не выбрал ни одного события — пропускаем.")
+            return
+        if not publish(text, ""):
+            return
+        today = dt.datetime.now(TIMEZONE).strftime("%Y-%m-%d")
+        for ev in picked:
+            state["posted"].append({"date": today, "link": ev["link"], "headline": "", "source_title": ev["title"]})
+        state["slots"].append(slot)
+        save_state(state)
+        return
 
     weather = ""
     if style == "morning":
