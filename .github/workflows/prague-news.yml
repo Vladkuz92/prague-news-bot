@@ -1,0 +1,61 @@
+name: Prague news to Telegram group
+
+on:
+  schedule:
+    # Время в UTC. Бот сам проверяет пражское время и постит только в нужные слоты:
+    # ☀️ 8:30 утро (погода + полезная новость) · 😁 13:30 живой пост · 📰 19:00 главная новость.
+    # Два запуска на каждый слот — чтобы работало и зимой, и летом (переход на летнее время).
+    - cron: "33 6,7,11,12 * * *"
+    - cron: "3 17,18 * * *"
+  workflow_dispatch:   # кнопка «Run workflow» — опубликовать пост прямо сейчас
+    inputs:
+      style:
+        description: "Вид поста"
+        type: choice
+        options: [news, morning, lively]
+        default: news
+      dry_run:
+        description: "Пробный запуск: показать пост в логе, в группу НЕ публиковать"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prague-news
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Установить библиотеки
+        run: pip install -r requirements.txt
+
+      - name: Собрать новости и опубликовать
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT: ${{ secrets.TELEGRAM_CHAT }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+          PYTHONUNBUFFERED: "1"
+          POST_STYLE: ${{ inputs.style || 'news' }}
+        run: python bot.py
+
+      - name: Запомнить опубликованные новости
+        run: |
+          if [[ -n "$(git status --porcelain posted.json)" ]]; then
+            git config user.name "prague-news-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add posted.json
+            git commit -m "Опубликована новость"
+            git push
+          fi

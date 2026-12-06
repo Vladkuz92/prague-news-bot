@@ -1,0 +1,708 @@
+"""
+Новостной бот для Telegram-группы украинцев в Праге.
+
+Расписание (по Праге/Берлину — один часовой пояс):
+  ☀️ 8:30   — утренний пост: точная погода на день (Open-Meteo) + одна полезная новость
+  😁 13:30  — короткий живой пост о Праге или Чехии
+  📰 19:00  — главная новость дня для украинцев: законы, временная защита, работа, жильё, город
+
+Как работает пост:
+  1. Собирает свежие новости (последние 24 часа) из чешских сайтов и Google News (чешский и украинский).
+  2. Gemini выбирает ОДНУ новость, самую важную/интересную для украинцев в Праге, которой ещё не было.
+  3. Бот открывает саму статью и даёт Gemini её полный текст — так меньше неточностей.
+  4. Gemini пишет пост на украинском (переводит и пересказывает); бот публикует его с картинкой
+     из статьи и запоминает в posted.json, чтобы не повторяться.
+"""
+
+import datetime as dt
+import html
+import json
+import os
+import re
+import sys
+import time
+from urllib.parse import quote_plus
+from zoneinfo import ZoneInfo
+
+import feedparser
+import requests
+
+# ----------------------------- НАСТРОЙКИ -----------------------------
+
+TIMEZONE = ZoneInfo(os.getenv("TIMEZONE", "Europe/Prague"))
+
+
+def _times(name, default):
+    return [t.strip() for t in os.getenv(name, default).split(",") if t.strip()]
+
+
+# Время постов (по Праге), формат ЧЧ:ММ через запятую.
+MORNING_TIMES = _times("MORNING_TIMES", "8:30")
+LIVELY_TIMES = _times("LIVELY_TIMES", "13:30")
+NEWS_TIMES = _times("NEWS_TIMES", "19:00")
+MANUAL_STYLE = os.getenv("POST_STYLE", "news")  # для ручного запуска: morning, lively или news
+SLOT_WINDOW_MIN = 55  # GitHub иногда запускает с опозданием — допускаем до 55 минут
+LANGUAGE = os.getenv("POST_LANGUAGE", "українською мовою")
+
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
+TELEGRAM_CHAT = os.getenv("TELEGRAM_CHAT", "")  # @адрес_группы или числовой ID (-100…)
+GEMINI_KEY = os.getenv("GEMINI_API_KEY", "")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "")  # можно задать вручную; иначе бот выберет сам
+GEMINI_API = "https://generativelanguage.googleapis.com/v1beta"
+PREFERRED_MODELS = [m.strip() for m in os.getenv("PREFERRED_MODELS", "gemini-3.6-flash").split(",") if m.strip()]
+GEMINI_TIME_BUDGET = 6 * 60  # не дольше 6 минут на один запрос к ИИ
+
+FORCE = os.getenv("FORCE", "false").lower() == "true"     # запуск вручную — постить сразу
+DRY_RUN = os.getenv("DRY_RUN", "false").lower() == "true"  # не отправлять, только показать
+
+STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "posted.json")
+MAX_AGE_HOURS = 24
+MAX_ITEMS_FOR_AI = 90
+ARTICLE_CHARS = 6000  # сколько текста статьи отдаём ИИ
+
+PRAGUE_LAT, PRAGUE_LON = 50.0755, 14.4378
+
+
+def _gnews(query, lang="cs"):
+    region = {"cs": "CZ", "uk": "UA"}[lang]
+    return (f"https://news.google.com/rss/search?q={quote_plus(query + ' when:1d')}"
+            f"&hl={lang}&gl={region}&ceid={region}:{lang}")
+
+
+FEEDS = {
+    # крупные чешские новостные сайты
+    "ČT24": "https://ct24.ceskatelevize.cz/rss/hlavni-zpravy",
+    "iROZHLAS": "https://www.irozhlas.cz/rss/irozhlas",
+    "iROZHLAS Domov": "https://www.irozhlas.cz/rss/irozhlas/section/zpravy-domov",
+    "Novinky.cz": "https://www.novinky.cz/rss",
+    "Seznam Zprávy": "https://www.seznamzpravy.cz/rss",
+    # Google News: Прага, украинцы в Чехии, транспорт
+    "Google News: Praha": _gnews("Praha"),
+    "Google News: Ukrajinci v Česku": _gnews(
+        "Ukrajinci OR \"dočasná ochrana\" OR \"uprchlíci z Ukrajiny\" OR \"lex Ukrajina\" "
+        "OR \"humanitární dávka\" OR \"ministerstvo vnitra\" cizinci"),
+    "Google News: doprava Praha": _gnews(
+        "DPP OR výluka OR tramvaje OR metro OR \"Lítačka\" Praha"),
+    "Google News: Чехія (укр.)": _gnews(
+        "Чехія українці OR Прага OR \"тимчасовий захист\" Чехія", "uk"),
+}
+
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; PragueNewsBot/1.0)"}
+BROWSER_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                  "(KHTML, like Gecko) Chrome/140.0 Safari/537.36",
+    "Accept-Language": "cs-CZ,cs;q=0.9,uk;q=0.8,en;q=0.7",
+}
+
+MONTHS_UK = ["січня", "лютого", "березня", "квітня", "травня", "червня",
+             "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"]
+
+# Коды погоды Open-Meteo (WMO) → описание
+WEATHER_UK = {
+    0: ("ясно", "☀️"), 1: ("переважно ясно", "🌤"), 2: ("мінлива хмарність", "⛅️"), 3: ("хмарно", "☁️"),
+    45: ("туман", "🌫"), 48: ("туман з інеєм", "🌫"),
+    51: ("легка мряка", "🌦"), 53: ("мряка", "🌦"), 55: ("сильна мряка", "🌧"),
+    56: ("крижана мряка", "🧊"), 57: ("сильна крижана мряка", "🧊"),
+    61: ("невеликий дощ", "🌦"), 63: ("дощ", "🌧"), 65: ("сильний дощ", "🌧"),
+    66: ("крижаний дощ", "🧊"), 67: ("сильний крижаний дощ", "🧊"),
+    71: ("невеликий сніг", "🌨"), 73: ("сніг", "🌨"), 75: ("сильний снігопад", "❄️"), 77: ("снігова крупа", "🌨"),
+    80: ("короткочасний дощ", "🌦"), 81: ("злива", "🌧"), 82: ("сильна злива", "⛈"),
+    85: ("снігопад", "🌨"), 86: ("сильний снігопад", "❄️"),
+    95: ("гроза", "⛈"), 96: ("гроза з градом", "⛈"), 99: ("сильна гроза з градом", "⛈"),
+}
+
+
+# ----------------------------- СОСТОЯНИЕ -----------------------------
+
+def load_state():
+    try:
+        with open(STATE_FILE, encoding="utf-8") as f:
+            state = json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        state = {}
+    state.setdefault("posted", [])
+    state.setdefault("slots", [])
+    return state
+
+
+def save_state(state):
+    state["posted"] = state["posted"][-400:]
+    state["slots"] = state["slots"][-60:]
+    with open(STATE_FILE, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=2)
+
+
+def current_slot():
+    """Возвращает (метка слота, вид поста) или (None, None), если сейчас не время поста.
+    Если подходят несколько слотов, берётся самый поздний."""
+    now = dt.datetime.now(TIMEZONE)
+    if FORCE:
+        style = MANUAL_STYLE if MANUAL_STYLE in ("morning", "lively", "news") else "news"
+        return now.strftime("%Y-%m-%d %H:%M manual"), style
+    minutes_now = now.hour * 60 + now.minute
+    best = None
+    for times, style in ((MORNING_TIMES, "morning"), (LIVELY_TIMES, "lively"), (NEWS_TIMES, "news")):
+        for t in times:
+            h, m = (int(x) for x in t.split(":"))
+            start = h * 60 + m
+            if start <= minutes_now < start + SLOT_WINDOW_MIN and (best is None or start > best[0]):
+                best = (start, now.strftime("%Y-%m-%d ") + f"{h:02d}:{m:02d}", style)
+    return (best[1], best[2]) if best else (None, None)
+
+
+# ----------------------------- НОВОСТИ -----------------------------
+
+def clean_text(raw, limit=300):
+    text = re.sub(r"<[^>]+>", " ", raw or "")
+    text = html.unescape(text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text[:limit]
+
+
+IMG_RE = re.compile(r"<img[^>]+src=[\"']([^\"']+)", re.I)
+
+
+def image_from_entry(entry):
+    """Ищет картинку новости прямо в RSS."""
+    for key in ("media_content", "media_thumbnail"):
+        for media in entry.get(key) or []:
+            url = media.get("url", "")
+            if url.startswith("http") and media.get("medium", "image") == "image":
+                return url
+    for enc in entry.get("enclosures") or []:
+        if str(enc.get("type", "")).startswith("image") and enc.get("href", "").startswith("http"):
+            return enc["href"]
+    raw = " ".join([entry.get("summary") or ""] + [c.get("value", "") for c in entry.get("content") or []])
+    found = IMG_RE.search(raw)
+    return html.unescape(found.group(1)) if found and found.group(1).startswith("http") else ""
+
+
+def decode_google_link(url):
+    """Раскрывает ссылку Google News (news.google.com/rss/articles/…) в настоящий адрес статьи."""
+    found = re.search(r"/articles/([^/?#]+)", url)
+    if not found:
+        return ""
+    gid = found.group(1)
+    for page_url in (f"https://news.google.com/articles/{gid}", f"https://news.google.com/rss/articles/{gid}"):
+        try:
+            page = requests.get(page_url, headers=BROWSER_HEADERS, timeout=20).text
+            sig = re.search(r'data-n-a-sg="([^"]+)"', page)
+            ts = re.search(r'data-n-a-ts="([^"]+)"', page)
+            if not sig or not ts:
+                continue
+            inner = ('["garturlreq",[["X","X",["X","X"],null,null,1,1,"US:en",null,1,null,null,null,null,null,0,1],'
+                     f'"X","X",1,[1,1,1],1,1,null,0,0,null,0],"{gid}",{ts.group(1)},"{sig.group(1)}"]')
+            r = requests.post("https://news.google.com/_/DotsSplashUi/data/batchexecute",
+                              headers={**BROWSER_HEADERS,
+                                       "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
+                              data={"f.req": json.dumps([[["Fbv4je", inner]]])}, timeout=20)
+            r.raise_for_status()
+            chunk = r.text.split("\n\n", 1)[1]
+            data = json.loads(chunk)
+            real = json.loads(data[0][2])[1]
+            if isinstance(real, str) and real.startswith("http") and "news.google.com" not in real:
+                return real
+        except Exception as e:
+            print(f"[!] Не удалось раскрыть ссылку Google News ({page_url[:40]}…): {e}")
+    return ""
+
+
+def resolve_google_link(url):
+    """Google News даёт ссылку-переадресацию — пробуем узнать настоящий адрес статьи."""
+    if "news.google.com" not in url:
+        return url
+    real = decode_google_link(url)
+    if real:
+        return real
+    try:
+        r = requests.get(url, headers=BROWSER_HEADERS, timeout=20, allow_redirects=True)
+        if "news.google.com" not in r.url:
+            return r.url
+        for pattern in (r'data-n-au="(https?://[^"]+)"', r'<a[^>]+href="(https?://(?!news\.google|www\.google)[^"]+)"'):
+            found = re.search(pattern, r.text)
+            if found:
+                return html.unescape(found.group(1))
+    except Exception as e:
+        print(f"[!] Не удалось раскрыть ссылку Google News: {e}")
+    return url
+
+
+def fetch_news(feeds=None, max_age_hours=MAX_AGE_HOURS):
+    now = dt.datetime.now(dt.timezone.utc)
+    items = []
+    for source, url in (feeds or FEEDS).items():
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=20)
+            resp.raise_for_status()
+            feed = feedparser.parse(resp.content)
+        except Exception as e:  # один сломанный сайт не должен ломать всё
+            print(f"[!] {source}: не удалось загрузить ({e})")
+            continue
+
+        count = 0
+        for entry in feed.entries[:40]:
+            title = clean_text(entry.get("title"), 200)
+            link = entry.get("link", "").strip()
+            if not title or not link:
+                continue
+            stamp = entry.get("published_parsed") or entry.get("updated_parsed")
+            if stamp:
+                published = dt.datetime(*stamp[:6], tzinfo=dt.timezone.utc)
+                age_h = (now - published).total_seconds() / 3600
+                if age_h > max_age_hours or age_h < -2:
+                    continue
+            else:
+                age_h = None
+            content = " ".join(c.get("value", "") for c in entry.get("content") or [])
+            summary = clean_text(entry.get("summary") or entry.get("description"))
+            real_source = source
+            if "news.google.com" in url:
+                src_tag = entry.get("source") or {}
+                real_source = src_tag.get("title") or source
+                summary = title  # у Google News описание — это просто заголовок
+                image = ""       # картинка в ленте Google — это значок Google, берём из самой статьи
+            else:
+                image = image_from_entry(entry)
+            items.append({
+                "source": real_source,
+                "title": title,
+                "link": link,
+                "summary": summary,
+                "rss_text": clean_text(content or entry.get("summary") or "", ARTICLE_CHARS),
+                "image": image,
+                "age_h": age_h,
+            })
+            count += 1
+        print(f"[ok] {source}: {count} свежих новостей")
+    return items
+
+
+def normalize_link(link):
+    return link.split("?")[0].rstrip("/").lower()
+
+
+def load_article(url):
+    """Открывает статью: возвращает (полный текст, картинка og:image)."""
+    try:
+        r = requests.get(url, headers=BROWSER_HEADERS, timeout=20)
+        r.raise_for_status()
+        page = r.text[:800000]
+    except Exception as e:
+        print(f"[!] Не удалось открыть статью: {e}")
+        return "", ""
+
+    image = ""
+    for prop in ("og:image", "twitter:image"):
+        for pattern in (rf'<meta[^>]+(?:property|name)=["\']{prop}["\'][^>]+content=["\']([^"\']+)',
+                        rf'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']{prop}["\']'):
+            found = re.search(pattern, page, re.I)
+            if found and found.group(1).startswith("http"):
+                image = html.unescape(found.group(1))
+                break
+        if image:
+            break
+
+    body = re.sub(r"(?is)<(script|style|noscript|nav|header|footer|aside|form)[^>]*>.*?</\1>", " ", page)
+    article = re.search(r"(?is)<article[^>]*>(.*?)</article>", body)
+    if article:
+        body = article.group(1)
+    paragraphs = [clean_text(p, 2000) for p in re.findall(r"(?is)<p[^>]*>(.*?)</p>", body)]
+    paragraphs = [p for p in paragraphs if len(p) > 40]
+    text = "\n".join(paragraphs)[:ARTICLE_CHARS]
+    return text, image
+
+
+# ----------------------------- ПОГОДА -----------------------------
+
+def get_weather():
+    """Точная погода на сегодня в Праге (Open-Meteo, бесплатно, без ключа)."""
+    r = requests.get("https://api.open-meteo.com/v1/forecast", params={
+        "latitude": PRAGUE_LAT, "longitude": PRAGUE_LON, "timezone": "Europe/Prague", "forecast_days": 1,
+        "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,"
+                 "precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max",
+    }, headers=HEADERS, timeout=20)
+    r.raise_for_status()
+    d = {k: v[0] for k, v in r.json()["daily"].items()}
+    return d
+
+
+def weather_block(w):
+    name, emoji = WEATHER_UK.get(int(w.get("weather_code") or 0), ("", "🌡"))
+    tmin, tmax = round(w["temperature_2m_min"]), round(w["temperature_2m_max"])
+    fmt = lambda t: f"+{t}" if t > 0 else str(t)
+    lines = [f"{emoji} <b>Погода в Празі:</b> {name}, від {fmt(tmin)}° до {fmt(tmax)}°"]
+    details = []
+    rain = w.get("precipitation_probability_max")
+    if rain is not None:
+        details.append(f"☔️ опади: {round(rain)}%")
+    wind = w.get("wind_speed_10m_max")
+    if wind is not None:
+        details.append(f"💨 вітер до {round(wind)} км/год")
+    if details:
+        lines.append(" · ".join(details))
+    # короткие предупреждения — по точным цифрам, без ИИ
+    warn = []
+    gusts = w.get("wind_gusts_10m_max") or 0
+    if gusts >= 60:
+        warn.append(f"⚠️ Сильні пориви вітру — до {round(gusts)} км/год")
+    if tmin <= -10:
+        warn.append("⚠️ Сильний мороз — вдягайтеся тепліше")
+    if tmax >= 32:
+        warn.append("⚠️ Спека — пийте більше води")
+    if tmin <= 0 and (w.get("precipitation_sum") or 0) > 0:
+        warn.append("⚠️ Можлива ожеледиця — обережно на тротуарах і дорогах")
+    if int(w.get("weather_code") or 0) in (95, 96, 99):
+        warn.append("⚠️ Гроза — будьте обережні")
+    lines += warn
+    return "\n".join(lines)
+
+
+# ----------------------------- GEMINI -----------------------------
+
+def list_gemini_models():
+    """Спрашивает у Google, какие модели доступны прямо сейчас, и сортирует их: лучшие — первыми."""
+    if GEMINI_MODEL:
+        return [GEMINI_MODEL]
+    names = []
+    try:
+        r = requests.get(f"{GEMINI_API}/models", params={"key": GEMINI_KEY, "pageSize": 200}, timeout=30)
+        r.raise_for_status()
+        for m in r.json().get("models", []):
+            name = m.get("name", "").replace("models/", "")
+            if "generateContent" not in m.get("supportedGenerationMethods", []):
+                continue
+            if "flash" not in name or any(bad in name for bad in (
+                    "image", "tts", "audio", "live", "embed", "thinking", "learnlm", "robotics", "computer")):
+                continue
+            names.append(name)
+    except Exception as e:
+        print(f"[!] Не удалось получить список моделей Gemini: {e}")
+
+    def rank(name):
+        version = re.search(r"gemini-(\d+(?:\.\d+)?)", name)
+        v = float(version.group(1)) if version else (50.0 if "latest" in name else 0.0)
+        unstable = any(w in name for w in ("preview", "exp"))
+        return (unstable, "lite" in name, re.search(r"-\d{3}$", name) is not None, -v)
+
+    names = sorted(set(names), key=rank)
+    for preferred in reversed(PREFERRED_MODELS):
+        if preferred in names:
+            names.remove(preferred)
+            names.insert(0, preferred)
+    names = names[:5]
+    if not names:
+        names = ["gemini-flash-latest", "gemini-flash-lite-latest"]
+    print(f"[ok] Модели Gemini по порядку: {', '.join(names)}")
+    return names
+
+
+_MODELS_CACHE = []
+
+
+def ask_gemini(prompt, required_field):
+    """Пробует модели по очереди; при перегрузке Google ждёт и повторяет. Возвращает JSON-ответ."""
+    if not _MODELS_CACHE:
+        _MODELS_CACHE.extend(list_gemini_models())
+    models = _MODELS_CACHE
+    body = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.7, "responseMimeType": "application/json"},
+    }
+    deadline = time.time() + GEMINI_TIME_BUDGET
+    last_error = None
+    for round_no in range(1, 5):
+        for model in list(models):
+            if time.time() > deadline:
+                raise RuntimeError(f"Gemini не ответил вовремя: {last_error}")
+            try:
+                r = requests.post(f"{GEMINI_API}/models/{model}:generateContent",
+                                  params={"key": GEMINI_KEY}, json=body, timeout=60)
+                if r.status_code == 404:
+                    models.remove(model)
+                    raise LookupError(f"модель {model} недоступна")
+                r.raise_for_status()
+                text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+                text = re.sub(r"^```(?:json)?|```$", "", text.strip()).strip()
+                result = json.loads(text)
+                if not result.get(required_field) and result.get(required_field) != 0:
+                    raise ValueError(f"в ответе нет поля «{required_field}»")
+                print(f"[ok] Gemini ({model}) ответил")
+                models.remove(model)
+                models.insert(0, model)
+                return result
+            except Exception as e:
+                last_error = e
+                print(f"[!] Gemini {model}, круг {round_no}: {e}")
+        if not models:
+            break
+        pause = 20 + 10 * round_no
+        print(f"[..] Google перегружен — ждём {pause} сек и пробуем снова")
+        time.sleep(pause)
+    raise RuntimeError(f"Gemini не ответил: {last_error}")
+
+
+def news_list(items):
+    lines = []
+    for i, it in enumerate(items):
+        age = f"{it['age_h']:.0f} год. тому" if it["age_h"] is not None else "нещодавно"
+        lines.append(f"[{i}] ({it['source']}, {age}) {it['title']} — {it['summary'][:200]}")
+    return "\n".join(lines)
+
+
+ROLE = "Ти — редактор Telegram-групи українців, які живуть у Празі (Чехія). У групі близько 1500 людей."
+
+PICK_WHAT = {
+    "news": """найважливішу новину дня САМЕ для українців, які живуть у Празі та Чехії. У пріоритеті:
+- тимчасовий захист, візи, дозволи на проживання, документи, Міністерство внутрішніх справ (MV ČR), «lex Ukrajina»;
+- допомоги і виплати (humanitární dávka тощо), робота, податки, медичне страхування, житло, школи і садочки;
+- великі зміни в Празі та Чехії, що стосуються всіх: ціни, транспорт, закони, безпека;
+- великі новості Чехії, які зараз обговорюють усі.
+Новина має бути корисною або важливою для звичайної української родини в Празі.""",
+    "morning": """одну ПРАКТИЧНО КОРИСНУ новину на сьогодні для українців у Празі: зміни, що діють з сьогодні,
+перекриття і зміни в транспорті (DPP, метро, трамваї), страйки, нові правила, важливі терміни для документів,
+попередження, ціни, події в місті. Якщо такого немає — найважливішу свіжу новину Праги або Чехії.""",
+    "lively": """одну ЖИВУ, цікаву історію з Праги або Чехії, про яку приємно чи весело поговорити:
+курйоз, незвичайна подія, рекорд, цікаве відкриття, щось смішне чи зворушливе, новинка в місті,
+гучна подія. Без трагедій, загиблих і жорстоких злочинів.""",
+}
+
+
+def pick_prompt(items, recent_titles, style):
+    recent = "\n".join(f"- {t}" for t in recent_titles) or "- (поки нічого)"
+    return f"""{ROLE}
+Нижче — свіжі новини з чеських та українських сайтів за останню добу.
+Обери {PICK_WHAT[style]}
+
+Уникай: реклами, результатів спортивних матчів, світських пліток, дрібних кримінальних новин,
+новин, що не стосуються Чехії (якщо вони не дуже важливі для українців у Чехії).
+Політику Чехії подавай лише якщо вона прямо впливає на людей (закони, виплати, ціни).
+
+ДУЖЕ ВАЖЛИВО: не обирай історію, яка вже була в групі (навіть якщо про неї пише інше джерело).
+Вже опубліковано:
+{recent}
+
+Новини:
+{news_list(items)}
+
+Поверни ТІЛЬКИ JSON:
+{{"index": <номер головної новини>, "related": [<номери інших новин про ту саму історію>]}}"""
+
+
+TAGS_RULE = """- "hashtags": 1-3 короткі тематичні хештеги УКРАЇНСЬКОЮ без пробілів у стилі CamelCase
+  (наприклад "#Транспорт", "#ТимчасовийЗахист", "#Документи", "#Робота", "#Житло", "#Погода", "#Події")."""
+
+NEWS_TASK = """Напиши пост {lang} з двох частин (переклади й перекажи своїми словами, джерела чеською):
+1) "news" — сама новина СПОКІЙНОЮ, ОФІЦІЙНОЮ мовою, як в інформаційному агентстві:
+   2-4 речення, лише факти — що сталося, де, коли, з якої дати, які цифри. Без емоцій і оцінок.
+   Чеські назви вулиць, станцій, установ можна залишати як є.
+2) "discussion" — пояснення ЖИВОЮ простою мовою, ніби досвідчений земляк пояснює новачкові:
+   2 короткі абзаци (розділи їх порожнім рядком), 3-5 речень разом — що це означає
+   САМЕ для українців у Празі, на що звернути увагу, що варто перевірити чи зробити.
+   Не давай юридичних чи податкових порад як остаточних — радь уточнювати деталі на офіційних сайтах.
+   Будь політично нейтральним, без оцінок політиків і партій.
+Поверни ТІЛЬКИ JSON такого вигляду:
+{{
+  "emoji": "<одне доречне емодзі>",
+  "headline": "<короткий заголовок, до 90 символів>",
+  "news": "<суха новина>",
+  "discussion": "<пояснення>",
+  "hashtags": ["#Прага", "..."]
+}}
+""" + TAGS_RULE
+
+LIVELY_TASK = """Напиши КОРОТКИЙ ЖИВИЙ пост {lang} — як автор, що ділиться цікавою новиною з земляками в групі.
+Стиль:
+- заголовок — коротка яскрава фраза з інтригою або легкою іронією, в кінці одне доречне емодзі;
+- далі 3-5 ДУЖЕ коротких абзаців по 1-2 речення, розділених порожнім рядком;
+- спочатку суть простими словами, потім реакція автора: легкий добрий гумор, здивування;
+  можна 1-2 емодзі в тексті, без перебору;
+- остання фраза — коротка жива концовка від себе (наприклад «Ось така Прага — не перестає дивувати»);
+  БЕЗ запитань до читачів і без закликів писати в коментарях.
+Без посилань, без політики, без образ. Не копіюй чужі тексти — пиши своїми словами.
+Поверни ТІЛЬКИ JSON такого вигляду:
+{{
+  "headline": "<заголовок з емодзі в кінці, до 80 символів>",
+  "body": "<короткі абзаци, розділені порожнім рядком>",
+  "hashtags": ["#Прага", "..."]
+}}
+""" + TAGS_RULE
+
+
+def write_prompt(main_item, related, article_text, style):
+    others = "\n".join(f"- ({it['source']}) {it['title']} — {it['summary'][:200]}" for it in related[:4])
+    task = (LIVELY_TASK if style == "lively" else NEWS_TASK).format(lang=LANGUAGE)
+    return f"""{ROLE}
+
+Головна новина ({main_item['source']}): {main_item['title']}
+Короткий опис: {main_item['summary']}
+
+Текст статті:
+{article_text or '(текст статті недоступний — спирайся на заголовок і опис)'}
+
+Інші джерела про цю ж історію:
+{others or '- (немає)'}
+
+ВАЖЛИВО: використовуй лише факти з цих матеріалів. Нічого не вигадуй —
+ні цифр, ні дат, ні цитат, ні подробиць, яких тут немає.
+
+{task}"""
+
+
+# ----------------------------- TELEGRAM -----------------------------
+
+GROUP_TAG = os.getenv("GROUP_HASHTAG", "#НовиниПраги")
+
+
+def tag_line(hashtags):
+    """Строка тегов в конце поста: #Транспорт #Документи #НовиниПраги."""
+    group = re.sub(r"[^\w]", "", GROUP_TAG)
+    seen, out = {group.lower()}, []
+    for h in list(hashtags or [])[:3]:
+        h = re.sub(r"[^\w]", "", str(h))
+        if len(h) > 1 and not h.isdigit() and h.lower() not in seen:
+            seen.add(h.lower())
+            out.append(f"#{h}")
+    out.append(f"#{group}")
+    return " ".join(out)
+
+
+def format_post(choice, item, style="news", weather=""):
+    esc = lambda s: html.escape(str(s or "").strip())
+    tags = esc(tag_line(choice.get("hashtags")))
+    if style == "lively":
+        return f"<b>{esc(choice.get('headline'))}</b>\n\n{esc(choice.get('body'))}\n\n{tags}"
+    emoji = choice.get("emoji") or "📰"
+    parts = []
+    if style == "morning":
+        now = dt.datetime.now(TIMEZONE)
+        parts.append(f"☀️ <b>Доброго ранку, Прага! · {now.day} {MONTHS_UK[now.month - 1]}</b>")
+        if weather:
+            parts.append(weather)
+        parts.append("📌 <b>Новина дня</b>")
+    parts += [
+        f"{esc(emoji)} <b>{esc(choice.get('headline'))}</b>".strip(),
+        esc(choice.get("news")),
+        f"💬 {esc(choice.get('discussion'))}" if str(choice.get("discussion") or "").strip() else "",
+        f'🔗 <a href="{html.escape(item["link"], quote=True)}">Джерело: {esc(item["source"])}</a>',
+        tags,
+    ]
+    return "\n\n".join(p for p in parts if p)
+
+
+def send_to_telegram(text, image=""):
+    """Картинка показывается НАД текстом; превью-баннер сайта не показывается."""
+    if image:
+        preview = {"url": image, "show_above_text": True, "prefer_large_media": True}
+    else:
+        preview = {"is_disabled": True}
+    payload = {"chat_id": TELEGRAM_CHAT, "text": text, "parse_mode": "HTML",
+               "link_preview_options": preview}
+    data = requests.post(f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage",
+                         json=payload, timeout=30).json()
+    if not data.get("ok") and image:
+        print(f"[!] С картинкой не получилось ({data.get('description')}), отправляю без неё")
+        payload["link_preview_options"] = {"is_disabled": True}
+        data = requests.post(f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage",
+                             json=payload, timeout=30).json()
+    if not data.get("ok"):
+        raise RuntimeError(f"Telegram ответил ошибкой: {data}")
+    print("[ok] Пост опубликован в группе")
+
+
+def publish(text, image):
+    print("\n----- ПОСТ -----\n" + text + "\n----------------\n")
+    print(f"[ok] Картинка: {image or 'нет'}")
+    if DRY_RUN:
+        print("DRY_RUN: в Telegram не отправляем.")
+        return False
+    send_to_telegram(text, image)
+    return True
+
+
+# ----------------------------- ГЛАВНОЕ -----------------------------
+
+STYLE_NAMES = {"morning": "утро: погода + полезная новость", "lively": "живой короткий",
+               "news": "главная новость дня"}
+
+
+def main():
+    slot, style = current_slot()
+    if not slot:
+        print("Сейчас не время для поста — выходим.")
+        return
+    print(f"Слот: {slot}, вид: {STYLE_NAMES[style]}")
+    state = load_state()
+    if slot in state["slots"]:
+        print(f"В слоте {slot} пост уже был — выходим.")
+        return
+
+    if not DRY_RUN and (not TELEGRAM_TOKEN or not TELEGRAM_CHAT):
+        sys.exit("Не заданы TELEGRAM_BOT_TOKEN или TELEGRAM_CHAT")
+    if not GEMINI_KEY:
+        sys.exit("Не задан GEMINI_API_KEY")
+
+    weather = ""
+    if style == "morning":
+        try:
+            weather = weather_block(get_weather())
+        except Exception as e:
+            print(f"[!] Не удалось получить погоду: {e}")
+
+    posted_links = {normalize_link(p["link"]) for p in state["posted"]}
+    posted_titles = {p.get("source_title", "").lower() for p in state["posted"]}
+    seen, items = set(), []
+    for it in fetch_news():
+        key = normalize_link(it["link"])
+        if key not in seen and key not in posted_links and it["title"].lower() not in posted_titles:
+            seen.add(key)
+            items.append(it)
+    items = sorted(items, key=lambda x: x["age_h"] if x["age_h"] is not None else 99)[:MAX_ITEMS_FOR_AI]
+    if not items:
+        print("Новых новостей не нашлось — пропускаем этот раз.")
+        return
+
+    recent_titles = [p["headline"] for p in state["posted"] if p.get("headline")][-20:]
+    try:
+        pick = ask_gemini(pick_prompt(items, recent_titles, style), "index")
+        index = pick.get("index")
+        if not isinstance(index, int) or not 0 <= index < len(items):
+            raise ValueError(f"неверный номер новости: {index}")
+        item = items[index]
+        if "news.google.com" in item["link"]:
+            item["link"] = resolve_google_link(item["link"])
+            print(f"[ok] Настоящая ссылка: {item['link']}")
+        related = [items[j] for j in pick.get("related", [])
+                   if isinstance(j, int) and 0 <= j < len(items) and j != index]
+        print(f"[ok] Выбрана новость: ({item['source']}) {item['title']}")
+
+        article_text, page_image = load_article(item["link"])
+        if len(article_text) < 300 and len(item.get("rss_text", "")) > len(article_text):
+            article_text = item["rss_text"]
+        print(f"[ok] Текст статьи: {len(article_text)} символов")
+
+        choice = ask_gemini(write_prompt(item, related, article_text, style),
+                            "body" if style == "lively" else "news")
+    except Exception as e:
+        # Без ИИ не публикуем (иначе вышел бы сырой чешский текст) — ждём следующего раза.
+        print(f"[!] ИИ не ответил, этот пост пропускаем: {e}")
+        return
+
+    text = format_post(choice, item, style, weather)
+    image = item.get("image") or page_image
+    if not publish(text, image):
+        return
+
+    today = dt.datetime.now(TIMEZONE).strftime("%Y-%m-%d")
+    for it in [item] + related:
+        state["posted"].append({
+            "date": today,
+            "link": it["link"],
+            "headline": choice.get("headline") if it is item else "",
+            "source_title": it["title"],
+        })
+    state["slots"].append(slot)
+    save_state(state)
+
+
+if __name__ == "__main__":
+    main()
