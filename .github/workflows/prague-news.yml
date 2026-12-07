@@ -33,6 +33,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # всегда свежая память (posted.json), даже если запуск ждал в очереди — защита от двойных постов
 
       - uses: actions/setup-python@v5
         with:
@@ -59,5 +61,6 @@ jobs:
             git config user.email "bot@users.noreply.github.com"
             git add posted.json
             git commit -m "Опубликована новость"
+            git pull --rebase -q origin main
             git push
           fi
