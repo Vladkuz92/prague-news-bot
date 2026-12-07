@@ -44,7 +44,7 @@ WEEKEND_TIMES = _times("WEEKEND_TIMES", "17:00")  # афиша «Куди піт
 WEEKEND_WEEKDAY = 4  # пятница (понедельник = 0)
 STYLES = ("morning", "lively", "news", "weekend", "weekend_check")
 MANUAL_STYLE = os.getenv("POST_STYLE", "news")  # для ручного запуска: morning, lively, news, weekend, weekend_check
-SLOT_WINDOW_MIN = 55  # GitHub иногда запускает с опозданием — допускаем до 55 минут
+SLOT_WINDOW_MIN = 90  # GitHub часто опаздывает — пост выходит, если опоздание до 1,5 часа (берётся самый поздний слот)
 LANGUAGE = os.getenv("POST_LANGUAGE", "українською мовою")
 
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")

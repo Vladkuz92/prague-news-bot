@@ -9,12 +9,12 @@ on:
     - cron: "33 6,7,11,12 * * *"
     - cron: "3 17,18 * * *"
     - cron: "3 15,16 * * 5"
-  workflow_dispatch:   # кнопка «Run workflow» — опубликовать пост прямо сейчас
+  workflow_dispatch:   # кнопка «Run workflow»; style=auto — «будильник» cron-job.org: постит по расписанию, как schedule
     inputs:
       style:
         description: "Вид поста (weekend_check — только проверить источники афиши, без ИИ и без поста)"
         type: choice
-        options: [news, morning, lively, weekend, weekend_check]
+        options: [auto, news, morning, lively, weekend, weekend_check]
         default: news
       dry_run:
         description: "Пробный запуск: показать пост в логе, в группу НЕ публиковать"
@@ -46,7 +46,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT: ${{ secrets.TELEGRAM_CHAT }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          FORCE: ${{ github.event_name == 'workflow_dispatch' }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.style != 'auto' }}
           DRY_RUN: ${{ inputs.dry_run || false }}
           PYTHONUNBUFFERED: "1"
           POST_STYLE: ${{ inputs.style || 'news' }}
