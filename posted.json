@@ -29,6 +29,12 @@
       "link": "https://icpraha.com/kurzy-cestiny-registrace-spustena",
       "headline": "ICP відкрив реєстрацію на новий семестр курсів чеської мови",
       "source_title": "Kurzy češtiny: Registrace spuštěna"
+    },
+    {
+      "date": "2026-12-08",
+      "link": "https://www.novinky.cz/clanek/krimi-policejni-sluzebnu-zablokoval-michac-sekl-se-pod-podjezdem-na-praze-8-40612674",
+      "headline": "Коли бетонозмішувач вирішив завітати до поліції 🚛",
+      "source_title": "Policejní služebnu zablokoval míchač, sekl se pod podjezdem na Praze 8"
     }
   ],
   "slots": [
@@ -36,6 +42,7 @@
     "2026-12-07 08:30",
     "2026-12-07 13:30",
     "2026-12-07 19:00",
-    "2026-12-08 08:30"
+    "2026-12-08 08:30",
+    "2026-12-08 13:30"
   ]
 }
