@@ -305,6 +305,44 @@ def normalize_link(link):
     return link.split("?")[0].rstrip("/").lower()
 
 
+# ---- защита от повторов по смыслу заголовка ----
+REPEAT_DAYS = 7          # сколько дней помнить опубликованные истории
+REPEAT_SIMILARITY = 0.6  # доля общих слов, при которой заголовки считаются одной историей
+
+
+def title_words(title):
+    """Значимые слова заголовка: без хвоста « - Источник», без коротких слов, в нижнем регистре."""
+    t = str(title or "")
+    parts = re.split(r"\s+[-–—|]\s+", t)
+    if len(parts) > 1 and len(parts[-1]) <= 40:  # хвост с названием сайта (« - ProUkrainu»)
+        t = " ".join(parts[:-1])
+    return {w[:6] for w in re.findall(r"[^\W\d_]{4,}", t.lower())}  # первые 6 букв — чтобы «допомогу/допомоги» совпали
+
+
+def same_story(a, b):
+    wa, wb = title_words(a), title_words(b)
+    if len(wa) < 3 or len(wb) < 3:
+        return False
+    common = len(wa & wb)
+    return common >= 4 and common / min(len(wa), len(wb)) >= REPEAT_SIMILARITY
+
+
+def recent_posted(state, days=REPEAT_DAYS):
+    border = (dt.datetime.now(TIMEZONE) - dt.timedelta(days=days)).strftime("%Y-%m-%d")
+    return [p for p in state["posted"] if p.get("date", "") >= border]
+
+
+def already_posted(item_title, link, state):
+    """True, если эта статья или эта же история уже выходили за последние дни."""
+    key = normalize_link(link)
+    for p in recent_posted(state):
+        if normalize_link(p["link"]) == key:
+            return True
+        if same_story(item_title, p.get("source_title")) or same_story(item_title, p.get("headline")):
+            return True
+    return False
+
+
 def load_article(url):
     """Открывает статью: возвращает (полный текст, картинка og:image)."""
     try:
@@ -494,6 +532,7 @@ PICK_WHAT = {
 
 def pick_prompt(items, recent_titles, style):
     recent = "\n".join(f"- {t}" for t in recent_titles) or "- (поки нічого)"
+    # recent_titles — заголовки наших постів і оригінальні заголовки статей за останні дні
     return f"""{ROLE}
 Нижче — свіжі новини з чеських та українських сайтів.
 Новини зі зірочкою ⭐ — з сайтів, що пишуть саме для українців у Чехії (ProUkrainu, Vinegret, 420on,
@@ -505,8 +544,12 @@ def pick_prompt(items, recent_titles, style):
 новин, що не стосуються Чехії (якщо вони не дуже важливі для українців у Чехії).
 Політику Чехії подавай лише якщо вона прямо впливає на людей (закони, виплати, ціни).
 
-ДУЖЕ ВАЖЛИВО: не обирай історію, яка вже була в групі (навіть якщо про неї пише інше джерело).
-Вже опубліковано:
+ДУЖЕ ВАЖЛИВО: не обирай історію, яка вже була в групі — навіть якщо про неї пише інше джерело
+або заголовок звучить інакше. Та сама історія = той самий закон, та сама подія, те саме рішення
+(наприклад, «зміни до Lex Ukrajina в Палаті депутатів» — це одна історія, хоч би як її називали).
+Виняток — НОВИЙ ЕТАП: закон схвалив Сенат, підписав президент, набрав чинності, з'явилися нові конкретні дати
+чи суми. Тоді це нова новість — і в ній треба прямо згадати, що змінилося.
+Вже опубліковано за останні дні (наші заголовки й заголовки статей):
 {recent}
 
 Новини:
@@ -928,29 +971,43 @@ def main():
             print(f"[!] Не удалось получить погоду: {e}")
 
     posted_links = {normalize_link(p["link"]) for p in state["posted"]}
-    posted_titles = {p.get("source_title", "").lower() for p in state["posted"]}
-    seen, items = set(), []
+    seen, items, skipped = set(), [], 0
     for it in fetch_news():
         key = normalize_link(it["link"])
-        if key not in seen and key not in posted_links and it["title"].lower() not in posted_titles:
-            seen.add(key)
-            items.append(it)
+        if key in seen:
+            continue
+        seen.add(key)
+        if key in posted_links or already_posted(it["title"], it["link"], state):
+            skipped += 1
+            continue
+        items.append(it)
+    print(f"[ok] Отброшено как уже опубликованное (та же статья или та же история): {skipped}")
     items = sorted(items, key=lambda x: (not x.get("priority"),
                                          x["age_h"] if x["age_h"] is not None else 99))[:MAX_ITEMS_FOR_AI]
     if not items:
         print("Новых новостей не нашлось — пропускаем этот раз.")
         return
 
-    recent_titles = [p["headline"] for p in state["posted"] if p.get("headline")][-20:]
+    recent = recent_posted(state)
+    recent_titles = ([p["headline"] for p in recent if p.get("headline")][-20:]
+                     + [p["source_title"] for p in recent if p.get("source_title")][-20:])
     try:
-        pick = ask_gemini(pick_prompt(items, recent_titles, style), "index")
-        index = pick.get("index")
-        if not isinstance(index, int) or not 0 <= index < len(items):
-            raise ValueError(f"неверный номер новости: {index}")
-        item = items[index]
-        if "news.google.com" in item["link"]:
-            item["link"] = resolve_google_link(item["link"])
-            print(f"[ok] Настоящая ссылка: {item['link']}")
+        for attempt in (1, 2):
+            pick = ask_gemini(pick_prompt(items, recent_titles, style), "index")
+            index = pick.get("index")
+            if not isinstance(index, int) or not 0 <= index < len(items):
+                raise ValueError(f"неверный номер новости: {index}")
+            item = items[index]
+            if "news.google.com" in item["link"]:
+                item["link"] = resolve_google_link(item["link"])
+                print(f"[ok] Настоящая ссылка: {item['link']}")
+            # Ссылка Google News раскрывается только теперь — проверяем, не публиковали ли эту статью
+            if not already_posted(item["title"], item["link"], state):
+                break
+            print(f"[!] Это уже было в группе: {item['link']} — выбираем другую новость")
+            items.pop(index)
+            if attempt == 2 or not items:
+                raise RuntimeError("подходящей новой новости не нашлось")
         related = [items[j] for j in pick.get("related", [])
                    if isinstance(j, int) and 0 <= j < len(items) and j != index]
         print(f"[ok] Выбрана новость: ({item['source']}) {item['title']}")
