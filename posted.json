@@ -35,6 +35,12 @@
       "link": "https://www.novinky.cz/clanek/krimi-policejni-sluzebnu-zablokoval-michac-sekl-se-pod-podjezdem-na-praze-8-40612674",
       "headline": "Коли бетонозмішувач вирішив завітати до поліції 🚛",
       "source_title": "Policejní služebnu zablokoval míchač, sekl se pod podjezdem na Praze 8"
+    },
+    {
+      "date": "2026-12-08",
+      "link": "https://proukrainu.blesk.cz/u-chehiyi-mozhut-zmenshyty-gumanitarnu-dopomogu-simyam-yakshho-htos-iz-doroslyh-ne-praczyuye/",
+      "headline": "Зміни до Lex Ukrajina: у Чехії можуть посилити вимоги до гуманітарної допомоги",
+      "source_title": "У Чехії можуть зменшити гуманітарну допомогу сім’ям, якщо хтось із дорослих не працює – Lex Ukrajina. - ProUkrainu"
     }
   ],
   "slots": [
@@ -43,6 +49,7 @@
     "2026-12-07 13:30",
     "2026-12-07 19:00",
     "2026-12-08 08:30",
-    "2026-12-08 13:30"
+    "2026-12-08 13:30",
+    "2026-12-08 19:00"
   ]
 }
