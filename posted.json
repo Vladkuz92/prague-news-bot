@@ -41,6 +41,18 @@
       "link": "https://proukrainu.blesk.cz/u-chehiyi-mozhut-zmenshyty-gumanitarnu-dopomogu-simyam-yakshho-htos-iz-doroslyh-ne-praczyuye/",
       "headline": "Зміни до Lex Ukrajina: у Чехії можуть посилити вимоги до гуманітарної допомоги",
       "source_title": "У Чехії можуть зменшити гуманітарну допомогу сім’ям, якщо хтось із дорослих не працює – Lex Ukrajina. - ProUkrainu"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.novinky.cz/clanek/ekonomika-v-nedeli-se-zmeni-jizdni-rady-ceske-drahy-zdrazi-ale-dopredu-jde-nakoupit-levneji-40612471",
+      "headline": "З неділі змінюється розклад поїздів та зростають ціни на квитки České dráhy",
+      "source_title": "V neděli se změní jízdní řády. České dráhy zdraží, ale dopředu jde nakoupit levněji"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.irozhlas.cz/zivotni-styl/cestovani/zmeny-na-plzenskych-zeleznicich-linku-praha-mnichov-obslouzi-leo-express-plzen_2612090700_dci",
+      "headline": "",
+      "source_title": "Změny na plzeňských železnicích. Linku Praha-Mnichov obslouží Leo Express, Plzeň-Domažlice Arriva"
     }
   ],
   "slots": [
@@ -50,6 +62,7 @@
     "2026-12-07 19:00",
     "2026-12-08 08:30",
     "2026-12-08 13:30",
-    "2026-12-08 19:00"
+    "2026-12-08 19:00",
+    "2026-12-09 08:30"
   ]
 }
