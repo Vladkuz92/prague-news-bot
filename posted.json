@@ -53,6 +53,12 @@
       "link": "https://www.irozhlas.cz/zivotni-styl/cestovani/zmeny-na-plzenskych-zeleznicich-linku-praha-mnichov-obslouzi-leo-express-plzen_2612090700_dci",
       "headline": "",
       "source_title": "Změny na plzeňských železnicích. Linku Praha-Mnichov obslouží Leo Express, Plzeň-Domažlice Arriva"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://proukrainu.blesk.cz/dpp-dpc-chy-trudovyj-dogovir-yak-ukrayinczyam-ne-pomylytysya-z-oformlennyam-roboty-v-chehiyi/",
+      "headline": "DPP, DPČ та трудовий договір: правила працевлаштування українців у Чехії",
+      "source_title": "DPP, DPČ чи трудовий договір – як українцям не помилитися з оформленням роботи в Чехії"
     }
   ],
   "slots": [
@@ -63,6 +69,7 @@
     "2026-12-08 08:30",
     "2026-12-08 13:30",
     "2026-12-08 19:00",
-    "2026-12-09 08:30"
+    "2026-12-09 08:30",
+    "2026-12-09 19:00"
   ]
 }
