@@ -65,6 +65,30 @@
       "link": "https://metropolevsech.eu/cs/news/verejne-zdravotni-pojisteni-pro-deti-s-dlouhodobym-pobytem/",
       "headline": "Обов'язкове державне медстрахування для дітей із довготривалим проживанням у Чехії",
       "source_title": "Veřejné zdravotní pojištění pro děti s dlouhodobým pobytem - Metropole všech"
+    },
+    {
+      "date": "2026-12-10",
+      "link": "https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-na-weby-ministerstva-vnitra-nekdo-zautocil-docasne-odpojilo-sve-systemy-322671",
+      "headline": "Кібератака на сайти МВС Чехії: електронні сервіси тимчасово недоступні",
+      "source_title": "Na weby ministerstva vnitra někdo zaútočil, dočasně odpojilo své systémy"
+    },
+    {
+      "date": "2026-12-10",
+      "link": "https://ct24.ceskatelevize.cz/clanek/domaci/stranky-ministerstva-vnitra-zasahl-utok-resort-docasne-odpojil-systemy-380382",
+      "headline": "",
+      "source_title": "Kvůli útoku na weby vnitra jsou nedostupné i stránky policie a hasičů"
+    },
+    {
+      "date": "2026-12-10",
+      "link": "https://www.irozhlas.cz/zpravy-domov/stranky-ministerstva-vnitra-celi-kybernetickemu-utoku-nefunguji-ani-weby-policie_2612101812_bod",
+      "headline": "",
+      "source_title": "Stránky ministerstva vnitra čelí kybernetickému útoku. Nefungují ani weby policie a hasičů"
+    },
+    {
+      "date": "2026-12-10",
+      "link": "https://www.novinky.cz/clanek/internet-a-pc-utok-na-weby-vnitra-nefunguji-ani-stranky-policie-a-hasicu-40613258",
+      "headline": "",
+      "source_title": "Česko pod palbou hackerů. Mimo provoz jsou weby státu, policie i hasičů"
     }
   ],
   "slots": [
@@ -77,6 +101,7 @@
     "2026-12-08 19:00",
     "2026-12-09 08:30",
     "2026-12-09 19:00",
-    "2026-12-10 08:30"
+    "2026-12-10 08:30",
+    "2026-12-10 19:00"
   ]
 }
