@@ -98,9 +98,9 @@ FEEDS = {
         "Чехія українці OR Прага OR \"тимчасовий захист\" Чехія", "uk"),
 }
 
-# Источники, которые пишут прямо для украинцев — ИИ видит их со звёздочкой ⭐ и выбирает в первую очередь
-PRIORITY_SITES = re.compile(r"proukrainu|vinegret|420on|nasiukrajinci|naši ukrajinci|metropole|"
-                            r"icpraha|ic praha|integrační centrum", re.I)
+# Источники, которые пишут прямо для украинцев — ИИ видит их со звёздочкой ⭐ и выбирает в первую очередь.
+# Мэрия (Metropole všech) и МВД (Naši Ukrajinci) без звёздочки с 10.12.2026: там в основном справки, а не новости.
+PRIORITY_SITES = re.compile(r"proukrainu|vinegret|420on|icpraha|ic praha|integrační centrum", re.I)
 # Для страниц со старыми материалами (портал МВД, мэрия) — разрешаем возраст до 7 дней
 SLOW_FEEDS = {"Google News: Naši Ukrajinci": 7 * 24, "Google News: Metropole všech": 7 * 24,
               "Google News: Ukrajinci v Česku": 3 * 24, "Google News: ProUkrainu": 48,
@@ -584,7 +584,7 @@ def pick_prompt(items, recent_titles, style):
     return f"""{ROLE}
 Нижче — свіжі новини з чеських та українських сайтів.
 Новини зі зірочкою ⭐ — з сайтів, що пишуть саме для українців у Чехії (ProUkrainu, Vinegret, 420on,
-портал МВС Naši Ukrajinci, мерія Праги, Інтеграційний центр Праги). Якщо серед них є підходяща свіжа
+Інтеграційний центр Праги). Якщо серед них є підходяща свіжа
 новина — обирай її в першу чергу.
 Обери {PICK_WHAT[style]}
 
