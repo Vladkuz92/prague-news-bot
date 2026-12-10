@@ -343,15 +343,48 @@ def already_posted(item_title, link, state):
     return False
 
 
+# Сайты-справочники: много страниц-инструкций без даты, Google News выдаёт их за свежие (случай 10.12.2026)
+REFERENCE_SITES = re.compile(r"metropolevsech\.eu|nasiukrajinci\.cz", re.I)
+MAX_ARTICLE_AGE_DAYS = 30  # статья старше — не новость
+
+
+def _parse_date(text):
+    found = re.search(r"(20\d\d)-(\d\d)-(\d\d)", text or "")
+    if found:
+        try:
+            return dt.date(int(found.group(1)), int(found.group(2)), int(found.group(3)))
+        except ValueError:
+            return None
+    return None
+
+
+def article_date(page, image):
+    """Настоящая дата статьи: (дата, откуда взята) или (None, "")."""
+    for pattern in (r'<meta[^>]+(?:property|name|itemprop)=["\'](?:article:published_time|datePublished|'
+                    r'pubdate|publishdate|date|dc\.date)["\'][^>]+content=["\']([^"\']+)',
+                    r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name|itemprop)=["\']'
+                    r'(?:article:published_time|datePublished)["\']',
+                    r'"datePublished"\s*:\s*"([^"]+)"'):
+        found = re.search(pattern, page, re.I)
+        if found and _parse_date(found.group(1)):
+            return _parse_date(found.group(1)), "дата публикации на странице"
+    # запасной признак: папка загрузки картинки вида /2024/06/
+    for src in [image] + re.findall(r'<img[^>]+src=["\']([^"\']+)', page)[:10]:
+        found = re.search(r"/(20\d\d)/(0[1-9]|1[0-2])/", src or "")
+        if found:
+            return dt.date(int(found.group(1)), int(found.group(2)), 1), "папка картинки"
+    return None, ""
+
+
 def load_article(url):
-    """Открывает статью: возвращает (полный текст, картинка og:image)."""
+    """Открывает статью: возвращает (полный текст, картинка og:image, дата статьи, откуда дата)."""
     try:
         r = requests.get(url, headers=BROWSER_HEADERS, timeout=20)
         r.raise_for_status()
         page = r.text[:800000]
     except Exception as e:
         print(f"[!] Не удалось открыть статью: {e}")
-        return "", ""
+        return "", "", None, ""
 
     image = ""
     for prop in ("og:image", "twitter:image"):
@@ -371,7 +404,22 @@ def load_article(url):
     paragraphs = [clean_text(p, 2000) for p in re.findall(r"(?is)<p[^>]*>(.*?)</p>", body)]
     paragraphs = [p for p in paragraphs if len(p) > 40]
     text = "\n".join(paragraphs)[:ARTICLE_CHARS]
-    return text, image
+    published, how = article_date(page, image)
+    return text, image, published, how
+
+
+def too_old(item, published, how):
+    """Причина отказа (строка), если статья старая или справка без даты; иначе пустая строка."""
+    reference = bool(REFERENCE_SITES.search(item["link"]))
+    if published:
+        age = (dt.datetime.now(TIMEZONE).date() - published).days
+        # папка картинки — признак неточный, доверяем ему только на сайтах-справочниках
+        if age > MAX_ARTICLE_AGE_DAYS and (how != "папка картинки" or reference):
+            return f"статья старая: {published.isoformat()} ({how}), {age} дн."
+        return ""
+    if reference:
+        return "страница сайта-справочника без даты — похоже на справку, а не на новость"
+    return ""
 
 
 # ----------------------------- ПОГОДА -----------------------------
@@ -540,6 +588,9 @@ def pick_prompt(items, recent_titles, style):
 новина — обирай її в першу чергу.
 Обери {PICK_WHAT[style]}
 
+НЕ НОВИНА (не обирай): довідкові статті та інструкції («як оформити…», «що потрібно знати про…»),
+опис правил, які діють уже давно (наприклад, «з 1 січня 2024 року…»), сторінки-пам'ятки сайтів мерії та МВС.
+Обирай лише те, що сталося, оголошено або змінилося за останні дні.
 Уникай: реклами, результатів спортивних матчів, світських пліток, дрібних кримінальних новин,
 новин, що не стосуються Чехії (якщо вони не дуже важливі для українців у Чехії).
 Політику Чехії подавай лише якщо вона прямо впливає на людей (закони, виплати, ціни).
@@ -992,7 +1043,7 @@ def main():
     recent_titles = ([p["headline"] for p in recent if p.get("headline")][-20:]
                      + [p["source_title"] for p in recent if p.get("source_title")][-20:])
     try:
-        for attempt in (1, 2):
+        for attempt in (1, 2, 3):
             pick = ask_gemini(pick_prompt(items, recent_titles, style), "index")
             index = pick.get("index")
             if not isinstance(index, int) or not 0 <= index < len(items):
@@ -1002,17 +1053,22 @@ def main():
                 item["link"] = resolve_google_link(item["link"])
                 print(f"[ok] Настоящая ссылка: {item['link']}")
             # Ссылка Google News раскрывается только теперь — проверяем, не публиковали ли эту статью
-            if not already_posted(item["title"], item["link"], state):
+            reason = "это уже было в группе" if already_posted(item["title"], item["link"], state) else ""
+            if not reason:
+                article_text, page_image, published, how = load_article(item["link"])
+                reason = too_old(item, published, how)
+                if published:
+                    print(f"[ok] Дата статьи: {published.isoformat()} ({how})")
+            if not reason:
                 break
-            print(f"[!] Это уже было в группе: {item['link']} — выбираем другую новость")
+            print(f"[!] Не подходит ({reason}): {item['link']} — выбираем другую новость")
             items.pop(index)
-            if attempt == 2 or not items:
+            if attempt == 3 or not items:
                 raise RuntimeError("подходящей новой новости не нашлось")
         related = [items[j] for j in pick.get("related", [])
                    if isinstance(j, int) and 0 <= j < len(items) and j != index]
         print(f"[ok] Выбрана новость: ({item['source']}) {item['title']}")
 
-        article_text, page_image = load_article(item["link"])
         if len(article_text) < 300 and len(item.get("rss_text", "")) > len(article_text):
             article_text = item["rss_text"]
         print(f"[ok] Текст статьи: {len(article_text)} символов")
