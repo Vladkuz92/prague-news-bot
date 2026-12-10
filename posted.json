@@ -59,6 +59,12 @@
       "link": "https://proukrainu.blesk.cz/dpp-dpc-chy-trudovyj-dogovir-yak-ukrayinczyam-ne-pomylytysya-z-oformlennyam-roboty-v-chehiyi/",
       "headline": "DPP, DPČ та трудовий договір: правила працевлаштування українців у Чехії",
       "source_title": "DPP, DPČ чи трудовий договір – як українцям не помилитися з оформленням роботи в Чехії"
+    },
+    {
+      "date": "2026-12-10",
+      "link": "https://metropolevsech.eu/cs/news/verejne-zdravotni-pojisteni-pro-deti-s-dlouhodobym-pobytem/",
+      "headline": "Обов'язкове державне медстрахування для дітей із довготривалим проживанням у Чехії",
+      "source_title": "Veřejné zdravotní pojištění pro děti s dlouhodobým pobytem - Metropole všech"
     }
   ],
   "slots": [
@@ -70,6 +76,7 @@
     "2026-12-08 13:30",
     "2026-12-08 19:00",
     "2026-12-09 08:30",
-    "2026-12-09 19:00"
+    "2026-12-09 19:00",
+    "2026-12-10 08:30"
   ]
 }
