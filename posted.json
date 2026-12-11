@@ -89,6 +89,30 @@
       "link": "https://www.novinky.cz/clanek/internet-a-pc-utok-na-weby-vnitra-nefunguji-ani-stranky-policie-a-hasicu-40613258",
       "headline": "",
       "source_title": "Česko pod palbou hackerů. Mimo provoz jsou weby státu, policie i hasičů"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://www.novinky.cz/clanek/krimi-nakloneny-strom-zastavil-provoz-vlaku-mezi-stanicemi-praha-uhrineves-a-ricany-40613292",
+      "headline": "Зупинено рух поїздів між станціями Praha-Uhříněves та Říčany через похилене дерево",
+      "source_title": "Nakloněný strom zastavil provoz vlaků mezi stanicemi Praha-Uhříněves a Říčany"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNeXZ1c21uT1Radk1tZG1VTzJuVEtjSTMwX19haTNRZU1YZlFMQmFXemt5ZF9KVHJBM0psOWxTNG4zZGM0SnJFWFJ5Z3Vuby13cmJxNXZZdmhaVnI2UmpaYjV0a3YyTndLSkU1aS04TFFtRnNUY3hFYVZKdk4wUTNVNW5hTDNWVWY4aHc5UXk5ZVNFOTVOUHZNbFBwMTlCWHJnZ1l0cTVIbE1lTGt2Q0trWGh2UGdPRWV1dmswWmRTNA?oc=5",
+      "headline": "",
+      "source_title": "Nakloněný strom zastavil provoz vlaků mezi stanicemi Praha-Uhříněves a Říčany - Novinky"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPVVplTy03ZXoxOXpLbW5BRF9zb0k5UG9zYW81emwzVmFoTXdIYzBhSFFhcnVpR0dKRlZSYi1tQlBWS0RPeWlyQV9ZQ0MwMG83Y2g3bVhRZG40dUd4MDE1UUZpVEx6UFNvMFo0SXZOR01Sa3dRMWVsNDg0eklXRENGbmZpM3Blc1NrVlF0VlRYMG9hS3VFM3dEa21McldFWGpuYll1VHNWME1YaHhlRG9NNnFLSVE2ZGYyalJvM3RDYw?oc=5",
+      "headline": "",
+      "source_title": "Strom zastavil vlaky mezi Prahou a Říčany. Jezdí náhradní autobusy - Blesk.cz"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://www.irozhlas.cz/zpravy-domov/mezi-prahou-a-ricany-nejezdi-vlaky-hasici-na-miste-odstranuji-nakloneny-strom_2612110759_aha",
+      "headline": "",
+      "source_title": "Mezi Prahou a Říčany nejezdí vlaky. Hasiči na místě odstraňují nakloněný strom"
     }
   ],
   "slots": [
@@ -102,6 +126,7 @@
     "2026-12-09 08:30",
     "2026-12-09 19:00",
     "2026-12-10 08:30",
-    "2026-12-10 19:00"
+    "2026-12-10 19:00",
+    "2026-12-11 08:30"
   ]
 }
