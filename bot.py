@@ -58,6 +58,7 @@ GEMINI_TIMEOUT = 120         # сколько секунд ждать ответ
 
 FORCE = os.getenv("FORCE", "false").lower() == "true"     # запуск вручную — постить сразу
 DRY_RUN = os.getenv("DRY_RUN", "false").lower() == "true"  # не отправлять, только показать
+DRY_RUN_SKIP_IMAGE_CHECK = False  # True — не проверять картинку (только для отладки)
 
 STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "posted.json")
 MAX_AGE_HOURS = 24
@@ -551,6 +552,57 @@ def ask_gemini(prompt, required_field):
     raise RuntimeError(f"Gemini не ответил: {last_error}")
 
 
+IMAGE_CHECK_BUDGET = 150  # секунд на проверку картинки; не успели — пост без картинки
+
+
+def image_ok(image_url, post_text):
+    """Gemini смотрит на картинку: подходит ли к посту и нет ли крови, раненых, тел.
+    True — картинку ставим; False — пост выходит без картинки (в том числе если проверить не удалось)."""
+    import base64
+    try:
+        r = requests.get(image_url, headers=BROWSER_HEADERS, timeout=20)
+        r.raise_for_status()
+        mime = r.headers.get("Content-Type", "image/jpeg").split(";")[0].strip()
+        if not mime.startswith("image/") or len(r.content) > 6_000_000:
+            print(f"[!] Картинка не подходит для проверки ({mime}, {len(r.content)} байт) — пост без картинки")
+            return False
+        data = base64.b64encode(r.content).decode()
+    except Exception as e:
+        print(f"[!] Не удалось скачать картинку: {e} — пост без картинки")
+        return False
+    plain = re.sub(r"<[^>]+>", "", html.unescape(post_text))[:1500]
+    prompt = f"""Це картинка, яку бот хоче поставити над постом у Telegram-групі українців у Празі. Текст поста:
+---
+{plain}
+---
+Дай відповідь двома пунктами:
+1) "fits": картинка відповідає темі поста (те саме місце, подія, люди чи предмет, про які пост)? true/false
+2) "graphic": на картинці є кров, поранені, тіла загиблих, жорстокі сцени, руйнування з жертвами? true/false
+Поверни ТІЛЬКИ JSON: {{"fits": true/false, "graphic": true/false, "why": "<коротко>"}}"""
+    if not _MODELS_CACHE:
+        _MODELS_CACHE.extend(list_gemini_models())
+    body = {"contents": [{"parts": [{"inline_data": {"mime_type": mime, "data": data}}, {"text": prompt}]}],
+            "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
+    deadline = time.time() + IMAGE_CHECK_BUDGET
+    for model in list(_MODELS_CACHE):
+        if time.time() > deadline:
+            break
+        try:
+            resp = requests.post(f"{GEMINI_API}/models/{model}:generateContent", params={"key": GEMINI_KEY},
+                                 json=body, timeout=60)
+            resp.raise_for_status()
+            text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+            ans = json.loads(re.sub(r"^```(?:json)?|```$", "", text.strip()).strip())
+            ok = ans.get("fits") is True and ans.get("graphic") is False
+            print(f"[ok] Проверка картинки ({model}): подходит={ans.get('fits')}, жёсткая={ans.get('graphic')} — "
+                  f"{ans.get('why', '')} → {'ставим' if ok else 'пост без картинки'}")
+            return ok
+        except Exception as e:
+            print(f"[!] Проверка картинки, {model}: {e}")
+    print("[!] Картинку проверить не удалось — пост без картинки")
+    return False
+
+
 def news_list(items):
     lines = []
     for i, it in enumerate(items):
@@ -666,6 +718,10 @@ def write_prompt(main_item, related, article_text, style):
 
 ВАЖЛИВО: використовуй лише факти з цих матеріалів. Нічого не вигадуй —
 ні цифр, ні дат, ні цитат, ні подробиць, яких тут немає.
+
+НЕ ВТРАЧАЙ ГОЛОВНИЙ КОНТЕКСТ: заголовок і текст поста мають передавати головне з заголовка статті —
+привід, причину, місце й подію (наприклад, якщо стаття «пожертвує 100 млн після ударів по Запоріжжю» —
+у пості обов'язково має бути «після ударів по Запоріжжю»). Не обрізай новину до однієї деталі.
 
 {task}"""
 
@@ -1082,6 +1138,8 @@ def main():
 
     text = format_post(choice, item, style, weather)
     image = item.get("image") or page_image
+    if image and not DRY_RUN_SKIP_IMAGE_CHECK and not image_ok(image, text):
+        image = ""
     if not publish(text, image):
         return
 
