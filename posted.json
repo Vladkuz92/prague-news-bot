@@ -167,6 +167,12 @@
       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOQi1vRjN0bldFNEIwaFp2bXpHbERxS1RTVmtOdnlYZktNSWJMeWhGS2VRX2JCNk5wQzFkNmJCZVBYNjlJWktYaDE5LWhRRVJISkFVVW5KX1Q4ZVBfLWNPVFY1VVoxMUw5N3FWZnZaTVJNX09IUGxCNFhJbGdpOTJWM0YyRGJrWkJSUVoyRTRqeG9RRjFiVWZuMlFqUm9SNG5JVC1ndzZzNVNiQjhuQTRUbEdTNHdNa1VqRFBTVkN4Y3gyNUFUaTRWeVVn?oc=5",
       "headline": "",
       "source_title": "Єврокомісія уточнила правила тимчасового захисту українців у ЄС: кого перевірятимуть і які документи потрібні - ProUkrainu"
+    },
+    {
+      "date": "2026-12-12",
+      "link": "https://proukrainu.blesk.cz/cheskyj-pidpryyemecz-pozhertvuye-shhe-100-mln-kron-na-dopomogu-ukrayini-pislya-udariv-po-zaporizhzhyu/",
+      "headline": "Чеський підприємець виділить ще 100 млн крон на допомогу Україні",
+      "source_title": "Чеський підприємець пожертвує ще 100 млн крон на допомогу Україні після ударів по Запоріжжю"
     }
   ],
   "slots": [
@@ -184,6 +190,7 @@
     "2026-12-11 08:30",
     "2026-12-11 13:30",
     "2026-12-11 17:00",
-    "2026-12-11 19:00"
+    "2026-12-11 19:00",
+    "2026-12-12 08:30"
   ]
 }
