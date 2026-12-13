@@ -98,13 +98,25 @@ FEEDS = {
         "DPP OR výluka OR tramvaje OR metro OR \"Lítačka\" Praha"),
     "Google News: Чехія (укр.)": _gnews(
         "Чехія українці OR Прага OR \"тимчасовий захист\" Чехія", "uk"),
+    # добавлено 13.12.2026: сайты, которые не пускают бота напрямую, — через поиск Google News
+    "Google News: AroundPrague": _gnews("site:aroundprague.cz", "cs", 2),
+    "Google News: New in Prague": _gnews("site:newinprague.cz", "cs", 7),
+    "Google News: iDNES Praha": _gnews("site:idnes.cz Praha"),
+    # добавлено 13.12.2026: сбои транспорта PID (берём только крупное в самой Праге, см. FEED_FILTERS)
+    "PID mimořádnosti": "https://pid.cz/feed/rss-mimoradnosti",
+}
+
+# Фильтр для отдельных лент: новость берётся, только если в заголовке/описании есть такие слова.
+# В ленте PID много мелких сбоев автобусов в области — оставляем метро, трамваи и перекрытия в Праге.
+FEED_FILTERS = {
+    "PID mimořádnosti": re.compile(r"\bmetr|tramvaj|Praha|Praze|pražsk|uzavírk|výluk|přerušen", re.I),
 }
 
 # Источники, которые пишут прямо для украинцев — ИИ видит их со звёздочкой ⭐ и выбирает в первую очередь.
 # Мэрия (Metropole všech) и МВД (Naši Ukrajinci) без звёздочки с 10.12.2026: там в основном справки, а не новости.
 PRIORITY_SITES = re.compile(r"proukrainu|vinegret|420on|icpraha|ic praha|integrační centrum", re.I)
 # Для страниц со старыми материалами (портал МВД, мэрия) — разрешаем возраст до 7 дней
-SLOW_FEEDS = {"Google News: Naši Ukrajinci": 7 * 24, "Google News: Metropole všech": 7 * 24,
+SLOW_FEEDS = {"Google News: New in Prague": 7 * 24, "Google News: Naši Ukrajinci": 7 * 24, "Google News: Metropole všech": 7 * 24,
               "Google News: Ukrajinci v Česku": 3 * 24, "Google News: ProUkrainu": 48,
               "Google News: Vinegret": 48, "Google News: 420on": 48}
 
@@ -280,6 +292,8 @@ def fetch_news(feeds=None, max_age_hours=MAX_AGE_HOURS):
                 age_h = None
             content = " ".join(c.get("value", "") for c in entry.get("content") or [])
             summary = clean_text(entry.get("summary") or entry.get("description"))
+            if source in FEED_FILTERS and not FEED_FILTERS[source].search(title + " " + summary):
+                continue
             real_source = source
             if "news.google.com" in url:
                 src_tag = entry.get("source") or {}
@@ -702,7 +716,10 @@ STYLE_RULES = """ПРАВИЛА СТИЛЮ (обов'язково):
 7. Якщо є розподіл «що працює / що ні», умови, строки, адреси — оформи коротким списком, кожен пункт з нового рядка через «- ».
 8. НЕ давай обіцянок від імені каналу («опублікуємо», «повідомимо», «стежимо»).
 9. 2-5 коротких абзаців по 1-3 речення, розділених порожнім рядком. Не копіюй чужі тексти — пиши своїми словами.
-10. Не вставляй посилань у текст (посилання на джерело бот додасть сам). Без політики, без образ."""
+10. Не вставляй посилань у текст (посилання на джерело бот додасть сам). Без політики, без образ.
+11. Номери телефонів, адреси, години роботи, дати, суми, e-mail переписуй зі статті ТОЧНО, нічого не пропускай.
+    Якщо пишеш «телефонуйте», «пишіть», «приходьте» - поруч обов'язково має бути сам номер / адреса.
+    Якщо в статті номера чи адреси немає - напиши «подробиці та контакти - у джерелі», а не «за спеціальним номером»."""
 
 _JSON_SHAPE = """Поверни ТІЛЬКИ JSON такого вигляду:
 {{
@@ -758,9 +775,12 @@ WEEKEND_PAGES = {
     "Eventland": ("https://eventland.eu/prague/weekend/", r"^https://eventland\.eu/prague/event/\d+/"),
     "AllEvents": ("https://allevents.in/prague/this-weekend", r"^https://allevents\.in/prague/[^/]+/\d{6,}"),
     "Vinegret": ("https://www.vinegret.cz/afisha", r"^https://www\.vinegret\.cz/\d{5,}/"),
+    # добавлено 13.12.2026: украинские концерты и события в Праге
+    "Karabas": ("https://praha.karabas.com/", r"^https://praha\.karabas\.com/(?!order/|ua/|en/|cs/)[\w-]{4,}/?$"),
+    "Concert.ua": ("https://concert.ua/en/catalog/prague/all-categories", r"^https://concert\.ua/en/event/[\w-]+-prague"),
 }
 # Сайты, где чаще бывают события для украинцев — в приоритете
-WEEKEND_PRIORITY = {"Vinegret"}
+WEEKEND_PRIORITY = {"Vinegret", "Karabas", "Concert.ua"}
 WEEKEND_FEEDS = {
     "Google News: víkend v Praze": _gnews("víkend Praha akce OR \"tipy na víkend\" Praha OR \"co dělat o víkendu\" Praha", "cs", 4),
     "Google News: українці Прага події": _gnews("Прага концерт OR Прага вихідні OR Прага фестиваль OR \"українці в Празі\"", "uk", 7),
