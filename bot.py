@@ -1146,7 +1146,9 @@ def main():
         return
 
     text = format_post(choice, item, style, weather)
-    image = item.get("image") or page_image
+    # С 13.12.2026: сначала большая картинка со страницы статьи (og:image), картинка из RSS — только если её нет
+    # (в RSS часто маленькая миниатюра, и Telegram показывает её значком сбоку, а не крупно над текстом)
+    image = page_image or item.get("image")
     if image and not DRY_RUN_SKIP_IMAGE_CHECK and not image_ok(image, text):
         image = ""
     if not publish(text, image):
