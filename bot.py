@@ -39,8 +39,8 @@ def _times(name, default):
 
 # Время постов (по Праге), формат ЧЧ:ММ через запятую.
 MORNING_TIMES = _times("MORNING_TIMES", "8:30")
-LIVELY_TIMES = _times("LIVELY_TIMES", "13:30")
-NEWS_TIMES = _times("NEWS_TIMES", "19:00")
+LIVELY_TIMES = _times("LIVELY_TIMES", "10:30,13:30,20:30")
+NEWS_TIMES = _times("NEWS_TIMES", "12:00,15:00,16:30,19:00")
 WEEKEND_TIMES = _times("WEEKEND_TIMES", "17:00")  # афиша «Куди піти на вихідних» — только по пятницам
 WEEKEND_WEEKDAY = 4  # пятница (понедельник = 0)
 STYLES = ("morning", "lively", "news", "weekend", "weekend_check")
