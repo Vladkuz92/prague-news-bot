@@ -1175,8 +1175,8 @@ def main():
             if not reason:
                 article_text, page_image, published, how = load_article(item["link"])
                 if how == ARTICLE_FAILED:
-                    # последняя попытка — публикуем хотя бы по заголовку, чтобы слот не пропал
-                    reason = "" if attempt == 3 else "сайт статьи не открылся (нет текста и картинки)"
+                    # с 13.12.2026 (решение пользователя): по одному заголовку не пишем — лучше пропустить слот
+                    reason = "сайт статьи не открылся (нет текста и картинки)"
                 else:
                     reason = too_old(item, published, how)
                 if published:
