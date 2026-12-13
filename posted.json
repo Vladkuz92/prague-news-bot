@@ -185,6 +185,18 @@
       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVzB2OEFPVjcxWU5EVlQ0c2dLQWRLVVo3NkdQeU9ZcmhTMnhRMHBMYTRBeENCcDVxY1dXa2xENHNtRjhiQ3J2QU9WajRIOHpsUHYwZWtibnVtOEt0NjlMcExCd05CVDBBN0JGSXRuMzJRQ0U2d1V2bHQ4dDE4ODBkWWZnWW5POG8xNmNpQURhaTdmdGVmaVpOTXRtNE1FYjlqdEhwM1E0VGdMWXFYanZKU3ZfN3BUZw?oc=5",
       "headline": "",
       "source_title": "„Praha leží na srdci mnoha lidem.“ Svatošovi vydali pohádkového průvodce městem - Radiožurnál"
+    },
+    {
+      "date": "2026-12-13",
+      "link": "https://www.seznam.cz/komentare/281706932-ukrajinci-tvori-temer-polovinu-cizincu-v-praze-kdo-je-v-poradi-za-nimi",
+      "headline": "Українці становлять майже половину іноземців у Празі",
+      "source_title": "Ukrajinci tvoří téměř polovinu cizinců v Praze. Kdo je v pořadí za nimi? - Seznam"
+    },
+    {
+      "date": "2026-12-13",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNSWdIMHpiR0tGYXV1a21kSF82OWNZd2pDdGVzeC1QcjFGUEVDbzVfaWhSU3dLang1ZFZYOVFDT2ZkSDVtbmVlTHpGcEc3Q29pVTBFaE05SEZnczJ1SWl6bm1wS0w2T2I2eUxZVFRhNXE2Sm1hdTk3UEk4TFB2bkNCZmFyTWhBWHoxdFpNTjVjbmF5SnZIOV9XbXJYLWE3QQ?oc=5",
+      "headline": "",
+      "source_title": "Ukrajinci tvoří téměř polovinu cizinců v Praze. Kdo je v pořadí za nimi? - Ekonomický magazín"
     }
   ],
   "slots": [
@@ -204,6 +216,7 @@
     "2026-12-11 17:00",
     "2026-12-11 19:00",
     "2026-12-12 08:30",
-    "2026-12-12 13:30"
+    "2026-12-12 13:30",
+    "2026-12-13 09:42 manual"
   ]
 }
