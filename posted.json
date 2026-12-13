@@ -287,6 +287,12 @@
       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNWxraWFESEc3SlZuNG1idlB4cjA4cWVqbktNVmVRbFpGb040djFjS1VIZlF6cm5YUkxfWlktdEd4amp6blBESWlfTFVteE42MHd5ZmJkZm5OcXZCMWhHQjB1ajhtcEFBcGJhU0V6alpySkJtTEdsRVdkVERxNEpJOEZGZEFvbzhUUE04Ry1hLW5WZDNMMW9VSnZsRkR0eWJUZEhMVGFGX2V2ZGVDQUYtOXJiY0Y?oc=5",
       "headline": "",
       "source_title": "S telefonem a sluchátky. Srážek chodců s tramvajemi výrazně přibylo - PrahaIN"
+    },
+    {
+      "date": "2026-12-13",
+      "link": "https://www.novinky.cz/clanek/domaci-zpravy-hlavni-mesto-praha-revitalizace-parku-na-kampe-zacne-v-breznu-oznamila-praha-40613615",
+      "headline": "У березні в Празі розпочнеться оновлення парку Kampa",
+      "source_title": "Revitalizace parku na Kampě začne v březnu, oznámila Praha"
     }
   ],
   "slots": [
@@ -315,6 +321,7 @@
     "2026-12-13 13:30",
     "2026-12-13 15:00",
     "2026-12-13 16:30",
-    "2026-12-13 19:00"
+    "2026-12-13 19:00",
+    "2026-12-13 20:30"
   ]
 }
