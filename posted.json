@@ -203,6 +203,12 @@
       "link": "https://www.seznamzpravy.cz/clanek/zdravi-plus-chripka-covid-2026-priznaky-lecba-epidemie-322434",
       "headline": "У Чехії зростає захворюваність на грип та ковід: найбільше хворіють діти",
       "source_title": "Chřipka se šíří hlavně mezi dětmi. Přibývá i covidu"
+    },
+    {
+      "date": "2026-12-13",
+      "link": "https://prazska.drbna.cz/spolecnost/908293-v-primatorske-adventni-sbirce-v-praze-se-vybralo-2930-kg-zbozi-vic-nez.html",
+      "headline": "Пражани перевершили самі себе у добрій справі 🎁",
+      "source_title": "Téměř tři tuny potravin a drogerie. Pražská adventní sbírka překonala loňský výsledek - Pražská Drbna"
     }
   ],
   "slots": [
@@ -224,6 +230,7 @@
     "2026-12-12 08:30",
     "2026-12-12 13:30",
     "2026-12-13 09:42 manual",
-    "2026-12-13 09:43 manual"
+    "2026-12-13 09:43 manual",
+    "2026-12-13 09:46 manual"
   ]
 }
