@@ -221,6 +221,36 @@
       "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNcmpiYndrWHdQTXNZMTYtcXV2SmtKU2FqVTk4UUZhNjJJMXBuYWdWUU1GQUhpbTUxWjJqZzRaSkJmVUhmeUhmRXdPd0w2S1BvWkxSazBLTXlZZjRseHotcDh3NVBHVGRMSWRIWFVYVkYzcGZJTVdZcTBkNVdUNVF3WW51QXpvWmpDV1BVQ0JPcTlFaTlOcFFrbW50U0tsbVdOUUl1dlRNXy03blFsQk5nQlBHWVhCNXhQV28zbg?oc=5",
       "headline": "",
       "source_title": "Splašený kufr, šuplík nebo šukafon. V Praze dojezdily legendární vlaky ‚osmdesetdesítky‘ - iROZHLAS"
+    },
+    {
+      "date": "2026-12-13",
+      "link": "https://proukrainu.blesk.cz/negoda-vplyvaye-na-lyzhnyj-sezon-u-chehiyi-mozhlyvi-lavyny/",
+      "headline": "Негода в горах: у Крконошах зросла небезпека лавин 🏔️",
+      "source_title": "Негода впливає на лижний сезон у Чехії – можливі лавини"
+    },
+    {
+      "date": "2026-12-13",
+      "link": "https://www.novinky.cz/clanek/krimi-proboril-se-do-labe-a-zapadl-do-zaveji-horska-sluzba-zachranovala-v-krkonosich-turisty-40613579",
+      "headline": "",
+      "source_title": "Probořil se do Labe a zapadl do závějí. Horská služba zachraňovala v Krkonoších turisty"
+    },
+    {
+      "date": "2026-12-13",
+      "link": "https://www.irozhlas.cz/zpravy-domov/lavinove-nebezpeci-v-krkonosich-stouplo-na-druhy-stupen-horsti-zachranari_2612131132_bva",
+      "headline": "",
+      "source_title": "Lavinové nebezpečí v Krkonoších stouplo na druhý stupeň. Horští záchranáři očekávají zhoršení situace"
+    },
+    {
+      "date": "2026-12-13",
+      "link": "https://www.novinky.cz/clanek/domaci-zpravy-liberecky-kraj-silnicari-kvuli-snezeni-uzavreli-pro-nakladni-auta-tah-na-harrachov-40613575",
+      "headline": "",
+      "source_title": "Silničáři kvůli sněžení uzavřeli pro nákladní auta tah na Harrachov"
+    },
+    {
+      "date": "2026-12-13",
+      "link": "https://www.novinky.cz/clanek/domaci-zpravy-kralovehradecky-kraj-v-krkonosich-stoupl-stupen-lavinoveho-nebezpeci-na-druhy-stupen-40613572",
+      "headline": "",
+      "source_title": "V Krkonoších stoupl stupeň lavinového nebezpečí"
     }
   ],
   "slots": [
@@ -244,6 +274,7 @@
     "2026-12-13 09:42 manual",
     "2026-12-13 09:43 manual",
     "2026-12-13 09:46 manual",
-    "2026-12-13 10:30"
+    "2026-12-13 10:30",
+    "2026-12-13 12:00"
   ]
 }
