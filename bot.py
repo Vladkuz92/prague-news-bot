@@ -709,9 +709,34 @@ LIVELY_TASK = """Напиши КОРОТКИЙ ЖИВИЙ пост {lang} — я
 """ + TAGS_RULE
 
 
+# С 13.12.2026 новости (и утренняя «Новина дня») пишутся в стиле живого поста — по решению пользователя.
+NEWS_LIVELY_TASK = """Напиши пост-новину {lang} у ЖИВОМУ стилі — як автор каналу, що по-людськи розповідає землякам у Празі,
+що сталося і що це означає для них. Не діли пост на «сухий факт» і «обговорення» — один живий текст.
+Стиль:
+- заголовок — коротка яскрава фраза, в кінці одне доречне емодзі;
+- далі 3-5 ДУЖЕ коротких абзаців по 1-2 речення, розділених порожнім рядком;
+- спочатку суть простими словами (що, де, коли, головні цифри зі статті);
+- потім 1-2 речення, що це означає саме для українців у Празі й на що звернути увагу (куди звернутися, що перевірити);
+- остання фраза — коротка жива концовка від себе; БЕЗ запитань до читачів і без закликів писати в коментарях;
+- можна 1-2 емодзі в тексті, без перебору.
+ТОН ЗА ТЕМОЮ: жарти й іронія — лише в легких історіях. Якщо тема серйозна (закони, виплати, документи, гроші,
+здоров'я, події з постраждалими) — без жартів: просто, по-людськи, турботливо.
+Не давай юридичних чи податкових порад як остаточних — радь уточнювати на офіційних сайтах.
+Будь політично нейтральним, без оцінок політиків і партій.
+Не вставляй посилань у текст (посилання на джерело бот додасть сам). Не копіюй чужі тексти — пиши своїми словами.
+Чеські назви вулиць, станцій, установ можна залишати як є.
+Поверни ТІЛЬКИ JSON такого вигляду:
+{{
+  "headline": "<заголовок з емодзі в кінці, до 80 символів>",
+  "body": "<короткі абзаци, розділені порожнім рядком>",
+  "hashtags": ["#Прага", "..."]
+}}
+""" + TAGS_RULE
+
+
 def write_prompt(main_item, related, article_text, style):
     others = "\n".join(f"- ({it['source']}) {it['title']} — {it['summary'][:200]}" for it in related[:4])
-    task = (LIVELY_TASK if style == "lively" else NEWS_TASK).format(lang=LANGUAGE)
+    task = (LIVELY_TASK if style == "lively" else NEWS_LIVELY_TASK).format(lang=LANGUAGE)
     return f"""{ROLE}
 
 Головна новина ({main_item['source']}): {main_item['title']}
@@ -968,11 +993,8 @@ def tag_line(hashtags):
 def format_post(choice, item, style="news", weather=""):
     esc = lambda s: html.escape(str(s or "").strip())
     tags = esc(tag_line(choice.get("hashtags")))
-    if style == "lively":
-        # с 13.12.2026 и у живого поста в конце ссылка на источник (перед тегами)
-        source = f'🔗 <a href="{html.escape(item["link"], quote=True)}">Джерело: {esc(item["source"])}</a>'
-        return f"<b>{esc(choice.get('headline'))}</b>\n\n{esc(choice.get('body'))}\n\n{source}\n{tags}"
-    emoji = choice.get("emoji") or "📰"
+    # С 13.12.2026 все посты (живые, новости, утро) — в живом формате: заголовок, текст, источник, теги
+    source = f'🔗 <a href="{html.escape(item["link"], quote=True)}">Джерело: {esc(item["source"])}</a>'
     parts = []
     if style == "morning":
         now = dt.datetime.now(TIMEZONE)
@@ -981,11 +1003,9 @@ def format_post(choice, item, style="news", weather=""):
             parts.append(weather)
         parts.append("📌 <b>Новина дня</b>")
     parts += [
-        f"{esc(emoji)} <b>{esc(choice.get('headline'))}</b>".strip(),
-        esc(choice.get("news")),
-        f"💬 {esc(choice.get('discussion'))}" if str(choice.get("discussion") or "").strip() else "",
-        f'🔗 <a href="{html.escape(item["link"], quote=True)}">Джерело: {esc(item["source"])}</a>',
-        tags,
+        f"<b>{esc(choice.get('headline'))}</b>",
+        esc(choice.get("body")),
+        f"{source}\n{tags}",
     ]
     return "\n\n".join(p for p in parts if p)
 
@@ -1139,7 +1159,7 @@ def main():
         print(f"[ok] Текст статьи: {len(article_text)} символов")
 
         choice = ask_gemini(write_prompt(item, related, article_text, style),
-                            "body" if style == "lively" else "news")
+                            "body")
     except Exception as e:
         # Без ИИ не публикуем (иначе вышел бы сырой чешский текст) — ждём следующего раза.
         print(f"[!] ИИ не ответил, этот пост пропускаем: {e}")
