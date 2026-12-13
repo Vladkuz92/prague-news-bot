@@ -197,6 +197,12 @@
       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNSWdIMHpiR0tGYXV1a21kSF82OWNZd2pDdGVzeC1QcjFGUEVDbzVfaWhSU3dLang1ZFZYOVFDT2ZkSDVtbmVlTHpGcEc3Q29pVTBFaE05SEZnczJ1SWl6bm1wS0w2T2I2eUxZVFRhNXE2Sm1hdTk3UEk4TFB2bkNCZmFyTWhBWHoxdFpNTjVjbmF5SnZIOV9XbXJYLWE3QQ?oc=5",
       "headline": "",
       "source_title": "Ukrajinci tvoří téměř polovinu cizinců v Praze. Kdo je v pořadí za nimi? - Ekonomický magazín"
+    },
+    {
+      "date": "2026-12-13",
+      "link": "https://www.seznamzpravy.cz/clanek/zdravi-plus-chripka-covid-2026-priznaky-lecba-epidemie-322434",
+      "headline": "У Чехії зростає захворюваність на грип та ковід: найбільше хворіють діти",
+      "source_title": "Chřipka se šíří hlavně mezi dětmi. Přibývá i covidu"
     }
   ],
   "slots": [
@@ -217,6 +223,7 @@
     "2026-12-11 19:00",
     "2026-12-12 08:30",
     "2026-12-12 13:30",
-    "2026-12-13 09:42 manual"
+    "2026-12-13 09:42 manual",
+    "2026-12-13 09:43 manual"
   ]
 }
