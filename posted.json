@@ -251,6 +251,12 @@
       "link": "https://www.novinky.cz/clanek/domaci-zpravy-kralovehradecky-kraj-v-krkonosich-stoupl-stupen-lavinoveho-nebezpeci-na-druhy-stupen-40613572",
       "headline": "",
       "source_title": "V Krkonoších stoupl stupeň lavinového nebezpečí"
+    },
+    {
+      "date": "2026-12-13",
+      "link": "https://proukrainu.blesk.cz/cherez-kiberataku-v-chehiyi-dosi-ne-praczyuyut-deyaki-servisy-mvs-dlya-inozemcziv/",
+      "headline": "Кібератака в Чехії: послуги для іноземців досі на паузі 💻",
+      "source_title": "Після кібератаки в Чехії частина послуг для іноземців не працюватиме і наступного тижня"
     }
   ],
   "slots": [
@@ -275,6 +281,7 @@
     "2026-12-13 09:43 manual",
     "2026-12-13 09:46 manual",
     "2026-12-13 10:30",
-    "2026-12-13 12:00"
+    "2026-12-13 12:00",
+    "2026-12-13 13:30"
   ]
 }
