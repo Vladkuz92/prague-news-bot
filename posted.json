@@ -257,6 +257,12 @@
       "link": "https://proukrainu.blesk.cz/cherez-kiberataku-v-chehiyi-dosi-ne-praczyuyut-deyaki-servisy-mvs-dlya-inozemcziv/",
       "headline": "Кібератака в Чехії: послуги для іноземців досі на паузі 💻",
       "source_title": "Після кібератаки в Чехії частина послуг для іноземців не працюватиме і наступного тижня"
+    },
+    {
+      "date": "2026-12-13",
+      "link": "https://proukrainu.blesk.cz/u-chehiyi-zakryly-viddilennya-mvs-ta-czentry-dopomogy-ukrayinczyam-kudy-zvertatysya-pid-chas-pryzupynennya-roboty/",
+      "headline": "З 14 грудня у Чехії призупиняють роботу всі відділення МВС та центри KACPU",
+      "source_title": "У Чехії закрили відділення МВС та центри допомоги українцям: куди звертатися під час призупинення роботи"
     }
   ],
   "slots": [
@@ -282,6 +288,7 @@
     "2026-12-13 09:46 manual",
     "2026-12-13 10:30",
     "2026-12-13 12:00",
-    "2026-12-13 13:30"
+    "2026-12-13 13:30",
+    "2026-12-13 15:00"
   ]
 }
