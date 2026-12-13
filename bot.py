@@ -392,6 +392,9 @@ def article_date(page, image):
     return None, ""
 
 
+ARTICLE_FAILED = "не открылась"  # с 13.12.2026: сайт не пустил бота — берём другую новость (нет ни текста, ни картинки)
+
+
 def load_article(url):
     """Открывает статью: возвращает (полный текст, картинка og:image, дата статьи, откуда дата)."""
     try:
@@ -400,7 +403,7 @@ def load_article(url):
         page = r.text[:800000]
     except Exception as e:
         print(f"[!] Не удалось открыть статью: {e}")
-        return "", "", None, ""
+        return "", "", None, ARTICLE_FAILED
 
     image = ""
     for prop in ("og:image", "twitter:image"):
@@ -572,7 +575,7 @@ IMAGE_CHECK_BUDGET = 150  # секунд на проверку картинки;
 
 def image_ok(image_url, post_text):
     """Gemini смотрит на картинку: подходит ли к посту и нет ли крови, раненых, тел.
-    True — картинку ставим; False — пост выходит без картинки (в том числе если проверить не удалось)."""
+    True — ставим; False — без картинки; None — проверить не удалось (решает unchecked_image_ok)."""
     import base64
     try:
         r = requests.get(image_url, headers=BROWSER_HEADERS, timeout=20)
@@ -583,8 +586,8 @@ def image_ok(image_url, post_text):
             return False
         data = base64.b64encode(r.content).decode()
     except Exception as e:
-        print(f"[!] Не удалось скачать картинку: {e} — пост без картинки")
-        return False
+        print(f"[!] Не удалось скачать картинку для проверки: {e}")
+        return None
     plain = re.sub(r"<[^>]+>", "", html.unescape(post_text))[:1500]
     prompt = f"""Це картинка, яку бот хоче поставити над постом у Telegram-каналі новин Праги для українців. Текст поста:
 ---
@@ -614,8 +617,24 @@ def image_ok(image_url, post_text):
             return ok
         except Exception as e:
             print(f"[!] Проверка картинки, {model}: {e}")
-    print("[!] Картинку проверить не удалось — пост без картинки")
-    return False
+    print("[!] Картинку проверить не удалось (Gemini не ответил)")
+    return None
+
+
+# С 13.12.2026: если ИИ не смог проверить картинку — ставим её, кроме постов на тяжёлые темы
+# (там может быть кровь или раненые, без проверки рисковать нельзя).
+HEAVY_WORDS = re.compile(r"удар|обстріл|загибл|загин|поранен|постражд|жертв|смерт|вбит|вбив|ДТП|аварі|катастроф|"
+                         r"війн|вибух|ракет|стрілян|напад|трагеді|труп|тіл[оа] ", re.I)
+
+
+def unchecked_image_ok(post_text):
+    plain = re.sub(r"<[^>]+>", "", html.unescape(post_text))
+    heavy = HEAVY_WORDS.search(plain)
+    if heavy:
+        print(f"[!] Тяжёлая тема («{heavy.group(0)}») — без проверки картинку не ставим")
+        return False
+    print("[ok] Тема обычная — ставим картинку без проверки")
+    return True
 
 
 def news_list(items):
@@ -1155,7 +1174,11 @@ def main():
             reason = "это уже было в канале" if already_posted(item["title"], item["link"], state) else ""
             if not reason:
                 article_text, page_image, published, how = load_article(item["link"])
-                reason = too_old(item, published, how)
+                if how == ARTICLE_FAILED:
+                    # последняя попытка — публикуем хотя бы по заголовку, чтобы слот не пропал
+                    reason = "" if attempt == 3 else "сайт статьи не открылся (нет текста и картинки)"
+                else:
+                    reason = too_old(item, published, how)
                 if published:
                     print(f"[ok] Дата статьи: {published.isoformat()} ({how})")
             if not reason:
@@ -1183,8 +1206,12 @@ def main():
     # С 13.12.2026: сначала большая картинка со страницы статьи (og:image), картинка из RSS — только если её нет
     # (в RSS часто маленькая миниатюра, и Telegram показывает её значком сбоку, а не крупно над текстом)
     image = page_image or item.get("image")
-    if image and not DRY_RUN_SKIP_IMAGE_CHECK and not image_ok(image, text):
-        image = ""
+    if image and not DRY_RUN_SKIP_IMAGE_CHECK:
+        verdict = image_ok(image, text)
+        if verdict is None:
+            verdict = unchecked_image_ok(text)
+        if not verdict:
+            image = ""
     if not publish(text, image):
         return
 
