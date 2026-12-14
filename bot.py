@@ -53,8 +53,10 @@ TELEGRAM_CHAT = os.getenv("TELEGRAM_CHAT", "")  # @адрес канала (@Pra
 GEMINI_KEY = os.getenv("GEMINI_API_KEY", "")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "")  # можно задать вручную; иначе бот выберет сам
 GEMINI_API = "https://generativelanguage.googleapis.com/v1beta"
-PREFERRED_MODELS = [m.strip() for m in os.getenv("PREFERRED_MODELS", "gemini-3.6-flash").split(",") if m.strip()]
+PREFERRED_MODELS = [m.strip() for m in os.getenv("PREFERRED_MODELS", "gemini-3.8-flash,gemini-3.6-flash,gemini-3-flash").split(",") if m.strip()]
 GEMINI_TIME_BUDGET = 8 * 60  # не дольше 8 минут на один запрос к ИИ
+GEMINI_ROUNDS = 2            # кругов по моделям при перегрузке (было 4)
+GEMINI_PAUSE = 13            # секунд между попытками: бесплатно 5 запросов в минуту на модель
 GEMINI_TIMEOUT = 120         # сколько секунд ждать ответа одной модели (длинный пост пишется долго)
 
 FORCE = os.getenv("FORCE", "false").lower() == "true"     # запуск вручную — постить сразу
@@ -514,6 +516,12 @@ def list_gemini_models():
         return (unstable, "lite" in name, re.search(r"-\d{3}$", name) is not None, -v)
 
     names = sorted(set(names), key=rank)
+    # С 14.12.2026: берём только модели с бесплатным лимитом (у 3.7/3.5 его нет, flash-latest = та же 3.8)
+    print(f"[..] Flash-модели у Google: {', '.join(names)}")
+    usable = [m for m in PREFERRED_MODELS if m in names]
+    if usable:
+        print(f"[ok] Модели Gemini по порядку: {', '.join(usable)}")
+        return usable
     for preferred in reversed(PREFERRED_MODELS):
         if preferred in names:
             names.remove(preferred)
@@ -539,7 +547,8 @@ def ask_gemini(prompt, required_field):
     }
     deadline = time.time() + GEMINI_TIME_BUDGET
     last_error = None
-    for round_no in range(1, 5):
+    # С 14.12.2026: не больше 2 кругов и пауза между попытками — неудачные попытки тоже съедают дневной лимит
+    for round_no in range(1, GEMINI_ROUNDS + 1):
         for model in list(models):
             if time.time() > deadline:
                 raise RuntimeError(f"Gemini не ответил вовремя: {last_error}")
@@ -549,6 +558,9 @@ def ask_gemini(prompt, required_field):
                 if r.status_code == 404:
                     models.remove(model)
                     raise LookupError(f"модель {model} недоступна")
+                if r.status_code == 429 and "PerDay" in r.text:
+                    models.remove(model)
+                    raise LookupError(f"у модели {model} кончился дневной лимит — больше её не трогаем")
                 r.raise_for_status()
                 text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
                 text = re.sub(r"^```(?:json)?|```$", "", text.strip()).strip()
@@ -562,9 +574,10 @@ def ask_gemini(prompt, required_field):
             except Exception as e:
                 last_error = e
                 print(f"[!] Gemini {model}, круг {round_no}: {e}")
-        if not models:
+                time.sleep(GEMINI_PAUSE)
+        if not models or round_no == GEMINI_ROUNDS:
             break
-        pause = 20 + 10 * round_no
+        pause = 60
         print(f"[..] Google перегружен — ждём {pause} сек и пробуем снова")
         time.sleep(pause)
     raise RuntimeError(f"Gemini не ответил: {last_error}")
@@ -617,6 +630,7 @@ def image_ok(image_url, post_text):
             return ok
         except Exception as e:
             print(f"[!] Проверка картинки, {model}: {e}")
+            time.sleep(GEMINI_PAUSE)
     print("[!] Картинку проверить не удалось (Gemini не ответил)")
     return None
 
