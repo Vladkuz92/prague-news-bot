@@ -299,6 +299,12 @@
       "link": "https://www.novinykraje.cz/2026/12/14/na-masarykove-nadrazi-se-otevrelo-nove-nastupiste-cast-vlaku-od-kladna-opet-miri-do-centra/",
       "headline": "У Празі відкрили нову платформу на вокзалі Masarykovo nádraží",
       "source_title": "Na Masarykově nádraží se otevřelo nové nástupiště. Část vlaků od Kladna opět míří do centra - Noviny kraje"
+    },
+    {
+      "date": "2026-12-14",
+      "link": "https://medium.seznam.cz/clanek/lukas-pecina-praha-kvuli-kyberutoku-vypnula-placeni-parkovani-na-co-si-dat-pozor-359064",
+      "headline": "У Празі через кібератаку вимкнули систему оплати паркування",
+      "source_title": "Praha kvůli kyberútoku vypnula placení parkování. Na co si dát pozor? - Médium.cz"
     }
   ],
   "slots": [
@@ -329,6 +335,7 @@
     "2026-12-13 16:30",
     "2026-12-13 19:00",
     "2026-12-13 20:30",
-    "2026-12-14 08:30"
+    "2026-12-14 08:30",
+    "2026-12-14 10:30"
   ]
 }
