@@ -305,6 +305,24 @@
       "link": "https://medium.seznam.cz/clanek/lukas-pecina-praha-kvuli-kyberutoku-vypnula-placeni-parkovani-na-co-si-dat-pozor-359064",
       "headline": "У Празі через кібератаку вимкнули систему оплати паркування",
       "source_title": "Praha kvůli kyberútoku vypnula placení parkování. Na co si dát pozor? - Médium.cz"
+    },
+    {
+      "date": "2026-12-14",
+      "link": "https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-v-praze-opet-funguje-system-zon-placeneho-stani-plne-v-provozu-jsou-i-urady-322877",
+      "headline": "У Празі відновили роботу платних парковок і міських урядів після кібератак",
+      "source_title": "V Praze opět funguje systém zón placeného stání, plně v provozu jsou i úřady"
+    },
+    {
+      "date": "2026-12-14",
+      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOU09SNHlQSTJ1SEUzOUlKd1ZoSXpmVk5id0ZnU0Z3Rm04b0wtQTJmSHQ5ODRjSm93THh6TTVVTk53Wnd6cHpKOUs0TTRPaGpXdWMtWEZ3OTlRZ29ZaUFFQnI0bWVHRDBUVzZHby1KTVJKRnFIc2JObl9pb1ZadzBzTGRKdUpoZ09FMGRkdmFmRHoxZEZPdVhfVWt0d2RtRHZ6MXVkS1pIRHJvMXEyZ2xIQ0lqZWRCT3c3Sk0xaDl2QjhjWnd6WU12enM2cVBGNVZUWlozbA?oc=5",
+      "headline": "",
+      "source_title": "Praha obnovila systém placeného stání, vypnutý byl kvůli kybernetickému útoku - iDNES.cz"
+    },
+    {
+      "date": "2026-12-14",
+      "link": "https://www.novinky.cz/clanek/domaci-zony-placeneho-statni-opet-funguji-40613706",
+      "headline": "",
+      "source_title": "Zóny placeného stání v Praze po kyberútocích zase fungují"
     }
   ],
   "slots": [
@@ -336,6 +354,7 @@
     "2026-12-13 19:00",
     "2026-12-13 20:30",
     "2026-12-14 08:30",
-    "2026-12-14 10:30"
+    "2026-12-14 10:30",
+    "2026-12-14 13:30"
   ]
 }
