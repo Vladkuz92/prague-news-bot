@@ -407,6 +407,12 @@
       "link": "https://dopravacek.eu/2026/12/15/kam-pro-betlemske-svetlo-v-praze-historicke-tramvaje-zastavi-na-16-mistech/",
       "headline": "Де в Празі взяти Вифлеємський вогонь: історичні трамваї зупиняться на 16 локаціях",
       "source_title": "Kam pro Betlémské světlo v Praze? Historické tramvaje zastaví na 16 místech - Dopraváček"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.novinky.cz/clanek/domaci-zpravy-hlavni-mesto-praha-v-praze-4-se-zbortila-stoka-z-roku-1931-40613991",
+      "headline": "Аварія каналізації біля парку Jezerka: у Празі 4 обмежили рух та паркування",
+      "source_title": "V Praze 4 se zbortila stoka z roku 1931"
     }
   ],
   "slots": [
@@ -448,6 +454,7 @@
     "2026-12-15 12:00",
     "2026-12-15 13:30",
     "2026-12-15 15:00",
-    "2026-12-15 19:00"
+    "2026-12-15 19:00",
+    "2026-12-15 20:00"
   ]
 }
