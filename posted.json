@@ -365,6 +365,30 @@
       "link": "https://www.novinykraje.cz/praha/2026/12/15/praha-10-poridila-zimni-ukryty-pro-kocky-lide-mohou-pomoci-i-utulkum/",
       "headline": "У Празі 10 встановлюють зимові укриття для котів та збирають допомогу",
       "source_title": "Praha 10 pořídila zimní úkryty pro kočky. Lidé mohou pomoci i útulkům - Noviny kraje"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://proukrainu.blesk.cz/migraczijni-sluzhby-dosi-lezhat-pershi-sproby-kiberataky-na-mvs-chehiyi-buly-u-2023-roczi/",
+      "headline": "Робота міграційної служби Чехії залишається ускладненою через кібератаку",
+      "source_title": "Оновлено: Міграційна служба досі «лежить». На Ходові прийняли 400 людей. Коріння кібератаки – з 2023 року"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.novinky.cz/clanek/internet-a-pc-bezpecnost-prehledne-co-vime-o-kyberutoku-ktery-vratil-cesko-do-doby-kamenne-40613890",
+      "headline": "",
+      "source_title": "PŘEHLEDNĚ: Co víme o kyberútoku, který vrátil Česko do „doby kamenné“"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.seznamzpravy.cz/clanek/domaci-politika-cesko-krucek-od-paralyzace-cekame-na-brifink-po-bezpecnostni-rade-322969",
+      "headline": "",
+      "source_title": "Česko „krůček od paralyzace“. Dopady mohly být katastrofální, řekl Babiš"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.novinky.cz/clanek/domaci-tiskova-konference-po-jednani-bezpecnostni-rady-statu-40613883",
+      "headline": "",
+      "source_title": "Tisková konference po jednání Bezpečnostní rady státu"
     }
   ],
   "slots": [
@@ -402,6 +426,7 @@
     "2026-12-14 19:00",
     "2026-12-14 20:30",
     "2026-12-15 08:30",
-    "2026-12-15 10:30"
+    "2026-12-15 10:30",
+    "2026-12-15 12:00"
   ]
 }
