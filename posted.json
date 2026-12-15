@@ -389,6 +389,12 @@
       "link": "https://www.novinky.cz/clanek/domaci-tiskova-konference-po-jednani-bezpecnostni-rady-statu-40613883",
       "headline": "",
       "source_title": "Tisková konference po jednání Bezpečnostní rady státu"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.nasepraha.cz/s-litackou-mohou-ridici-parkovat-zdarma-pribylo-dalsi-parkoviste/",
+      "headline": "З купоном PID Lítačka можна безкоштовно паркуватися на новому майданчику",
+      "source_title": "S Lítačkou mohou řidiči parkovat zdarma. Přibylo další parkoviště - NašePraha"
     }
   ],
   "slots": [
@@ -427,6 +433,7 @@
     "2026-12-14 20:30",
     "2026-12-15 08:30",
     "2026-12-15 10:30",
-    "2026-12-15 12:00"
+    "2026-12-15 12:00",
+    "2026-12-15 13:30"
   ]
 }
