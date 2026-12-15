@@ -401,6 +401,12 @@
       "link": "https://www.novinky.cz/clanek/ekonomika-system-superdavky-selhava-jsou-potreba-okamzite-upravy-vyzvaly-vladu-neziskove-organizace-40613970",
       "headline": "Неурядові організації закликали уряд Чехії змінити систему супердопомоги",
       "source_title": "Systém superdávky selhává. Jsou potřeba okamžité úpravy, vyzvaly vládu neziskové organizace"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://dopravacek.eu/2026/12/15/kam-pro-betlemske-svetlo-v-praze-historicke-tramvaje-zastavi-na-16-mistech/",
+      "headline": "Де в Празі взяти Вифлеємський вогонь: історичні трамваї зупиняться на 16 локаціях",
+      "source_title": "Kam pro Betlémské světlo v Praze? Historické tramvaje zastaví na 16 místech - Dopraváček"
     }
   ],
   "slots": [
@@ -441,6 +447,7 @@
     "2026-12-15 10:30",
     "2026-12-15 12:00",
     "2026-12-15 13:30",
-    "2026-12-15 15:00"
+    "2026-12-15 15:00",
+    "2026-12-15 19:00"
   ]
 }
