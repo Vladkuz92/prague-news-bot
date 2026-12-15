@@ -39,8 +39,8 @@ def _times(name, default):
 
 # Время постов (по Праге), формат ЧЧ:ММ через запятую.
 MORNING_TIMES = _times("MORNING_TIMES", "8:30")
-LIVELY_TIMES = _times("LIVELY_TIMES", "10:30,13:30,20:30")
-NEWS_TIMES = _times("NEWS_TIMES", "12:00,15:00,16:30,19:00")
+LIVELY_TIMES = _times("LIVELY_TIMES", "11:00,13:30,20:00")
+NEWS_TIMES = _times("NEWS_TIMES", "9:30,12:00,14:30,15:30,16:30,17:30,19:00,21:00")  # 12 постов в день с 15.12.2026
 WEEKEND_TIMES = _times("WEEKEND_TIMES", "17:00")  # афиша «Куди піти на вихідних» — только по пятницам
 WEEKEND_WEEKDAY = 4  # пятница (понедельник = 0)
 STYLES = ("morning", "lively", "news", "weekend", "weekend_check")
@@ -1220,12 +1220,17 @@ def main():
     # С 13.12.2026: сначала большая картинка со страницы статьи (og:image), картинка из RSS — только если её нет
     # (в RSS часто маленькая миниатюра, и Telegram показывает её значком сбоку, а не крупно над текстом)
     image = page_image or item.get("image")
+    # С 15.12.2026: ИИ проверяет картинку только у тяжёлых тем (экономия запросов Gemini: пост = 2 запроса вместо 3).
+    # Тяжёлая тема и проверить не удалось — без картинки.
     if image and not DRY_RUN_SKIP_IMAGE_CHECK:
-        verdict = image_ok(image, text)
-        if verdict is None:
-            verdict = unchecked_image_ok(text)
-        if not verdict:
-            image = ""
+        plain = re.sub(r"<[^>]+>", "", html.unescape(text))
+        heavy = HEAVY_WORDS.search(plain)
+        if heavy:
+            print(f"[..] Тяжёлая тема («{heavy.group(0)}») — проверяем картинку")
+            if not image_ok(image, text):
+                image = ""
+        else:
+            print("[ok] Обычная тема — картинку ставим без проверки ИИ")
     if not publish(text, image):
         return
 
