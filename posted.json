@@ -359,6 +359,12 @@
       "link": "https://www.novinky.cz/clanek/domaci-zpravy-hlavni-mesto-praha-tisice-lidi-v-praze-4-a-12-jsou-opet-bez-dodavek-tepla-a-teple-vody-40613856",
       "headline": "",
       "source_title": "Tisíce lidí v Praze 4 a 12 jsou opět bez dodávek tepla a teplé vody"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.novinykraje.cz/praha/2026/12/15/praha-10-poridila-zimni-ukryty-pro-kocky-lide-mohou-pomoci-i-utulkum/",
+      "headline": "У Празі 10 встановлюють зимові укриття для котів та збирають допомогу",
+      "source_title": "Praha 10 pořídila zimní úkryty pro kočky. Lidé mohou pomoci i útulkům - Noviny kraje"
     }
   ],
   "slots": [
@@ -395,6 +401,7 @@
     "2026-12-14 16:30",
     "2026-12-14 19:00",
     "2026-12-14 20:30",
-    "2026-12-15 08:30"
+    "2026-12-15 08:30",
+    "2026-12-15 10:30"
   ]
 }
