@@ -347,6 +347,18 @@
       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQRzJOakZMMVQzNEUyUGo3Z1cyNTlYMk85V3IxQVFXTzdGMTJjNGpVeW9ZYzViSE9icEs1LW1GTTRPNmEyeHJZWWxiWGV5OGt3c3hKaWN1TnJhaXJIcmxDd0JhZjhac3V4VG1jaWNBdTVOalVONk9DWHdEWTEzcWtsSHVLUmdmZ3BMMkt5NlpiMjl6enJXVm5xUjM5dTgyNVR4TkZDX1NEdXF1MWkzWjdqcTVJRHZSY3R6eXVVWWtvZw?oc=5",
       "headline": "",
       "source_title": "Bikesharing pro lidi s Lítačkou poskytnou už tři společnosti, zdarma budou denně čtyři jízdy - Pražský patriot"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-na-praze-4-a-12-opravuji-horkovody-dodavky-tepla-se-maji-vratit-v-noci-322952",
+      "headline": "Ремонт тепломереж у Praha 4 та Praha 12: відключення опалення та гарячої води",
+      "source_title": "Na Praze 4 a 12 opravují horkovody. Dodávky tepla se mají vrátit v noci"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.novinky.cz/clanek/domaci-zpravy-hlavni-mesto-praha-tisice-lidi-v-praze-4-a-12-jsou-opet-bez-dodavek-tepla-a-teple-vody-40613856",
+      "headline": "",
+      "source_title": "Tisíce lidí v Praze 4 a 12 jsou opět bez dodávek tepla a teplé vody"
     }
   ],
   "slots": [
@@ -382,6 +394,7 @@
     "2026-12-14 13:30",
     "2026-12-14 16:30",
     "2026-12-14 19:00",
-    "2026-12-14 20:30"
+    "2026-12-14 20:30",
+    "2026-12-15 08:30"
   ]
 }
