@@ -425,6 +425,12 @@
       "link": "https://www.seznamzpravy.cz/clanek/zahranicni-rusko-a-ukrajina-si-v-belorusku-vymenuji-zajatce-pokracovat-budou-ve-stredu-323020",
       "headline": "",
       "source_title": "Rusko a Ukrajina si v Bělorusku vyměňují zajatce, pokračovat budou ve středu"
+    },
+    {
+      "date": "2026-12-16",
+      "link": "https://www.novinykraje.cz/praha/2026/12/16/praha-1-chce-omezit-nocni-prodej-alkoholu-zakaz-by-se-tykal-i-rozvozu/",
+      "headline": "У центрі Праги можуть заборонити нічний продаж алкоголю та його доставку",
+      "source_title": "Praha 1 chce omezit noční prodej alkoholu. Zákaz by se týkal i rozvozu - Noviny kraje"
     }
   ],
   "slots": [
@@ -468,6 +474,7 @@
     "2026-12-15 15:00",
     "2026-12-15 19:00",
     "2026-12-15 20:00",
-    "2026-12-15 21:00"
+    "2026-12-15 21:00",
+    "2026-12-16 08:30"
   ]
 }
