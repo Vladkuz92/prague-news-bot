@@ -449,6 +449,12 @@
       "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQnZXOFBMYTJNc3BoeVRNbEc3SlBvQXlUMnMtVzBFODFfWmgtWDZUa213cUNmMGpma1dlT1dVOFptVWlSQk5ZeWxwVVBzUmxoeDd2Tzl2NTN3Y2IwRW5CcGNTdzQyaVhlb1ZBRjNYa2R4UjNrZ293U09jOV9YRGtna3IxZjdJMy15SkNUc3pwRWZQWTdPYUppdmRDSkRwbUE5N3Y0XzBxXzc5cWRlOGlLTUVXTU9DcjJrLXRzQg?oc=5",
       "headline": "Соліст OneRepublic прогулявся різдвяною Прагою та оцінив її атмосферу",
       "source_title": "Zpěvák OneRepublic se procházel vánoční Prahou. Yes, děkuju, zhodnotil atmosféru - iDNES.cz"
+    },
+    {
+      "date": "2026-12-16",
+      "link": "https://www.idnes.cz/praha/zpravy/praha-prodluzuje-platnost-starsich-litacek-radsi-prejdete-na-mobilni-aplikaci-radi.A261216_113820_praha-zpravy_bur",
+      "headline": "Термін дії старих карток Lítačka продовжать. Чому радять переходити на мобільний додаток",
+      "source_title": "Praha prodlužuje platnost starších Lítaček. Radši přejděte na mobilní aplikaci, radí - iDNES.cz"
     }
   ],
   "slots": [
@@ -495,6 +501,7 @@
     "2026-12-15 21:00",
     "2026-12-16 08:30",
     "2026-12-16 09:30",
-    "2026-12-16 11:00"
+    "2026-12-16 11:00",
+    "2026-12-16 12:00"
   ]
 }
