@@ -473,6 +473,12 @@
       "link": "https://www.seznamzpravy.cz/clanek/ekonomika-ns-opakovane-kratkodobe-najemni-smlouvy-nesmi-obchazet-ochranu-najemniku-323086",
       "headline": "Короткі договори оренди житла можуть визнати безстроковими: рішення суду в Чехії",
       "source_title": "NS: Opakované krátkodobé nájemní smlouvy nesmí obcházet ochranu nájemníků"
+    },
+    {
+      "date": "2026-12-16",
+      "link": "https://icpraha.com/adaptacne-integracni-kurzy-jak-postupovat-behem-vypadku-informacnich-systemu-ministerstva-vnitra",
+      "headline": "Вихід із ладу системи реєстрації на курси AIK: що робити учасникам",
+      "source_title": "Adaptačně-integrační kurzy: Jak postupovat během výpadku informačních systémů Ministerstva vnitra?"
     }
   ],
   "slots": [
@@ -522,6 +528,7 @@
     "2026-12-16 11:00",
     "2026-12-16 12:00",
     "2026-12-16 13:30",
-    "2026-12-16 14:30"
+    "2026-12-16 14:30",
+    "2026-12-16 15:30"
   ]
 }
