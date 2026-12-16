@@ -503,6 +503,18 @@
       "link": "https://www.novinky.cz/clanek/domaci-foto-zizkov-zaujal-od-usa-po-indii-vanocni-osvetleni-navrhly-deti-ve-skolkach-40613823",
       "headline": "У районі Praha 3 різдвяні прикраси створили за дитячими малюнками",
       "source_title": "FOTO: Žižkov zaujal od USA po Indii, vánoční osvětlení navrhly děti ve školkách"
+    },
+    {
+      "date": "2026-12-16",
+      "link": "https://proukrainu.blesk.cz/mvs-chehiyi-postupovo-vidnovlyuye-robotu-viddilen/",
+      "headline": "МВС Чехії поступово відновлює роботу відділень для термінових звернень",
+      "source_title": "У Чехії поступово відновлюють роботу відділення МВС: у Брно вже приймають відвідувачів"
+    },
+    {
+      "date": "2026-12-16",
+      "link": "https://www.irozhlas.cz/zpravy-domov/kdo-muze-za-kyberutok-krejci-ukazovat-na-ostatni-je-prirozene-letocha-vinu-nesou_2612162020_jor",
+      "headline": "",
+      "source_title": "Kdo může za kyberútok? Krejčí: Ukazovat na ostatní je přirozené. Letocha: Vinu nesou oba ministři"
     }
   ],
   "slots": [
@@ -557,6 +569,7 @@
     "2026-12-16 16:30",
     "2026-12-16 17:30",
     "2026-12-16 19:00",
-    "2026-12-16 20:00"
+    "2026-12-16 20:00",
+    "2026-12-16 21:00"
   ]
 }
