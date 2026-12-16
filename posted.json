@@ -485,6 +485,12 @@
       "link": "https://www.chip.cz/novinky/praha-metro-rychlejsi-internet-o2",
       "headline": "У метро Праги запустили швидшу мережу 5G",
       "source_title": "Pražské metro dostalo rychlejší 5G síť. Zlepší to i stabilitu připojení - Chip.cz"
+    },
+    {
+      "date": "2026-12-16",
+      "link": "https://www.novinky.cz/clanek/ekonomika-desitkam-tisic-lidi-pred-vanoci-neprisla-nemocenska-40614226",
+      "headline": "У Чехії затримують виплату лікарняних: гроші обіцяють перерахувати до кінця тижня",
+      "source_title": "Desítkám tisíc lidí nepřišla před Vánocemi nemocenská"
     }
   ],
   "slots": [
@@ -536,6 +542,7 @@
     "2026-12-16 13:30",
     "2026-12-16 14:30",
     "2026-12-16 15:30",
-    "2026-12-16 16:30"
+    "2026-12-16 16:30",
+    "2026-12-16 17:30"
   ]
 }
