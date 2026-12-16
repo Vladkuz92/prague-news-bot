@@ -491,6 +491,12 @@
       "link": "https://www.novinky.cz/clanek/ekonomika-desitkam-tisic-lidi-pred-vanoci-neprisla-nemocenska-40614226",
       "headline": "У Чехії затримують виплату лікарняних: гроші обіцяють перерахувати до кінця тижня",
       "source_title": "Desítkám tisíc lidí nepřišla před Vánocemi nemocenská"
+    },
+    {
+      "date": "2026-12-16",
+      "link": "https://www.novinky.cz/clanek/ekonomika-invalidnim-duchodcum-hrozi-nizsi-penze-mohou-prijit-o-oceneni-za-vychovu-deti-40614120",
+      "headline": "Пенсійна реформа в Чехії: люди з інвалідністю можуть втратити виплати за дітей",
+      "source_title": "Invalidním důchodcům hrozí nižší penze. Mají přijít o ocenění za výchovu dětí"
     }
   ],
   "slots": [
@@ -543,6 +549,7 @@
     "2026-12-16 14:30",
     "2026-12-16 15:30",
     "2026-12-16 16:30",
-    "2026-12-16 17:30"
+    "2026-12-16 17:30",
+    "2026-12-16 19:00"
   ]
 }
