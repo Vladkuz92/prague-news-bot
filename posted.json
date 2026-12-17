@@ -605,10 +605,21 @@
       "link": "https://www.prahain.cz/zivot-v-praze/betlemske-svetlo-dorazi-do-prahy-lide-ho-ziskaji-na-rade-mist-29716.html",
       "headline": "Вифлеємський вогонь привезуть до Праги. Отримати його можна буде в різних частинах міста",
       "source_title": "Betlémské světlo dorazí do Prahy. Lidé ho získají na řadě míst - PrahaIN"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.novinky.cz/clanek/domaci-zpravy-hlavni-mesto-praha-paradox-bytove-krize-praha-vraci-nevyuzite-miliony-od-statu-brzdi-ji-nefunkcni-system-40614432",
+      "headline": "Прага повертає державі мільйони на житло через технічні проблеми",
+      "source_title": "Paradox bytové krize: Praha vrací nevyužité miliony od státu, brzdí ji nefunkční systém"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQZHd6VHIyc3g4RE5KR0ZuV1B0Rm9kbGFkTmpyNGo5Y2YzM3BBZllma1puaU93YnFJeUo0Ynp3R1Iwemg3U3Z1UDlnRWdWTWpnaGVWd1ZxSllFYlNtN2NNM2FCMkZzZGJ6dmlta0w0eE1TWWR6M3I0NnQwbS1Yb21RNXlEaE1SNGJlTUhqNnlZWE9sSm1uRGRQT3BFcW5Wb05wVEJsYUpzOGZXNEo4VnY2N2ZoQkpCNnNiMmNLNG1TUnNPRUpCSUk5MUJsbGtaZHVhOFJRU3hMeGFmRE9FNTFvdUFFTHplNnpVeWwyUnJB?oc=5",
+      "headline": "",
+      "source_title": "Paradox bytové krize: Praha vrací nevyužité miliony od státu, brzdí ji nefunkční systém - Novinky"
     }
   ],
   "slots": [
-    "2026-12-08 08:30",
     "2026-12-08 13:30",
     "2026-12-08 19:00",
     "2026-12-09 08:30",
@@ -667,6 +678,7 @@
     "2026-12-17 16:30",
     "2026-12-17 17:30",
     "2026-12-17 19:00",
-    "2026-12-17 20:00"
+    "2026-12-17 20:00",
+    "2026-12-17 21:00"
   ]
 }
