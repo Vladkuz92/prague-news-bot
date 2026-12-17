@@ -593,10 +593,15 @@
       "link": "https://www.novinky.cz/clanek/ekonomika-skodovka-chysta-propousteni-volkswagen-vyrazne-urychli-usporna-opatreni-40614474",
       "headline": "Škoda Auto готує скорочення через заходи економії концерну Volkswagen",
       "source_title": "Škodovka chystá propouštění. Volkswagen výrazně urychlí úsporná opatření"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.novinky.cz/clanek/ekonomika-v-kurecim-mase-v-tesku-a-penny-byla-salmonela-40614490",
+      "headline": "У курячому м'ясі з Tesco та Penny виявили сальмонелу: перевірте морозилки",
+      "source_title": "V kuřecím mase v Tesku a Penny byla salmonela"
     }
   ],
   "slots": [
-    "2026-12-07 13:30",
     "2026-12-07 19:00",
     "2026-12-08 08:30",
     "2026-12-08 13:30",
@@ -655,6 +660,7 @@
     "2026-12-17 14:30",
     "2026-12-17 15:30",
     "2026-12-17 16:30",
-    "2026-12-17 17:30"
+    "2026-12-17 17:30",
+    "2026-12-17 19:00"
   ]
 }
