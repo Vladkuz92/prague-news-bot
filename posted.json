@@ -563,6 +563,12 @@
       "link": "https://www.idnes.cz/praha/zpravy/mhd-vanoce-novy-rok-doprava-metro-tramvaj-autobus-jizdni-rad.A261217_112305_praha-zpravy_fohl",
       "headline": "Робота громадського транспорту в Празі на свята: метро ходитиме довше",
       "source_title": "MHD během svátků. Prodlouží intervaly, na Silvestra pojede metro i do dvou ráno - iDNES.cz"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://proukrainu.blesk.cz/tag/dopomoga-po-doglyadu-za-dytynoyu/",
+      "headline": "Виплати при народженні дитини за кордоном: як отримати допомогу та пакунок малюка",
+      "source_title": "Tag: допомога по догляду за дитиною - ProUkrainu"
     }
   ],
   "slots": [
@@ -624,6 +630,7 @@
     "2026-12-17 11:00",
     "2026-12-17 12:00",
     "2026-12-17 13:30",
-    "2026-12-17 14:30"
+    "2026-12-17 14:30",
+    "2026-12-17 15:30"
   ]
 }
