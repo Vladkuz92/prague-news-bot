@@ -527,6 +527,18 @@
       "link": "https://www.idnes.cz/praha/zpravy/vanocni-stromky-ceny-zdrazeni-vanoce-prodej-vanoce-srovnani-cen.A261214_132346_praha-zpravy_lysa",
       "headline": "Різдвяні ялинки у Празі цьогоріч подорожчали. У деяких місцях - до 500 крон",
       "source_title": "Za vánoční stromky v Praze si letos připlatíte. Někde zdražily až o pětistovku - iDNES.cz"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.novinky.cz/clanek/domaci-zpravy-hlavni-mesto-praha-jelo-to-ale-neslo-to-roboticka-vozitka-dorucujici-jidlo-v-praze-nesplnila-ocekavani-40614268",
+      "headline": "Роботи-кур'єри Foodora припиняють роботу в Празі: названо причину",
+      "source_title": "Jelo to, ale nešlo to. Robotická vozítka doručující jídlo v Praze nesplnila očekávání"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPN0J5ZGNtUnQ4QTlRT2g3bDcyYU9uZklJVmRkcXlibkJ6VUtXNmYtTHZMMU5xbnMzUW9fZy1YRTQ1dFhGNDU5OXczWjVMeVBENzZ2eVgxZmZiZWRHbERFZDNnUXhfRUtWZTRJZ2pRc3AwYmFxR0tuS2VkR0JuNURZdnphWExrdnYyR3NCSjZXQ1FMVmo1ejRoNXFaY0RxLXZBNkpDOWJkV2J2THRvM0JLME43aWotUWJldzA2VjRZUEh5T3p2b1o1bWZuY3pkSU5uLTFRR1h0MGk4WUVyaWNFUnRYbnNhbnhFU29F?oc=5",
+      "headline": "",
+      "source_title": "Jelo to, ale nešlo to. Robotická vozítka doručující jídlo v Praze nesplnila očekávání - Novinky"
     }
   ],
   "slots": [
@@ -584,6 +596,7 @@
     "2026-12-16 20:00",
     "2026-12-16 21:00",
     "2026-12-17 08:30",
-    "2026-12-17 09:30"
+    "2026-12-17 09:30",
+    "2026-12-17 11:00"
   ]
 }
