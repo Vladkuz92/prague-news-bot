@@ -521,6 +521,12 @@
       "link": "https://www.seznamzpravy.cz/clanek/domaci-politika-senat-odmitl-dvoutisicovy-prispevek-k-penzim-penize-chce-pouzit-adresneji-323158",
       "headline": "Виплату 2000 крон пенсіонерам відхилив Сенат, але є шанс на перегляд у Sněmovna",
       "source_title": "Senát odmítl dvoutisícový příspěvek k penzím, peníze chce použít adresněji"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.idnes.cz/praha/zpravy/vanocni-stromky-ceny-zdrazeni-vanoce-prodej-vanoce-srovnani-cen.A261214_132346_praha-zpravy_lysa",
+      "headline": "Різдвяні ялинки у Празі цьогоріч подорожчали. У деяких місцях - до 500 крон",
+      "source_title": "Za vánoční stromky v Praze si letos připlatíte. Někde zdražily až o pětistovku - iDNES.cz"
     }
   ],
   "slots": [
@@ -577,6 +583,7 @@
     "2026-12-16 19:00",
     "2026-12-16 20:00",
     "2026-12-16 21:00",
-    "2026-12-17 08:30"
+    "2026-12-17 08:30",
+    "2026-12-17 09:30"
   ]
 }
