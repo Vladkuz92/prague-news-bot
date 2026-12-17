@@ -515,6 +515,12 @@
       "link": "https://www.irozhlas.cz/zpravy-domov/kdo-muze-za-kyberutok-krejci-ukazovat-na-ostatni-je-prirozene-letocha-vinu-nesou_2612162020_jor",
       "headline": "",
       "source_title": "Kdo může za kyberútok? Krejčí: Ukazovat na ostatní je přirozené. Letocha: Vinu nesou oba ministři"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.seznamzpravy.cz/clanek/domaci-politika-senat-odmitl-dvoutisicovy-prispevek-k-penzim-penize-chce-pouzit-adresneji-323158",
+      "headline": "Виплату 2000 крон пенсіонерам відхилив Сенат, але є шанс на перегляд у Sněmovna",
+      "source_title": "Senát odmítl dvoutisícový příspěvek k penzím, peníze chce použít adresněji"
     }
   ],
   "slots": [
@@ -570,6 +576,7 @@
     "2026-12-16 17:30",
     "2026-12-16 19:00",
     "2026-12-16 20:00",
-    "2026-12-16 21:00"
+    "2026-12-16 21:00",
+    "2026-12-17 08:30"
   ]
 }
