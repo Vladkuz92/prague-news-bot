@@ -539,6 +539,18 @@
       "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPN0J5ZGNtUnQ4QTlRT2g3bDcyYU9uZklJVmRkcXlibkJ6VUtXNmYtTHZMMU5xbnMzUW9fZy1YRTQ1dFhGNDU5OXczWjVMeVBENzZ2eVgxZmZiZWRHbERFZDNnUXhfRUtWZTRJZ2pRc3AwYmFxR0tuS2VkR0JuNURZdnphWExrdnYyR3NCSjZXQ1FMVmo1ejRoNXFaY0RxLXZBNkpDOWJkV2J2THRvM0JLME43aWotUWJldzA2VjRZUEh5T3p2b1o1bWZuY3pkSU5uLTFRR1h0MGk4WUVyaWNFUnRYbnNhbnhFU29F?oc=5",
       "headline": "",
       "source_title": "Jelo to, ale nešlo to. Robotická vozítka doručující jídlo v Praze nesplnila očekávání - Novinky"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.seznamzpravy.cz/clanek/domaci-politika-tejc-navrhuje-rozsireni-nutne-obrany-vyhostovani-cizincu-ci-ochrany-zdravotniku-323196",
+      "headline": "Нові правила депортації та самооборони в Чехії: що готує Міністерство юстиції",
+      "source_title": "Tejc navrhuje rozšíření nutné obrany, vyhošťování cizinců či ochrany zdravotníků"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.seznamzpravy.cz/clanek/porady-ve-stinu-ani-novy-tejcuv-zakon-by-viktorku-neochranil-shodl-se-soudce-a-advokatka-322832",
+      "headline": "",
+      "source_title": "Ani nový Tejcův zákon by Viktorku neochránil, shodl se soudce a advokátka"
     }
   ],
   "slots": [
@@ -597,6 +609,7 @@
     "2026-12-16 21:00",
     "2026-12-17 08:30",
     "2026-12-17 09:30",
-    "2026-12-17 11:00"
+    "2026-12-17 11:00",
+    "2026-12-17 12:00"
   ]
 }
