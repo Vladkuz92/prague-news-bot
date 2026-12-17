@@ -569,10 +569,27 @@
       "link": "https://proukrainu.blesk.cz/tag/dopomoga-po-doglyadu-za-dytynoyu/",
       "headline": "Виплати при народженні дитини за кордоном: як отримати допомогу та пакунок малюка",
       "source_title": "Tag: допомога по догляду за дитиною - ProUkrainu"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.seznamzpravy.cz/clanek/domaci-politika-prezident-podepsal-rozpocet-na-pristi-rok-za-dobry-ho-ale-nepovazuje-323248",
+      "headline": "Президент Чехії підписав держбюджет на наступний рік із критикою дефіциту",
+      "source_title": "Prezident podepsal rozpočet na příští rok. Za dobrý ho ale nepovažuje"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://ct24.ceskatelevize.cz/clanek/domaci/prezident-podepsal-statni-rozpocet-na-rok-2027-380570",
+      "headline": "",
+      "source_title": "Prezident podepsal státní rozpočet na rok 2027"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.novinky.cz/clanek/domaci-prezident-pavel-podepsal-statni-rozpocet-40614481",
+      "headline": "",
+      "source_title": "Pavel podepsal rozpočet na příští rok a přidal kritiku"
     }
   ],
   "slots": [
-    "2026-12-07 09:25 manual",
     "2026-12-07 08:30",
     "2026-12-07 13:30",
     "2026-12-07 19:00",
@@ -631,6 +648,7 @@
     "2026-12-17 12:00",
     "2026-12-17 13:30",
     "2026-12-17 14:30",
-    "2026-12-17 15:30"
+    "2026-12-17 15:30",
+    "2026-12-17 16:30"
   ]
 }
