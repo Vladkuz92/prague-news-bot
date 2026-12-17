@@ -551,6 +551,12 @@
       "link": "https://www.seznamzpravy.cz/clanek/porady-ve-stinu-ani-novy-tejcuv-zakon-by-viktorku-neochranil-shodl-se-soudce-a-advokatka-322832",
       "headline": "",
       "source_title": "Ani nový Tejcův zákon by Viktorku neochránil, shodl se soudce a advokátka"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://musicserver.cz/clanek/80595/sam-doma-in-concert-o2-universum-praha-15-12-2026-fotogalerie",
+      "headline": "У Празі оркестр Prague Pop Symphonics виконав музику до фільму Sám doma",
+      "source_title": "Orchestr Prague Pop Symphonics doprovodil v O2 universu hudbou Johna Williamse film \"Sám doma\" - musicserver.cz"
     }
   ],
   "slots": [
@@ -610,6 +616,7 @@
     "2026-12-17 08:30",
     "2026-12-17 09:30",
     "2026-12-17 11:00",
-    "2026-12-17 12:00"
+    "2026-12-17 12:00",
+    "2026-12-17 13:30"
   ]
 }
