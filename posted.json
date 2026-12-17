@@ -587,10 +587,15 @@
       "link": "https://www.novinky.cz/clanek/domaci-prezident-pavel-podepsal-statni-rozpocet-40614481",
       "headline": "",
       "source_title": "Pavel podepsal rozpočet na příští rok a přidal kritiku"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.novinky.cz/clanek/ekonomika-skodovka-chysta-propousteni-volkswagen-vyrazne-urychli-usporna-opatreni-40614474",
+      "headline": "Škoda Auto готує скорочення через заходи економії концерну Volkswagen",
+      "source_title": "Škodovka chystá propouštění. Volkswagen výrazně urychlí úsporná opatření"
     }
   ],
   "slots": [
-    "2026-12-07 08:30",
     "2026-12-07 13:30",
     "2026-12-07 19:00",
     "2026-12-08 08:30",
@@ -649,6 +654,7 @@
     "2026-12-17 13:30",
     "2026-12-17 14:30",
     "2026-12-17 15:30",
-    "2026-12-17 16:30"
+    "2026-12-17 16:30",
+    "2026-12-17 17:30"
   ]
 }
