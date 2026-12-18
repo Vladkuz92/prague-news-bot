@@ -659,10 +659,15 @@
       "link": "https://proukrainu.blesk.cz/chomu-ukrayinski-bizhenczi-v-chehiyi-praczyuyut-udvichi-chastishe-nizh-u-nimechchyni/",
       "headline": "Чому українці в Чехії працюють вдвічі частіше ніж у Німеччині",
       "source_title": "Чому українські біженці в Чехії працюють удвічі частіше, ніж у Німеччині"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.novinky.cz/clanek/koktejl-z-horiciho-bytu-v-praze-se-vyklubala-projekce-plamenu-40614613",
+      "headline": "Масовий виїзд рятувальників у Празі 6 через полум'я у вікні. Чим усе закінчилося",
+      "source_title": "Z hořícího bytu v Praze se vyklubala projekce plamenů"
     }
   ],
   "slots": [
-    "2026-12-10 08:30",
     "2026-12-10 19:00",
     "2026-12-11 08:30",
     "2026-12-11 13:30",
@@ -721,6 +726,7 @@
     "2026-12-18 08:30",
     "2026-12-18 09:30",
     "2026-12-18 11:00",
-    "2026-12-18 12:00"
+    "2026-12-18 12:00",
+    "2026-12-18 13:30"
   ]
 }
