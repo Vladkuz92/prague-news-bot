@@ -743,10 +743,15 @@
       "link": "https://www.novinky.cz/clanek/ekonomika-smartwings-spousti-ctyri-nove-linky-opet-budou-letat-i-do-dubaje-40614664",
       "headline": "Smartwings запускає чотири нові рейси з Праги та повертає польоти до Дубая",
       "source_title": "Smartwings spouští čtyři nové linky, opět budou létat i do Dubaje"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.novinky.cz/clanek/koktejl-kapr-popelka-a-pullitr-britsky-velvyslanec-matt-field-po-ctyrech-letech-v-cesku-bali-kufr-40614539",
+      "headline": "Посол Великої Британії залишає Прагу після чотирьох років роботи",
+      "source_title": "Kapr, Popelka a půllitr. Britský velvyslanec Matt Field po čtyřech letech v Česku balí kufr"
     }
   ],
   "slots": [
-    "2026-12-12 13:30",
     "2026-12-13 09:42 manual",
     "2026-12-13 09:43 manual",
     "2026-12-13 09:46 manual",
@@ -805,6 +810,7 @@
     "2026-12-18 16:30",
     "2026-12-18 17:00",
     "2026-12-18 17:30",
-    "2026-12-18 19:00"
+    "2026-12-18 19:00",
+    "2026-12-18 20:00"
   ]
 }
