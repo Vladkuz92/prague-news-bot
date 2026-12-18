@@ -749,10 +749,15 @@
       "link": "https://www.novinky.cz/clanek/koktejl-kapr-popelka-a-pullitr-britsky-velvyslanec-matt-field-po-ctyrech-letech-v-cesku-bali-kufr-40614539",
       "headline": "Посол Великої Британії залишає Прагу після чотирьох років роботи",
       "source_title": "Kapr, Popelka a půllitr. Britský velvyslanec Matt Field po čtyřech letech v Česku balí kufr"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.novinky.cz/clanek/ekonomika-nebezpecne-bakterie-v-mase-a-sledich-vyrobky-se-prodavaly-v-cesku-40614684",
+      "headline": "У чеських магазинах виявили небезпечні бактерії в м'ясі та рибі",
+      "source_title": "Nebezpečné bakterie v mase a sledích. Výrobky se prodávaly v Česku"
     }
   ],
   "slots": [
-    "2026-12-13 09:42 manual",
     "2026-12-13 09:43 manual",
     "2026-12-13 09:46 manual",
     "2026-12-13 10:30",
@@ -811,6 +816,7 @@
     "2026-12-18 17:00",
     "2026-12-18 17:30",
     "2026-12-18 19:00",
-    "2026-12-18 20:00"
+    "2026-12-18 20:00",
+    "2026-12-18 21:00"
   ]
 }
