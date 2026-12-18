@@ -689,10 +689,39 @@
       "link": "https://www.novinky.cz/clanek/ekonomika-vypadaji-verohodne-falesne-dopisy-ve-schrance-vymahaji-poplatky-za-rozhlas-a-televizi-40614023",
       "headline": "У Чехії розсилають фальшиві листи про борги за телебачення та радіо",
       "source_title": "Vypadají věrohodně. Falešné dopisy ve schránce vymáhají poplatky za rozhlas a televizi"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.kudyznudy.cz/akce/rozvoz-betlemskeho-svetla-historickou-tramvaji-v-p",
+      "headline": "",
+      "source_title": "Rozvoz Betlémského světla historickou tramvají v Praze 2026"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.kudyznudy.cz/akce/adventni-trhy-na-kulataku",
+      "headline": "",
+      "source_title": "Adventní farmářské trhy na Kulaťáku 2026"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.kudyznudy.cz/akce/fmx-gladiator-games",
+      "headline": "",
+      "source_title": "FMX Gladiator Games 2026"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://eventland.eu/prague/event/42273/christmas-market-on-old-town-square/",
+      "headline": "",
+      "source_title": "Christmas Market at Old Town Square"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://eventland.eu/prague/event/63105/formarket-prague/",
+      "headline": "",
+      "source_title": "Formarket Prague"
     }
   ],
   "slots": [
-    "2026-12-11 17:00",
     "2026-12-11 19:00",
     "2026-12-12 08:30",
     "2026-12-12 13:30",
@@ -751,6 +780,7 @@
     "2026-12-18 13:30",
     "2026-12-18 14:30",
     "2026-12-18 15:30",
-    "2026-12-18 16:30"
+    "2026-12-18 16:30",
+    "2026-12-18 17:00"
   ]
 }
