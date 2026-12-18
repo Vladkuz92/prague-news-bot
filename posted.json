@@ -665,10 +665,15 @@
       "link": "https://www.novinky.cz/clanek/koktejl-z-horiciho-bytu-v-praze-se-vyklubala-projekce-plamenu-40614613",
       "headline": "Масовий виїзд рятувальників у Празі 6 через полум'я у вікні. Чим усе закінчилося",
       "source_title": "Z hořícího bytu v Praze se vyklubala projekce plamenů"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://proukrainu.blesk.cz/ukrayinskyj-vijskovyj-yakyj-vtratyv-obydvi-ruky-na-fronti-otrymav-bionichni-protezy-zavdyaky-cheskym-donoram-z-nym-zustrivsya-petr-pavel/",
+      "headline": "Український ветеран отримав біонічні протези завдяки чеським донорам",
+      "source_title": "Український військовий, який втратив обидві руки на фронті, отримав біонічні протези завдяки чеським донорам. З ним зустрівся Петр Павел"
     }
   ],
   "slots": [
-    "2026-12-10 19:00",
     "2026-12-11 08:30",
     "2026-12-11 13:30",
     "2026-12-11 17:00",
@@ -727,6 +732,7 @@
     "2026-12-18 09:30",
     "2026-12-18 11:00",
     "2026-12-18 12:00",
-    "2026-12-18 13:30"
+    "2026-12-18 13:30",
+    "2026-12-18 14:30"
   ]
 }
