@@ -737,10 +737,15 @@
       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQ3FlWVp0bXFqYjdubVBPM01PNWVKZHVpek82WDN6SHh0N0JhSWJ3dGFFYWlCa2RyUHNvV2c0cDRqNVFjZVJtVG1hSjR0YnlEYTBhQU1yLVhUcldVejZxRUFIb2pUZXBSUk9LM2NZLXZPeDVSMm1IcGt2RXFmWXNlVENxajJkWDZBVGQzVXpBTlhZVkVnX1Q4QTBPYjNzZnJ6d0E?oc=5",
       "headline": "",
       "source_title": "Na pražském hlavním nádraží se opakovaly potíže. Vlak vyjel bez povolení - Náš REGION"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.novinky.cz/clanek/ekonomika-smartwings-spousti-ctyri-nove-linky-opet-budou-letat-i-do-dubaje-40614664",
+      "headline": "Smartwings запускає чотири нові рейси з Праги та повертає польоти до Дубая",
+      "source_title": "Smartwings spouští čtyři nové linky, opět budou létat i do Dubaje"
     }
   ],
   "slots": [
-    "2026-12-12 08:30",
     "2026-12-12 13:30",
     "2026-12-13 09:42 manual",
     "2026-12-13 09:43 manual",
@@ -799,6 +804,7 @@
     "2026-12-18 15:30",
     "2026-12-18 16:30",
     "2026-12-18 17:00",
-    "2026-12-18 17:30"
+    "2026-12-18 17:30",
+    "2026-12-18 19:00"
   ]
 }
