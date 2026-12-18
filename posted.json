@@ -683,10 +683,15 @@
       "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNeGtTWFVFcVhmYTZYSURxS2kza1FUWWlIUXZvS3MwNnVKdk5LdTQ0eWZpWEhlclNRX1o2Q2g3a2pkV0dqaVEwQkF5V3pHYnFjSG4tWkRzdjFYWkVmVzZ4TTJHOGtKd0lReUdpTjAwUjlwcVBwNk50LWJqU3I0MGY5SWlnMWsxSkc0OUZfNEZ3Y293MXZJM2VwbGJGR0piT2NINWY3U2dORlBTWm5TdnFKdDlxclZieEl3c0Q2c2M3NV9ac2d5b2lHM3ljWDNQRFVkbkFsVEpRZU5ZV1pYa1NJeXMzUFhUOFZXbktCRg?oc=5",
       "headline": "",
       "source_title": "Praha znovu nabídne svým obyvatelům jako novoroční dárek zvýhodněné vstupné do zoo, Muzea MHD nebo například na Staroměstskou radnici - Život v Česku"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.novinky.cz/clanek/ekonomika-vypadaji-verohodne-falesne-dopisy-ve-schrance-vymahaji-poplatky-za-rozhlas-a-televizi-40614023",
+      "headline": "У Чехії розсилають фальшиві листи про борги за телебачення та радіо",
+      "source_title": "Vypadají věrohodně. Falešné dopisy ve schránce vymáhají poplatky za rozhlas a televizi"
     }
   ],
   "slots": [
-    "2026-12-11 13:30",
     "2026-12-11 17:00",
     "2026-12-11 19:00",
     "2026-12-12 08:30",
@@ -745,6 +750,7 @@
     "2026-12-18 12:00",
     "2026-12-18 13:30",
     "2026-12-18 14:30",
-    "2026-12-18 15:30"
+    "2026-12-18 15:30",
+    "2026-12-18 16:30"
   ]
 }
