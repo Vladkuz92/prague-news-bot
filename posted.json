@@ -719,10 +719,27 @@
       "link": "https://eventland.eu/prague/event/63105/formarket-prague/",
       "headline": "",
       "source_title": "Formarket Prague"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-na-prazskem-hlavnim-nadrazi-budou-cd-pouzivat-novy-bezpecnostni-system-323357",
+      "headline": "На головному вокзалі Праги впроваджують нову систему безпеки після аварії поїздів",
+      "source_title": "Na pražském hlavním nádraží budou ČD používat nový bezpečnostní systém"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPUmZ1RDNkaGV1S1pGSE5zQWNKTEYtdzVCdW05N21xYzNLdzB3V0VqcVpzQzRiSkV1T0puRVRVYWtZYW9ObTVNWHlUVExhY3pyZXdqNHN5eVh0LW5keDMzdVFfNUpSaVNscjNRWXlVVFVFLVd0ek9Lbld4eFprdjlESHMtQnJOYnhxUW5mc3JqMTdZZFlidHhKR2xQSU11TWtjdHc2LTFmRGFrUG1NUmlUUDVZemhEd3lCZGN3MjRtTjZTbVUyTXZMSEVhUHJRVXl0?oc=5",
+      "headline": "",
+      "source_title": "Aby odjezdy vlaků byly bezpečné. Na hlavním nádraží v Praze startuje systém čtyř očí - iDNES.cz"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQ3FlWVp0bXFqYjdubVBPM01PNWVKZHVpek82WDN6SHh0N0JhSWJ3dGFFYWlCa2RyUHNvV2c0cDRqNVFjZVJtVG1hSjR0YnlEYTBhQU1yLVhUcldVejZxRUFIb2pUZXBSUk9LM2NZLXZPeDVSMm1IcGt2RXFmWXNlVENxajJkWDZBVGQzVXpBTlhZVkVnX1Q4QTBPYjNzZnJ6d0E?oc=5",
+      "headline": "",
+      "source_title": "Na pražském hlavním nádraží se opakovaly potíže. Vlak vyjel bez povolení - Náš REGION"
     }
   ],
   "slots": [
-    "2026-12-11 19:00",
     "2026-12-12 08:30",
     "2026-12-12 13:30",
     "2026-12-13 09:42 manual",
@@ -781,6 +798,7 @@
     "2026-12-18 14:30",
     "2026-12-18 15:30",
     "2026-12-18 16:30",
-    "2026-12-18 17:00"
+    "2026-12-18 17:00",
+    "2026-12-18 17:30"
   ]
 }
