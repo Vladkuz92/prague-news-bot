@@ -785,10 +785,15 @@
       "link": "https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-deti-ze-skolek-navrhly-vanocni-vyzdobu-v-ulicich-zizkova-zaujaly-originalitou-323108",
       "headline": "Вулиці празького Жижкова прикрасили різдвяним освітленням за малюнками дошкільнят",
       "source_title": "Děti ze školek navrhly vánoční výzdobu v ulicích Žižkova. Zaujaly originalitou"
+    },
+    {
+      "date": "2026-12-19",
+      "link": "https://t.me/praga_chehiya_czech/7539",
+      "headline": "Чеські банки повертатимуть гроші жертвам шахраїв: нові правила та умови",
+      "source_title": "💳 Банки в Чехії повертатимуть гроші клієнтам, які стали жертвами банківських шахраїв"
     }
   ],
   "slots": [
-    "2026-12-13 12:00",
     "2026-12-13 13:30",
     "2026-12-13 15:00",
     "2026-12-13 16:30",
@@ -847,6 +852,7 @@
     "2026-12-18 21:00",
     "2026-12-19 08:30",
     "2026-12-19 09:30",
-    "2026-12-19 11:00"
+    "2026-12-19 11:00",
+    "2026-12-19 12:00"
   ]
 }
