@@ -61,6 +61,12 @@ jobs:
             git config user.email "bot@users.noreply.github.com"
             git add posted.json
             git commit -m "Опубликована новость"
-            git pull --rebase -q origin main
-            git push
+            # с 19.12.2026: GitHub иногда отвечает 503 — повторяем сохранение памяти до 5 раз,
+            # иначе будильник-повтор не узнает, что пост уже вышел, и опубликует дубль
+            for i in 1 2 3 4 5; do
+              if git pull --rebase -q origin main && git push; then exit 0; fi
+              echo "Не удалось сохранить память (попытка $i), жду и пробую снова"
+              sleep $((i * 15))
+            done
+            exit 1
           fi
