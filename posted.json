@@ -846,10 +846,23 @@
       "headline": "",
       "source_title": "Policie pátrala po ženě, která v Praze napadla dítě. Po medializaci se přišla sama přihlásit",
       "politics": false
+    },
+    {
+      "date": "2026-12-19",
+      "link": "https://www.novinky.cz/clanek/domaci-zpravy-hlavni-mesto-praha-opily-cizinec-spadl-s-vozem-z-mostu-v-praze-40614732",
+      "headline": "У Празі авто каршерингу з іноземцями впало з мосту: водій був напідпитку",
+      "source_title": "Opilý cizinec spadl s vozem z mostu v Praze",
+      "politics": false
+    },
+    {
+      "date": "2026-12-19",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNVHJKTmMxQUJnelZlYktrZFRKcFJVS2VVRTByeDR6LXh6ckx0VU0xOVlRMGFsYmZFNzFZMF9EeExpWm1Cay1pbHZ0Z3dnN2pPd1lTdjJ5bmpmeU1YYUNqblI2RXBjU216MkdJaERWLVU4aFFwTFZMMXV4c1pkNzVjVFMyNXNGN0wyMHQ2MFo3OVRiNDExNC1zdzBEaXZBTEFfbEloT1puNDg1RGZqZmtvalpuUXd0dw?oc=5",
+      "headline": "",
+      "source_title": "Opilý cizinec spadl s vozem z mostu v Praze - Novinky",
+      "politics": false
     }
   ],
   "slots": [
-    "2026-12-13 16:30",
     "2026-12-13 19:00",
     "2026-12-13 20:30",
     "2026-12-14 08:30",
@@ -908,6 +921,7 @@
     "2026-12-19 11:00",
     "2026-12-19 12:00",
     "2026-12-19 13:30",
-    "2026-12-19 14:30"
+    "2026-12-19 14:30",
+    "2026-12-19 15:30"
   ]
 }
