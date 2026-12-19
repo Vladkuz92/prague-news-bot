@@ -867,10 +867,30 @@
       "headline": "До року в'язниці за 40 тисяч крон: іноземець не повернув помилковий переказ",
       "source_title": "В Чехии 20-летнему иностранцу грозит до года тюрьмы за отказ вернуть 40 тыс. крон, ошибочно поступивших на его банковский счёт.",
       "politics": false
+    },
+    {
+      "date": "2026-12-19",
+      "link": "https://www.pravda.com.ua/news/2026/12/19/8068534/",
+      "headline": "У Чехії запропонували заборонити продаж житла українцям",
+      "source_title": "Спікер парламенту Чехії запропонував заборонити продаж житла українцям - Українська правда",
+      "politics": true
+    },
+    {
+      "date": "2026-12-19",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9kenJoMHZKRXhSNDhpVzJvcHZpXzVpS2lXb2VLcEY5dkVFQlRIeFhOSjYxQ2RES0ZpTGlhQ3lPNHBkM3RFTHhCUUVYcnlPVUlENW9ZZXVRVzdXbURKeFF5LWh3YU5zSFJTMGwwNlc2SE10UzA?oc=5",
+      "headline": "",
+      "source_title": "Спікер нижньої палати парламенту Чехії пропонує заборонити продаж житла іноземцям зокрема українцям - LB.ua",
+      "politics": false
+    },
+    {
+      "date": "2026-12-19",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQSFY4U3o5c1c1a2NpMExrbmpSU0FuR0V3RU1zMk1qR05yTng1TUpvUGlOeU94MDNFQ0NTWS1BVFQxSF81YjFHZC1Ba2w0X2FVeDQwckVqZ1hQLUxrUlAwRGNjeklYSlRjUzJmMXhpZVVydnNSWVVuTlphNzJoXzNXZlRxMWlwaDM3cUJwa0txT0EtTEZCWXNuemZmUFkyYnFxaVFYckR2V3lOOUZQQWJ2dnB3ZHRuWmNDYmtsUG9HSzRKajJ4?oc=5",
+      "headline": "",
+      "source_title": "Для громадян України можуть запровадити заборону на придбання нерухомості в Чехії - Розслідувач.інфо",
+      "politics": false
     }
   ],
   "slots": [
-    "2026-12-13 20:30",
     "2026-12-14 08:30",
     "2026-12-14 10:30",
     "2026-12-14 13:30",
@@ -929,6 +949,7 @@
     "2026-12-19 13:30",
     "2026-12-19 14:30",
     "2026-12-19 15:30",
-    "2026-12-19 16:30"
+    "2026-12-19 16:30",
+    "2026-12-19 17:30"
   ]
 }
