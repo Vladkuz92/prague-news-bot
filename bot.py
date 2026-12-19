@@ -143,13 +143,13 @@ TG_SKIP_LINK = re.compile(r"t\.me/|telegram\.|instagram\.|facebook\.|fb\.com|you
                           r"bit\.ly|telegra\.ph|wa\.me|forms\.gle|linktr\.ee", re.I)
 TG_ADS = re.compile(r"реклам|#ad\b|промокод|розыгрыш|розіграш|erid|партнерск|партнёрск|"
                     r"скидк\w* по ссылке|переходи(те)? по ссылке|вакансі|вакансии", re.I)
-# Известные источники: если канал их называет, ставим «Джерело: <название>» без ссылки
+# Известные СМИ: если канал их называет, ставим «Джерело: <название>» без ссылки
+# (полицию/МВД не ищем: «сообщите в полицию» — совет, а не источник)
 TG_SOURCES = [
     (r"novinky", "Novinky.cz"), (r"irozhlas|český rozhlas|чешское радио|чеське радіо", "iROZHLAS"),
     (r"čt24|ct24|česk[áé] televiz|чешское телевидение|чеське телебачення", "ČT24"),
     (r"seznam ?zpr", "Seznam Zprávy"), (r"idnes", "iDNES.cz"), (r"blesk", "Blesk"), (r"deník|denik", "Deník"),
     (r"aktuálně|aktualne", "Aktuálně.cz"), (r"proukrainu", "ProUkrainu"), (r"\bčtk\b|\bctk\b|ЧТК", "ČTK"),
-    (r"policie|полиц|поліці", "Policie ČR"), (r"\bdpp\b", "DPP"), (r"\bmv čr\b|ministerstv[oa] vnitra|мвд|мвс", "MV ČR"),
     (r"radio prague|radio praha", "Radio Prague"), (r"expats\.cz", "Expats.cz"),
 ]
 TG_MAX_LINKS = 3  # больше внешних ссылок в посте — это дайджест, не одна новость
@@ -398,7 +398,9 @@ def fetch_telegram(max_age_hours=MAX_AGE_HOURS):
                 skipped += 1
                 continue
             bold = re.search(r"<b>(.*?)</b>", raw, re.S)
-            title = clean_text(_tg_clean(bold.group(1)) if bold else text.split("\n")[0], 200)
+            title = clean_text(_tg_clean(bold.group(1)) if bold else "", 200)
+            if len(re.findall(r"\w", title)) < 15:  # жирным бывает только эмодзи — берём первую строку
+                title = clean_text(text.split("\n")[0], 200)
             if not title or len(text) < 60:
                 continue
             item = {
