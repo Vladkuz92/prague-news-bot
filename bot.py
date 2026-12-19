@@ -122,6 +122,38 @@ SLOW_FEEDS = {"Google News: New in Prague": 7 * 24, "Google News: Naši Ukrajinc
               "Google News: Ukrajinci v Česku": 3 * 24, "Google News: ProUkrainu": 48,
               "Google News: Vinegret": 48, "Google News: 420on": 48}
 
+# ---- Telegram-каналы про Прагу и Чехию (с 19.12.2026, решение пользователя) ----
+# Бот читает открытую страницу t.me/s/<канал> (без входа в Telegram). Правила (решение пользователя):
+#  - название и @имя чужого канала в наших постах НИКОГДА не появляются (не рекламируем другие каналы);
+#  - есть ссылка на статью СМИ — пишем по статье, «Джерело» = сайт статьи (как у обычных новостей);
+#  - ссылки нет, но канал называет источник (Novinky, полиция…) — «Джерело: <источник>» без ссылки;
+#  - источник не назван — строки «Джерело» нет;
+#  - без ссылки пост канала берётся, только если в нём от MIN_ARTICLE_CHARS символов текста;
+#  - реклама, розыгрыши, дайджесты со множеством ссылок — отбрасываются;
+#  - фото из канала не берём (на них часто водяной знак чужого канала).
+TG_CHANNELS = {
+    # канал: (приоритет ⭐, собственные сайты канала — ссылки на них не считаем статьёй СМИ)
+    "praga_chehiya_czech": (True, ()),
+    "help_UA_Czech": (True, ()),
+    "the_cesko": (False, ("the-cesko.cz", "thecesko.cz")),
+    "czech_info": (False, ()),
+    "icizinec": (False, ("icizinec",)),
+}
+TG_SKIP_LINK = re.compile(r"t\.me/|telegram\.|instagram\.|facebook\.|fb\.com|youtube\.|youtu\.be|tiktok\.|"
+                          r"bit\.ly|telegra\.ph|wa\.me|forms\.gle|linktr\.ee", re.I)
+TG_ADS = re.compile(r"реклам|#ad\b|промокод|розыгрыш|розіграш|erid|партнерск|партнёрск|"
+                    r"скидк\w* по ссылке|переходи(те)? по ссылке|вакансі|вакансии", re.I)
+# Известные источники: если канал их называет, ставим «Джерело: <название>» без ссылки
+TG_SOURCES = [
+    (r"novinky", "Novinky.cz"), (r"irozhlas|český rozhlas|чешское радио|чеське радіо", "iROZHLAS"),
+    (r"čt24|ct24|česk[áé] televiz|чешское телевидение|чеське телебачення", "ČT24"),
+    (r"seznam ?zpr", "Seznam Zprávy"), (r"idnes", "iDNES.cz"), (r"blesk", "Blesk"), (r"deník|denik", "Deník"),
+    (r"aktuálně|aktualne", "Aktuálně.cz"), (r"proukrainu", "ProUkrainu"), (r"\bčtk\b|\bctk\b|ЧТК", "ČTK"),
+    (r"policie|полиц|поліці", "Policie ČR"), (r"\bdpp\b", "DPP"), (r"\bmv čr\b|ministerstv[oa] vnitra|мвд|мвс", "MV ČR"),
+    (r"radio prague|radio praha", "Radio Prague"), (r"expats\.cz", "Expats.cz"),
+]
+TG_MAX_LINKS = 3  # больше внешних ссылок в посте — это дайджест, не одна новость
+
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; PragueNewsBot/1.0)"}
 BROWSER_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -316,6 +348,80 @@ def fetch_news(feeds=None, max_age_hours=MAX_AGE_HOURS):
             })
             count += 1
         print(f"[ok] {source}: {count} свежих новостей")
+    return items
+
+
+def _tg_clean(fragment):
+    fragment = re.sub(r"<br\s*/?>", "\n", fragment)
+    fragment = re.sub(r"<[^>]+>", "", fragment)
+    return html.unescape(fragment).strip()
+
+
+def fetch_telegram(max_age_hours=MAX_AGE_HOURS):
+    """Свежие посты открытых Telegram-каналов (страница t.me/s/<канал>) — как новости для выбора ИИ."""
+    now = dt.datetime.now(dt.timezone.utc)
+    items = []
+    for channel, (priority, own_sites) in TG_CHANNELS.items():
+        try:
+            r = requests.get(f"https://t.me/s/{channel}", headers=BROWSER_HEADERS, timeout=20)
+            r.raise_for_status()
+            page = r.text
+        except Exception as e:
+            print(f"[!] Telegram {channel}: не удалось загрузить ({e})")
+            continue
+        count = skipped = 0
+        for block in re.split(r'<div class="tgme_widget_message_wrap', page)[1:]:
+            m = re.search(r'data-post="[^"/]+/(\d+)"', block)
+            time_m = re.search(r'<time[^>]+datetime="([^"]+)"', block)
+            text_m = re.search(r'<div class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>', block, re.S)
+            if not (m and time_m and text_m):
+                continue
+            published = dt.datetime.fromisoformat(time_m.group(1)).astimezone(dt.timezone.utc)
+            age_h = (now - published).total_seconds() / 3600
+            if age_h > max_age_hours or age_h < -2:
+                continue
+            raw = text_m.group(1)
+            if "tgme_widget_message_forwarded_from" in block:
+                skipped += 1  # репост из другого канала
+                continue
+            links = []
+            for href in re.findall(r'<a[^>]+href="([^"]+)"', raw):
+                href = html.unescape(href)
+                if (href.startswith("http") and not TG_SKIP_LINK.search(href)
+                        and not any(site in href for site in own_sites) and href not in links):
+                    links.append(href)
+            # убираем подписи канала: строки с @именами, ссылками на Telegram, «подписаться», «реклама: @…»
+            lines = [ln for ln in _tg_clean(raw).split("\n")
+                     if not re.search(r"@\w{4,}|t\.me/|подпис|підпис|наш канал|наш чат", ln, re.I)]
+            text = "\n".join(ln for ln in lines if ln.strip()).strip()
+            if TG_ADS.search(text) or len(links) > TG_MAX_LINKS:
+                skipped += 1
+                continue
+            bold = re.search(r"<b>(.*?)</b>", raw, re.S)
+            title = clean_text(_tg_clean(bold.group(1)) if bold else text.split("\n")[0], 200)
+            if not title or len(text) < 60:
+                continue
+            item = {
+                "priority": priority,
+                "title": title,
+                "summary": clean_text(text, 300),
+                "rss_text": text[:ARTICLE_CHARS],
+                "image": "",  # фото канала не берём (водяные знаки чужого канала)
+                "age_h": age_h,
+                "tg_channel": channel,
+                "tg_published": published,
+            }
+            if links:
+                # есть ссылка на статью СМИ — дальше как обычная новость, источник = сайт статьи
+                host = urlparse(links[0]).netloc.replace("www.", "")
+                item.update(link=links[0], source=host, tg_link_post=f"https://t.me/{channel}/{m.group(1)}")
+            else:
+                named = next((name for pat, name in TG_SOURCES if re.search(pat, text, re.I)), "")
+                item.update(link=f"https://t.me/{channel}/{m.group(1)}", source=named or "Telegram",
+                            tg_only=True, tg_source=named)
+            items.append(item)
+            count += 1
+        print(f"[ok] Telegram {channel}: {count} свежих постов (отброшено реклама/репосты/дайджесты: {skipped})")
     return items
 
 
@@ -794,7 +900,7 @@ def write_prompt(main_item, related, article_text, style):
     task = (LIVELY_TASK if style == "lively" else NEWS_LIVELY_TASK).format(lang=LANGUAGE)
     return f"""{ROLE}
 
-Головна новина ({main_item['source']}): {main_item['title']}
+Головна новина ({main_item['source'] if not main_item.get('tg_only') else 'допис'}): {main_item['title']}
 Короткий опис: {main_item['summary']}
 
 Текст статті:
@@ -803,6 +909,7 @@ def write_prompt(main_item, related, article_text, style):
 Інші джерела про цю ж історію:
 {others or '- (немає)'}
 
+НЕ згадуй Telegram-канали, їхні назви та @імена, «за даними каналу» тощо.
 ВАЖЛИВО: використовуй лише факти з цих матеріалів. Нічого не вигадуй —
 ні цифр, ні дат, ні цитат, ні подробиць, яких тут немає.
 
@@ -1062,6 +1169,9 @@ def format_post(choice, item, style="news", weather=""):
     tags = esc(tag_line(choice.get("hashtags")))
     # С 13.12.2026 все посты (живые, новости, утро) — в живом формате: заголовок, текст, источник, теги
     source = f'🔗 <a href="{html.escape(item["link"], quote=True)}">Джерело: {esc(item["source"])}</a>'
+    if item.get("tg_only"):
+        # с 19.12.2026: пост Telegram-канала без ссылки — канал не упоминаем; источник без ссылки или никакого
+        source = f"🔗 Джерело: {esc(item['tg_source'])}" if item.get("tg_source") else ""
     parts = []
     if style == "morning":
         now = dt.datetime.now(TIMEZONE)
@@ -1074,7 +1184,7 @@ def format_post(choice, item, style="news", weather=""):
     parts += [
         f"<b>{esc(headline)}</b>",
         bold_marks(esc(choice.get("body"))),
-        f"{source}\n{tags}",
+        f"{source}\n{tags}" if source else tags,
     ]
     return "\n\n".join(p for p in parts if p)
 
@@ -1181,7 +1291,7 @@ def main():
 
     posted_links = {normalize_link(p["link"]) for p in state["posted"]}
     seen, items, skipped = set(), [], 0
-    for it in fetch_news():
+    for it in fetch_news() + fetch_telegram():
         key = normalize_link(it["link"])
         if key in seen:
             continue
@@ -1212,7 +1322,12 @@ def main():
                 print(f"[ok] Настоящая ссылка: {item['link']}")
             # Ссылка Google News раскрывается только теперь — проверяем, не публиковали ли эту статью
             reason = "это уже было в канале" if already_posted(item["title"], item["link"], state) else ""
-            if not reason:
+            if not reason and item.get("tg_only"):
+                # с 19.12.2026: пост Telegram-канала без ссылки — пишем по тексту поста, картинки нет
+                article_text, page_image, published, how = item["rss_text"], "", item["tg_published"].date(), "пост Telegram"
+                if len(article_text) < MIN_ARTICLE_CHARS:
+                    reason = f"в посте канала мало текста ({len(article_text)} символов)"
+            elif not reason:
                 article_text, page_image, published, how = load_article(item["link"])
                 if how == ARTICLE_FAILED:
                     # с 13.12.2026 (решение пользователя): по одному заголовку не пишем — лучше пропустить слот
