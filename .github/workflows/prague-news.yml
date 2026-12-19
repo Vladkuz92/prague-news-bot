@@ -34,7 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main   # всегда свежая память (posted.json), даже если запуск ждал в очереди — защита от двойных постов
+          ref: short-posts   # всегда свежая память (posted.json), даже если запуск ждал в очереди — защита от двойных постов
 
       - uses: actions/setup-python@v5
         with:
