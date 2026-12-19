@@ -761,10 +761,27 @@
       "link": "https://www.novinky.cz/clanek/ekonomika-kdo-pozada-o-podporu-v-lednu-muze-ziskat-tisice-navic-urad-prace-ceka-napor-40614604",
       "headline": "Виплати по безробіттю в Чехії зміняться: як отримати більше у січні",
       "source_title": "Kdo požádá o podporu v lednu, může získat tisíce navíc. Úřad práce čeká nápor"
+    },
+    {
+      "date": "2026-12-19",
+      "link": "https://prazsky.denik.cz/zpravy-region/praha-ceka-zdrazovani-teplo-plyn-i-voda-podrazi-svoz-odpadu-zustane-stejny/",
+      "headline": "У Празі зростуть ціни на комунальні послуги: що подорожчає з січня",
+      "source_title": "Praha čeká zdražování. Teplo, plyn i voda podraží, svoz odpadu zůstane stejný - Pražský deník"
+    },
+    {
+      "date": "2026-12-19",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQOTFuSjVkVFdyZkxOLVlPdUpVTXhuZkpfZlpwNm9IVVRDRml0Z3I0M1pHeDVteVBObkJVWG1semJVZ0pXVXgtY1dBU2taVXRTVUdZTm9CSENSVUlzbjBnOFB1SWR0VW16c0trNFJIQ1ZEMXNlQm1hSDJpRGd1ajA4ajdJVEVGakQwUjJHMmJ4TWR1UFd1am1ncGRoZ3NwaFNKM1o0QlJ5blQ4QVk2WVR1VmVDWW0?oc=5",
+      "headline": "",
+      "source_title": "Energie i teplo od ledna zdraží: Domácnosti zaplatí stovky až tisíce - Frekvence 1"
+    },
+    {
+      "date": "2026-12-19",
+      "link": "https://www.irozhlas.cz/ekonomika/cesi-si-za-energie-pristi-rok-priplati-na-vine-je-napjata-situace-na-trhu_2612190740_bod",
+      "headline": "",
+      "source_title": "Češi si za energie příští rok připlatí. Na vině je napjatá situace na trhu"
     }
   ],
   "slots": [
-    "2026-12-13 09:46 manual",
     "2026-12-13 10:30",
     "2026-12-13 12:00",
     "2026-12-13 13:30",
@@ -823,6 +840,7 @@
     "2026-12-18 19:00",
     "2026-12-18 20:00",
     "2026-12-18 21:00",
-    "2026-12-19 08:30"
+    "2026-12-19 08:30",
+    "2026-12-19 09:30"
   ]
 }
