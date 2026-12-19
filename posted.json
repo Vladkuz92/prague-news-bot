@@ -755,10 +755,15 @@
       "link": "https://www.novinky.cz/clanek/ekonomika-nebezpecne-bakterie-v-mase-a-sledich-vyrobky-se-prodavaly-v-cesku-40614684",
       "headline": "У чеських магазинах виявили небезпечні бактерії в м'ясі та рибі",
       "source_title": "Nebezpečné bakterie v mase a sledích. Výrobky se prodávaly v Česku"
+    },
+    {
+      "date": "2026-12-19",
+      "link": "https://www.novinky.cz/clanek/ekonomika-kdo-pozada-o-podporu-v-lednu-muze-ziskat-tisice-navic-urad-prace-ceka-napor-40614604",
+      "headline": "Виплати по безробіттю в Чехії зміняться: як отримати більше у січні",
+      "source_title": "Kdo požádá o podporu v lednu, může získat tisíce navíc. Úřad práce čeká nápor"
     }
   ],
   "slots": [
-    "2026-12-13 09:43 manual",
     "2026-12-13 09:46 manual",
     "2026-12-13 10:30",
     "2026-12-13 12:00",
@@ -817,6 +822,7 @@
     "2026-12-18 17:30",
     "2026-12-18 19:00",
     "2026-12-18 20:00",
-    "2026-12-18 21:00"
+    "2026-12-18 21:00",
+    "2026-12-19 08:30"
   ]
 }
