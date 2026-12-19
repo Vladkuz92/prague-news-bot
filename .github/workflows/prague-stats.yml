@@ -1,0 +1,41 @@
+name: Prague channel stats (views)
+
+on:
+  schedule:
+    # раз в день, ~23:20 по Праге (зимой UTC+1). Опоздание GitHub не страшно — просмотры просто соберутся позже.
+    - cron: "20 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prague-news   # та же очередь, что и у постов: не мешаем боту сохранять posted.json
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Собрать просмотры канала
+        run: python stats.py
+      - name: Сохранить stats.json
+        run: |
+          git config user.name "prague-news-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add stats.json
+          if git diff --cached --quiet; then echo "Нет изменений"; exit 0; fi
+          git commit -m "Статистика просмотров"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -q origin main && git push; then exit 0; fi
+            echo "Не удалось сохранить (попытка $i), жду и пробую снова"
+            sleep $((i * 15))
+          done
+          exit 1
