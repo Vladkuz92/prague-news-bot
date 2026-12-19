@@ -769,6 +769,15 @@ def news_list(items):
     return "\n".join(lines)
 
 
+CALM_UNTIL = "11:00"  # с 19.12.2026: посты до 11:00 (8:30 утро, 9:30) — без тяжёлых тем (решение пользователя)
+
+
+def is_calm_slot(slot):
+    found = re.search(r" (\d\d):(\d\d)$", slot or "")
+    hhmm = f"{found.group(1)}:{found.group(2)}" if found else dt.datetime.now(TIMEZONE).strftime("%H:%M")
+    return hhmm < CALM_UNTIL
+
+
 MAX_POLITICS_PER_DAY = 1  # с 19.12.2026: политика — не больше ~10% постов (решение пользователя)
 
 ROLE = "Ти — редактор Telegram-каналу новин для українців, які живуть у Празі (Чехія)."
@@ -798,7 +807,10 @@ PICK_WHAT = {
 }
 
 
-def pick_prompt(items, recent_titles, style, politics_today=0):
+def pick_prompt(items, recent_titles, style, politics_today=0, calm=False):
+    calm_rule = ("\nЗАРАЗ РАНОК: НЕ обирай важкі теми - пригоди з постраждалими, напади, смерті, ДТП й аварії, війну,\n"
+                 "катастрофи, жорсткі злочини. Обирай спокійне й корисне: місто, транспорт, події, документи, ціни, погода.\n"
+                 if calm else "")
     politics_rule = ("Сьогодні політична новина ВЖЕ БУЛА - політику НЕ обирай." if politics_today >= MAX_POLITICS_PER_DAY
                      else "Сьогодні політики ще не було - можна одну, якщо вона справді важлива.")
     recent = "\n".join(f"- {t}" for t in recent_titles) or "- (поки нічого)"
@@ -816,7 +828,7 @@ def pick_prompt(items, recent_titles, style, politics_today=0):
 Уникай: реклами, результатів спортивних матчів, світських пліток,
 новин, що не стосуються Чехії (якщо вони не дуже важливі для українців у Чехії).
 ПОЛІТИКА (партії, уряд, парламент, суперечки політиків, вибори, зовнішня політика) - не більше ОДНІЄЇ новини на день.
-{politics_rule}
+{politics_rule}{calm_rule}
 Закони й рішення, що прямо змінюють життя людей (тимчасовий захист, виплати, ціни, транспорт), - не політика, а користь.
 
 ДУЖЕ ВАЖЛИВО: не обирай історію, яка вже була в каналі — навіть якщо про неї пише інше джерело
@@ -1345,51 +1357,63 @@ def main():
     print(f"[ok] Политических постов сегодня: {politics_today} из {MAX_POLITICS_PER_DAY}")
     recent_titles = ([p["headline"] for p in recent if p.get("headline")][-20:]
                      + [p["source_title"] for p in recent if p.get("source_title")][-20:])
+    calm = is_calm_slot(slot)
+    if calm:
+        print("[ok] Утренний слот — без тяжёлых тем (происшествия с пострадавшими, смерти, аварии, война)")
     try:
-        for attempt in (1, 2, 3):
-            pick = ask_gemini(pick_prompt(items, recent_titles, style, politics_today), "index")
-            index = pick.get("index")
-            if not isinstance(index, int) or not 0 <= index < len(items):
-                raise ValueError(f"неверный номер новости: {index}")
-            item = items[index]
-            if "news.google.com" in item["link"]:
-                item["link"] = resolve_google_link(item["link"])
-                print(f"[ok] Настоящая ссылка: {item['link']}")
-            # Ссылка Google News раскрывается только теперь — проверяем, не публиковали ли эту статью
-            reason = "это уже было в канале" if already_posted(item["title"], item["link"], state) else ""
-            if not reason and item.get("tg_only"):
-                # с 19.12.2026: пост Telegram-канала без ссылки — пишем по тексту поста, картинки нет
-                article_text, page_image, published, how = item["rss_text"], "", item["tg_published"].date(), "пост Telegram"
-                if len(article_text) < MIN_ARTICLE_CHARS:
-                    reason = f"в посте канала мало текста ({len(article_text)} символов)"
-            elif not reason:
-                article_text, page_image, published, how = load_article(item["link"])
-                if how == ARTICLE_FAILED:
-                    # с 13.12.2026 (решение пользователя): по одному заголовку не пишем — лучше пропустить слот
-                    reason = "сайт статьи не открылся (нет текста и картинки)"
-                elif len(article_text or "") < MIN_ARTICLE_CHARS:
-                    # с 19.12.2026: сайт открылся, но текста почти нет (платный доступ и т.п.) — тоже другая новость
-                    reason = f"в статье почти нет текста ({len(article_text or '')} символов)"
-                else:
-                    reason = too_old(item, published, how)
-                if published:
-                    print(f"[ok] Дата статьи: {published.isoformat()} ({how})")
-            if not reason:
+        for heavy_try in (1, 2):
+            for attempt in (1, 2, 3):
+                pick = ask_gemini(pick_prompt(items, recent_titles, style, politics_today, calm), "index")
+                index = pick.get("index")
+                if not isinstance(index, int) or not 0 <= index < len(items):
+                    raise ValueError(f"неверный номер новости: {index}")
+                item = items[index]
+                if "news.google.com" in item["link"]:
+                    item["link"] = resolve_google_link(item["link"])
+                    print(f"[ok] Настоящая ссылка: {item['link']}")
+                # Ссылка Google News раскрывается только теперь — проверяем, не публиковали ли эту статью
+                reason = "это уже было в канале" if already_posted(item["title"], item["link"], state) else ""
+                if not reason and item.get("tg_only"):
+                    # с 19.12.2026: пост Telegram-канала без ссылки — пишем по тексту поста, картинки нет
+                    article_text, page_image, published, how = item["rss_text"], "", item["tg_published"].date(), "пост Telegram"
+                    if len(article_text) < MIN_ARTICLE_CHARS:
+                        reason = f"в посте канала мало текста ({len(article_text)} символов)"
+                elif not reason:
+                    article_text, page_image, published, how = load_article(item["link"])
+                    if how == ARTICLE_FAILED:
+                        # с 13.12.2026 (решение пользователя): по одному заголовку не пишем — лучше пропустить слот
+                        reason = "сайт статьи не открылся (нет текста и картинки)"
+                    elif len(article_text or "") < MIN_ARTICLE_CHARS:
+                        # с 19.12.2026: сайт открылся, но текста почти нет (платный доступ и т.п.) — тоже другая новость
+                        reason = f"в статье почти нет текста ({len(article_text or '')} символов)"
+                    else:
+                        reason = too_old(item, published, how)
+                    if published:
+                        print(f"[ok] Дата статьи: {published.isoformat()} ({how})")
+                if not reason:
+                    break
+                print(f"[!] Не подходит ({reason}): {item['link']} — выбираем другую новость")
+                items.pop(index)
+                if attempt == 3 or not items:
+                    raise RuntimeError("подходящей новой новости не нашлось")
+            related = [items[j] for j in pick.get("related", [])
+                       if isinstance(j, int) and 0 <= j < len(items) and j != index]
+            print(f"[ok] Выбрана новость: ({item['source']}) {item['title']}")
+
+            if len(article_text) < 300 and len(item.get("rss_text", "")) > len(article_text):
+                article_text = item["rss_text"]
+            print(f"[ok] Текст статьи: {len(article_text)} символов")
+
+            choice = ask_gemini(write_prompt(item, related, article_text, style),
+                                "body")
+            # с 19.12.2026: утром тяжёлые темы не публикуем — ИИ выбрал такую, берём другую новость (один раз)
+            heavy = HEAVY_WORDS.search(str(choice.get("headline", "")) + " " + str(choice.get("body", "")))
+            if not (calm and heavy):
                 break
-            print(f"[!] Не подходит ({reason}): {item['link']} — выбираем другую новость")
+            print(f"[!] Утром тяжёлая тема («{heavy.group(0)}») — выбираем другую новость")
             items.pop(index)
-            if attempt == 3 or not items:
-                raise RuntimeError("подходящей новой новости не нашлось")
-        related = [items[j] for j in pick.get("related", [])
-                   if isinstance(j, int) and 0 <= j < len(items) and j != index]
-        print(f"[ok] Выбрана новость: ({item['source']}) {item['title']}")
-
-        if len(article_text) < 300 and len(item.get("rss_text", "")) > len(article_text):
-            article_text = item["rss_text"]
-        print(f"[ok] Текст статьи: {len(article_text)} символов")
-
-        choice = ask_gemini(write_prompt(item, related, article_text, style),
-                            "body")
+            if heavy_try == 2 or not items:
+                raise RuntimeError("утром спокойной новости не нашлось")
     except Exception as e:
         # Без ИИ не публикуем (иначе вышел бы сырой чешский текст) — ждём следующего раза.
         print(f"[!] ИИ не ответил, этот пост пропускаем: {e}")
@@ -1410,17 +1434,8 @@ def main():
     # С 13.12.2026: сначала большая картинка со страницы статьи (og:image), картинка из RSS — только если её нет
     # (в RSS часто маленькая миниатюра, и Telegram показывает её значком сбоку, а не крупно над текстом)
     image = page_image or item.get("image")
-    # С 15.12.2026: ИИ проверяет картинку только у тяжёлых тем (экономия запросов Gemini: пост = 2 запроса вместо 3).
-    # Тяжёлая тема и проверить не удалось — без картинки.
-    if image and not DRY_RUN_SKIP_IMAGE_CHECK:
-        plain = re.sub(r"<[^>]+>", "", html.unescape(text))
-        heavy = HEAVY_WORDS.search(plain)
-        if heavy:
-            print(f"[..] Тяжёлая тема («{heavy.group(0)}») — проверяем картинку")
-            if not image_ok(image, text):
-                image = ""
-        else:
-            print("[ok] Обычная тема — картинку ставим без проверки ИИ")
+    # С 19.12.2026 (решение пользователя): картинку ИИ НЕ проверяем совсем — экономим лимит Gemini; тест.
+    # Если проскочит жёсткое фото — вернуть image_ok для тяжёлых тем (HEAVY_WORDS). Утром тяжёлых тем нет вообще.
     if not publish(text, image):
         return
 
