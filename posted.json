@@ -779,10 +779,15 @@
       "link": "https://www.irozhlas.cz/ekonomika/cesi-si-za-energie-pristi-rok-priplati-na-vine-je-napjata-situace-na-trhu_2612190740_bod",
       "headline": "",
       "source_title": "Češi si za energie příští rok připlatí. Na vině je napjatá situace na trhu"
+    },
+    {
+      "date": "2026-12-19",
+      "link": "https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-deti-ze-skolek-navrhly-vanocni-vyzdobu-v-ulicich-zizkova-zaujaly-originalitou-323108",
+      "headline": "Вулиці празького Жижкова прикрасили різдвяним освітленням за малюнками дошкільнят",
+      "source_title": "Děti ze školek navrhly vánoční výzdobu v ulicích Žižkova. Zaujaly originalitou"
     }
   ],
   "slots": [
-    "2026-12-13 10:30",
     "2026-12-13 12:00",
     "2026-12-13 13:30",
     "2026-12-13 15:00",
@@ -841,6 +846,7 @@
     "2026-12-18 20:00",
     "2026-12-18 21:00",
     "2026-12-19 08:30",
-    "2026-12-19 09:30"
+    "2026-12-19 09:30",
+    "2026-12-19 11:00"
   ]
 }
