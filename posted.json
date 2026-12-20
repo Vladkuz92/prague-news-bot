@@ -965,10 +965,16 @@
       "headline": "Перше безпілотне метро у Празі. Коли запуститься нова лінія D",
       "source_title": "Pražské metro bude jezdit bez řidičů. Ředitel dopravního podniku řekl, kdy se svezou první cestující - EnergoZrouti.cz",
       "politics": false
+    },
+    {
+      "date": "2026-12-20",
+      "link": "https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-jeden-z-mostu-na-magistrale-je-ve-velmi-spatnem-stavu-pujde-k-zemi-323229",
+      "headline": "Міст на магістралі в Празі знесуть через руйнування. Де саме чекати обмежень",
+      "source_title": "Jeden z mostů na magistrále je ve velmi špatném stavu, půjde k zemi",
+      "politics": false
     }
   ],
   "slots": [
-    "2026-12-15 15:00",
     "2026-12-15 19:00",
     "2026-12-15 20:00",
     "2026-12-15 21:00",
@@ -1027,6 +1033,7 @@
     "2026-12-20 14:30",
     "2026-12-20 15:30",
     "2026-12-20 16:30",
-    "2026-12-20 17:30"
+    "2026-12-20 17:30",
+    "2026-12-20 19:00"
   ]
 }
