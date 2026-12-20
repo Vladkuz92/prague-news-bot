@@ -937,10 +937,16 @@
       "headline": "Кожен десятий житель Чехії - іноземець: українці залишаються найбільшою групою",
       "source_title": "🌍 Каждый десятый житель Чехии — иностранец 🇨🇿",
       "politics": false
+    },
+    {
+      "date": "2026-12-20",
+      "link": "https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-skodu-za-vice-nez-100-milionu-korun-zpusobil-nocni-pozar-kamionu-v-pardubicich-323439",
+      "headline": "У Пардубицях через нічну пожежу вантажівок завдано збитків на 100 мільйонів крон",
+      "source_title": "Škodu za více než 100 milionů korun způsobil noční požár kamionů v Pardubicích",
+      "politics": false
     }
   ],
   "slots": [
-    "2026-12-15 10:30",
     "2026-12-15 12:00",
     "2026-12-15 13:30",
     "2026-12-15 15:00",
@@ -999,6 +1005,7 @@
     "2026-12-20 11:00",
     "2026-12-20 12:00",
     "2026-12-20 13:30",
-    "2026-12-20 14:30"
+    "2026-12-20 14:30",
+    "2026-12-20 15:30"
   ]
 }
