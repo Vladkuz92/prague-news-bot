@@ -842,9 +842,15 @@ def pick_prompt(items, recent_titles, style, politics_today=0, calm=False):
 Новини:
 {news_list(items)}
 
+Назви ТРИ найкращі різні новини за порядком (перша - найкраща): якщо статтю першої не вдасться відкрити,
+бот візьме другу, потім третю. Усі три мають відповідати правилам вище.
 Поверни ТІЛЬКИ JSON:
-{{"index": <номер головної новини>, "related": [<номери інших новин про ту саму історію>],
- "politics": <true, якщо обрана новина політична, інакше false>}}"""
+{{"picks": [
+  {{"index": <номер новини>, "related": [<номери інших новин про ту саму історію>],
+   "politics": <true, якщо новина політична, інакше false>}},
+  {{"index": ..., "related": [...], "politics": ...}},
+  {{"index": ..., "related": [...], "politics": ...}}
+]}}"""
 
 
 TAGS_RULE = """- "hashtags": 1-3 короткі тематичні хештеги УКРАЇНСЬКОЮ без пробілів у стилі CamelCase
@@ -1274,6 +1280,57 @@ STYLE_NAMES = {"morning": "утро: погода + полезная новос�
                "weekend_check": "проверка источников афиши (без ИИ и без поста)"}
 
 
+MAX_PICK_REQUESTS = 2  # с 20.12.2026: не больше 2 запросов на выбор (каждый — до 3 новостей)
+
+
+def parse_picks(pick, items):
+    """Ответ ИИ → список (новость, связанные новости, политика) по порядку. Номера сразу превращаем в новости,
+    потому что список items потом меняется."""
+    raw = pick.get("picks")
+    if not isinstance(raw, list):  # старый формат ответа {"index": ...}
+        raw = [pick] if "index" in pick else []
+    result, seen = [], set()
+    for p in raw[:3]:
+        if not isinstance(p, dict):
+            continue
+        i = p.get("index")
+        if not isinstance(i, int) or not 0 <= i < len(items) or i in seen:
+            continue
+        seen.add(i)
+        related = [items[j] for j in p.get("related", []) or []
+                   if isinstance(j, int) and 0 <= j < len(items) and j != i]
+        result.append((items[i], related, bool(p.get("politics"))))
+    return result
+
+
+def check_candidate(item, state):
+    """Проверка выбранной новости без ИИ: повтор, статья открылась, есть текст, не старая.
+    Возвращает (причина отказа или "", текст, картинка, дата, как узнали дату)."""
+    if "news.google.com" in item["link"]:
+        item["link"] = resolve_google_link(item["link"])
+        print(f"[ok] Настоящая ссылка: {item['link']}")
+    # Ссылка Google News раскрывается только теперь — проверяем, не публиковали ли эту статью
+    if already_posted(item["title"], item["link"], state):
+        return "это уже было в канале", "", "", None, ""
+    if item.get("tg_only"):
+        # с 19.12.2026: пост Telegram-канала без ссылки — пишем по тексту поста, картинки нет
+        text = item["rss_text"]
+        reason = f"в посте канала мало текста ({len(text)} символов)" if len(text) < MIN_ARTICLE_CHARS else ""
+        return reason, text, "", item["tg_published"].date(), "пост Telegram"
+    article_text, page_image, published, how = load_article(item["link"])
+    if how == ARTICLE_FAILED:
+        # с 13.12.2026 (решение пользователя): по одному заголовку не пишем — лучше пропустить слот
+        reason = "сайт статьи не открылся (нет текста и картинки)"
+    elif len(article_text or "") < MIN_ARTICLE_CHARS:
+        # с 19.12.2026: сайт открылся, но текста почти нет (платный доступ и т.п.) — тоже другая новость
+        reason = f"в статье почти нет текста ({len(article_text or '')} символов)"
+    else:
+        reason = too_old(item, published, how)
+    if published:
+        print(f"[ok] Дата статьи: {published.isoformat()} ({how})")
+    return reason, article_text or "", page_image, published, how
+
+
 def main():
     slot, style = current_slot()
     if not slot:
@@ -1361,43 +1418,31 @@ def main():
     if calm:
         print("[ok] Утренний слот — без тяжёлых тем (происшествия с пострадавшими, смерти, аварии, война)")
     try:
+        # с 20.12.2026: ИИ за ОДИН запрос называет 3 новости по порядку; пустая статья → следующая без нового запроса
+        # (раньше каждый перевыбор стоил запрос к Gemini — 19.12 так уходило ~12 запросов в день)
+        queue, pick_requests, item = [], 0, None
         for heavy_try in (1, 2):
-            for attempt in (1, 2, 3):
-                pick = ask_gemini(pick_prompt(items, recent_titles, style, politics_today, calm), "index")
-                index = pick.get("index")
-                if not isinstance(index, int) or not 0 <= index < len(items):
-                    raise ValueError(f"неверный номер новости: {index}")
-                item = items[index]
-                if "news.google.com" in item["link"]:
-                    item["link"] = resolve_google_link(item["link"])
-                    print(f"[ok] Настоящая ссылка: {item['link']}")
-                # Ссылка Google News раскрывается только теперь — проверяем, не публиковали ли эту статью
-                reason = "это уже было в канале" if already_posted(item["title"], item["link"], state) else ""
-                if not reason and item.get("tg_only"):
-                    # с 19.12.2026: пост Telegram-канала без ссылки — пишем по тексту поста, картинки нет
-                    article_text, page_image, published, how = item["rss_text"], "", item["tg_published"].date(), "пост Telegram"
-                    if len(article_text) < MIN_ARTICLE_CHARS:
-                        reason = f"в посте канала мало текста ({len(article_text)} символов)"
-                elif not reason:
-                    article_text, page_image, published, how = load_article(item["link"])
-                    if how == ARTICLE_FAILED:
-                        # с 13.12.2026 (решение пользователя): по одному заголовку не пишем — лучше пропустить слот
-                        reason = "сайт статьи не открылся (нет текста и картинки)"
-                    elif len(article_text or "") < MIN_ARTICLE_CHARS:
-                        # с 19.12.2026: сайт открылся, но текста почти нет (платный доступ и т.п.) — тоже другая новость
-                        reason = f"в статье почти нет текста ({len(article_text or '')} символов)"
-                    else:
-                        reason = too_old(item, published, how)
-                    if published:
-                        print(f"[ok] Дата статьи: {published.isoformat()} ({how})")
-                if not reason:
-                    break
-                print(f"[!] Не подходит ({reason}): {item['link']} — выбираем другую новость")
-                items.pop(index)
-                if attempt == 3 or not items:
-                    raise RuntimeError("подходящей новой новости не нашлось")
-            related = [items[j] for j in pick.get("related", [])
-                       if isinstance(j, int) and 0 <= j < len(items) and j != index]
+            item = None
+            while item is None:
+                if not queue:
+                    if pick_requests >= MAX_PICK_REQUESTS or not items:
+                        raise RuntimeError("подходящей новой новости не нашлось")
+                    pick = ask_gemini(pick_prompt(items, recent_titles, style, politics_today, calm), "picks")
+                    pick_requests += 1
+                    queue = parse_picks(pick, items)
+                    if not queue:
+                        raise ValueError(f"ИИ не назвал ни одной новости: {pick}")
+                    print(f"[ok] ИИ предложил {len(queue)} новости по порядку")
+                cand, related, is_politics = queue.pop(0)
+                if cand not in items:
+                    continue  # уже отброшена раньше
+                reason, article_text, page_image, published, how = check_candidate(cand, state)
+                if reason:
+                    print(f"[!] Не подходит ({reason}): {cand['link']} — берём следующую новость")
+                    items.remove(cand)
+                    continue
+                item = cand
+            related = [r for r in related if r in items and r is not item]
             print(f"[ok] Выбрана новость: ({item['source']}) {item['title']}")
 
             if len(article_text) < 300 and len(item.get("rss_text", "")) > len(article_text):
@@ -1406,13 +1451,13 @@ def main():
 
             choice = ask_gemini(write_prompt(item, related, article_text, style),
                                 "body")
-            # с 19.12.2026: утром тяжёлые темы не публикуем — ИИ выбрал такую, берём другую новость (один раз)
+            # с 19.12.2026: утром тяжёлые темы не публикуем — ИИ выбрал такую, берём следующую новость (один раз)
             heavy = HEAVY_WORDS.search(str(choice.get("headline", "")) + " " + str(choice.get("body", "")))
             if not (calm and heavy):
                 break
-            print(f"[!] Утром тяжёлая тема («{heavy.group(0)}») — выбираем другую новость")
-            items.pop(index)
-            if heavy_try == 2 or not items:
+            print(f"[!] Утром тяжёлая тема («{heavy.group(0)}») — берём следующую новость")
+            items.remove(item)
+            if heavy_try == 2:
                 raise RuntimeError("утром спокойной новости не нашлось")
     except Exception as e:
         # Без ИИ не публикуем (иначе вышел бы сырой чешский текст) — ждём следующего раза.
@@ -1446,7 +1491,7 @@ def main():
             "link": it["link"],
             "headline": choice.get("headline") if it is item else "",
             "source_title": it["title"],
-            "politics": bool(pick.get("politics")) if it is item else False,
+            "politics": is_politics if it is item else False,
         })
     state["slots"].append(slot)
     save_state(state)
