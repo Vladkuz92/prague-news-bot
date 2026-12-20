@@ -297,6 +297,12 @@ def resolve_google_link(url):
     return url
 
 
+# с 20.12.2026: мировые разделы чешских сайтов — не показываем ИИ (11:00 вышла история из США про плюшевую выдру)
+WORLD_RE = re.compile(r"novinky\.cz/clanek/(zahranicni|koktejl)|irozhlas\.cz/zpravy-svet|ct24\.ceskatelevize\.cz/(clanek/)?svet|"
+                      r"seznamzpravy\.cz/(clanek|sekce)/zahranicni|idnes\.cz/zpravy/zahranicni|aktualne\.cz/zahranici|"
+                      r"denik\.cz/ze_sveta|blesk\.cz/zpravy-svet|/zahranici/|/zahranicni/|/svet/", re.I)
+
+
 def fetch_news(feeds=None, max_age_hours=MAX_AGE_HOURS):
     now = dt.datetime.now(dt.timezone.utc)
     items = []
@@ -314,7 +320,7 @@ def fetch_news(feeds=None, max_age_hours=MAX_AGE_HOURS):
         for entry in feed.entries[:40]:
             title = clean_text(entry.get("title"), 200)
             link = entry.get("link", "").strip()
-            if not title or not link:
+            if not title or not link or WORLD_RE.search(link):
                 continue
             stamp = entry.get("published_parsed") or entry.get("updated_parsed")
             if stamp:
@@ -842,8 +848,11 @@ def pick_prompt(items, recent_titles, style, politics_today=0, calm=False):
 Новини:
 {news_list(items)}
 
-Назви ТРИ найкращі різні новини за порядком (перша - найкраща): якщо статтю першої не вдасться відкрити,
-бот візьме другу, потім третю. Усі три мають відповідати правилам вище.
+Назви ДО ТРЬОХ найкращих різних новин за порядком (перша - найкраща): якщо статтю першої не вдасться відкрити,
+бот візьме другу, потім третю. КОЖНА з них має відповідати ВСІМ правилам вище - так само, як перша:
+подія в Празі чи Чехії (для живого допису - тільки в Празі). Новини з інших країн - НІ, крім прямо важливих для
+українців у Чехії (напр. рішення ЄС про тимчасовий захист). Якщо підходящих менше трьох - назви одну чи дві,
+не додавай невідповідні.
 Поверни ТІЛЬКИ JSON:
 {{"picks": [
   {{"index": <номер новини>, "related": [<номери інших новин про ту саму історію>],
@@ -1309,6 +1318,8 @@ def check_candidate(item, state):
     if "news.google.com" in item["link"]:
         item["link"] = resolve_google_link(item["link"])
         print(f"[ok] Настоящая ссылка: {item['link']}")
+    if WORLD_RE.search(item["link"]):
+        return "мировая новость, не про Чехию", "", "", None, ""
     # Ссылка Google News раскрывается только теперь — проверяем, не публиковали ли эту статью
     if already_posted(item["title"], item["link"], state):
         return "это уже было в канале", "", "", None, ""
