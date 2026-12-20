@@ -944,10 +944,23 @@
       "headline": "У Пардубицях через нічну пожежу вантажівок завдано збитків на 100 мільйонів крон",
       "source_title": "Škodu za více než 100 milionů korun způsobil noční požár kamionů v Pardubicích",
       "politics": false
+    },
+    {
+      "date": "2026-12-20",
+      "link": "https://zdopravy.cz/patalie-na-lince-praha-mnichov-leo-express-k-dvouvozovym-vlakum-nasadi-nahradni-autobusy-312839/",
+      "headline": "Зміни на маршруті Прага - Мюнхен: Leo Express запускає автобуси замість потягів",
+      "source_title": "Patálie na lince Praha – Mnichov. Leo Express k dvouvozovým vlakům nasadí náhradní autobusy - Zdopravy.cz",
+      "politics": false
+    },
+    {
+      "date": "2026-12-20",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOOWpadWhzVFpOLUN5NDZrWjYxZ1YxbmdmZXlOTVBDZXZLeEVfUEZGbXdfY0dGUURJT0NoNGpjM3F0c1VBdk16d2VVV3oyZ0dqSTA1bk5aOEdXWW5jSG9qbnBTRE5qOElsbEN4RWtMYXhROUlad3M1cklIMHM3NUphaUFzZUxLR2tXaHU4WlN5NHkxS1pvM3JyNlZMMDVpU1VjVTZwU3VQcFEzbUJSTHc2YWs1RlFhSzVjMS1meTJ1LTNYVktlZVE?oc=5",
+      "headline": "",
+      "source_title": "Patálie na lince Praha – Mnichov. Leo Express k dvouvozovým vlakům nasadí náhradní autobusy - Zdopravy.cz",
+      "politics": false
     }
   ],
   "slots": [
-    "2026-12-15 12:00",
     "2026-12-15 13:30",
     "2026-12-15 15:00",
     "2026-12-15 19:00",
@@ -1006,6 +1019,7 @@
     "2026-12-20 12:00",
     "2026-12-20 13:30",
     "2026-12-20 14:30",
-    "2026-12-20 15:30"
+    "2026-12-20 15:30",
+    "2026-12-20 16:30"
   ]
 }
