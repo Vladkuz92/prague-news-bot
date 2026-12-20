@@ -923,10 +923,16 @@
       "headline": "У центрі Праги чоловік погрожував продавцю кіоску іграшковим пістолетом",
       "source_title": "В центре Праги мужчина угрожал продавцу уличного киоска игрушечным оружием",
       "politics": false
+    },
+    {
+      "date": "2026-12-20",
+      "link": "https://auto-mania.cz/praha-chysta-dalsi-kamerove-kontroly-zameri-se-na-ridice-jezdici-nelegalne-v-autobusovych-pruzich/",
+      "headline": "У Празі камери штрафуватимуть за автобусні смуги: порушникам загрожує до 5000 крон",
+      "source_title": "Praha chystá další kamerové kontroly. Zaměří se na řidiče jezdící nelegálně v autobusových pruzích - auto-mania.cz",
+      "politics": false
     }
   ],
   "slots": [
-    "2026-12-14 20:30",
     "2026-12-15 08:30",
     "2026-12-15 10:30",
     "2026-12-15 12:00",
@@ -985,6 +991,7 @@
     "2026-12-20 08:30",
     "2026-12-20 09:30",
     "2026-12-20 11:00",
-    "2026-12-20 12:00"
+    "2026-12-20 12:00",
+    "2026-12-20 13:30"
   ]
 }
