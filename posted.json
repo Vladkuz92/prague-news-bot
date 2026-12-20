@@ -909,10 +909,16 @@
       "headline": "Тисячі таксистів у Празі не зможуть виїхати на авто: нові правила з 2027 року",
       "source_title": "Tisíce pražských taxikářů čeká problém. Se svými auty už možná nevyjedou - Metro.cz",
       "politics": false
+    },
+    {
+      "date": "2026-12-20",
+      "link": "https://www.novinky.cz/clanek/koktejl-ztraceny-plysak-si-na-letisti-vyzkousel-snad-vsechny-mozne-prace-40613966",
+      "headline": "Загублена в аеропорту рожева видра стала співробітницею та повернулася до власниці",
+      "source_title": "Ztracený plyšák si na letišti vyzkoušel snad všechny možné práce",
+      "politics": false
     }
   ],
   "slots": [
-    "2026-12-14 16:30",
     "2026-12-14 19:00",
     "2026-12-14 20:30",
     "2026-12-15 08:30",
@@ -971,6 +977,7 @@
     "2026-12-19 17:30",
     "2026-12-19 21:00",
     "2026-12-20 08:30",
-    "2026-12-20 09:30"
+    "2026-12-20 09:30",
+    "2026-12-20 11:00"
   ]
 }
