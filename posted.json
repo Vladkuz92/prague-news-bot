@@ -993,10 +993,37 @@
       "headline": "Слов'янська епопея Мухи залишається у Празі: де і коли побудують нову галерею",
       "source_title": "Slovanská epopej zůstává Praze. Soud schválil smír s Muchovými potomky - Noviny kraje",
       "politics": false
+    },
+    {
+      "date": "2026-12-21",
+      "link": "https://ct24.ceskatelevize.cz/clanek/pocasi/o-vanocich-bude-prset-snezit-ma-jen-ve-vyssich-polohach-380643",
+      "headline": "На Різдво у Чехії очікується дощ і тепло. Сніг буде лише в горах",
+      "source_title": "O Vánocích bude pršet, sněžit má jen ve vyšších polohách",
+      "politics": false
+    },
+    {
+      "date": "2026-12-21",
+      "link": "https://www.irozhlas.cz/zpravy-domov/letosni-vanoce-budou-na-blate-teploty-pujdou-az-k-sedmi-stupnum-na-horach-ale_2612210823_ntu",
+      "headline": "",
+      "source_title": "Letošní Vánoce budou na blátě, teploty půjdou až k sedmi stupňům. Na horách ale může zasněžit",
+      "politics": false
+    },
+    {
+      "date": "2026-12-21",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPUzlmUTFjMUhuN185dTJrNHZ1MDRaRFRyenFjR21Qd0hOd0Qwa2xaVXR6TGZtRGNZMU83NUNpVkxqTXZCVHJuVU9zOTZjbk1DQ19Tb0M5Q01uQXB2akZ2ck5TdkZyZ3MzYzNfUFBWRFJsQUo1SnNqMnI3MkZieEg1UnM0Wm1UYmF2THQ1cllRalRmRHpxdEhpRnpCVmI?oc=5",
+      "headline": "",
+      "source_title": "Počasí o Vánocích v Česku: déšť, mlha a sníh jen na horách - Around Prague",
+      "politics": false
+    },
+    {
+      "date": "2026-12-21",
+      "link": "https://www.novinky.cz/clanek/pocasi-vanoce-v-cesku-proprsi-40614221",
+      "headline": "",
+      "source_title": "Vánoce v Česku proprší",
+      "politics": false
     }
   ],
   "slots": [
-    "2026-12-16 08:30",
     "2026-12-16 09:30",
     "2026-12-16 11:00",
     "2026-12-16 12:00",
@@ -1055,6 +1082,7 @@
     "2026-12-20 19:00",
     "2026-12-20 20:00",
     "2026-12-20 21:00",
-    "2026-12-21 08:30"
+    "2026-12-21 08:30",
+    "2026-12-21 09:30"
   ]
 }
