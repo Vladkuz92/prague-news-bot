@@ -1028,10 +1028,44 @@
       "headline": "Традиційний живий вертеп у Празі 6 зібрав 80 учасників",
       "source_title": "Praha 6 pokračuje v tradici živého betléma: Letos i s živým Ježíškem - Praha TV",
       "politics": false
+    },
+    {
+      "date": "2026-12-21",
+      "link": "https://proukrainu.blesk.cz/u-chehiyi-oprylyudnyly-perelik-vidkrytyh-viddilen-mvs-dlya-osib-iz-tymchasovym-zahystom/",
+      "headline": "МВС Чехії відновлює роботу відділень для українців після кібератаки",
+      "source_title": "У Чехії оприлюднили список відкритих відділень МВС для осіб із тимчасовим захистом",
+      "politics": false
+    },
+    {
+      "date": "2026-12-21",
+      "link": "https://smmbox.com/uploads/temp/ccd569ac85fc00559d1daf23e858d6bd.jpeg",
+      "headline": "",
+      "source_title": "‍🛂 МВД Чехии открыло для иностранцев три временных отделения после кибератаки 🇨🇿",
+      "politics": false
+    },
+    {
+      "date": "2026-12-21",
+      "link": "https://t.me/the_cesko/37751",
+      "headline": "",
+      "source_title": "✍️ МВД Чехии представило актуальный список работающих отделений для иностранцев.",
+      "politics": false
+    },
+    {
+      "date": "2026-12-21",
+      "link": "https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-ministerstvo-vnitra-otevrelo-pro-cizince-tri-krizova-pracoviste-323493",
+      "headline": "",
+      "source_title": "Ministerstvo vnitra po kyberútoku otevřelo pro cizince tři náhradní pobočky",
+      "politics": false
+    },
+    {
+      "date": "2026-12-21",
+      "link": "https://t.me/czech_info/26845",
+      "headline": "",
+      "source_title": "МВД Чехии опубликовало актуальный список работающих отделений миграционной службы и график их работы на ближайшие дни.",
+      "politics": false
     }
   ],
   "slots": [
-    "2026-12-16 11:00",
     "2026-12-16 12:00",
     "2026-12-16 13:30",
     "2026-12-16 14:30",
@@ -1090,6 +1124,7 @@
     "2026-12-20 21:00",
     "2026-12-21 08:30",
     "2026-12-21 09:30",
-    "2026-12-21 11:00"
+    "2026-12-21 11:00",
+    "2026-12-21 12:00"
   ]
 }
