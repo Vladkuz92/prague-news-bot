@@ -1098,10 +1098,16 @@
       "headline": "",
       "source_title": "Můžete je mít i ve své peněžence. Kvůli padělkům bankovek policie zadržela dva muže - iDNES.cz",
       "politics": false
+    },
+    {
+      "date": "2026-12-21",
+      "link": "https://tydenikpolicie.cz/straznici-na-staromaku-v-praze-resili-santa-clause-ktery-se-s-lidmi-fotil-za-penize/",
+      "headline": "Поліція на Староміській площі зупинила Санта-Клауса за платні фото",
+      "source_title": "Strážníci na Staromáku v Praze řešili Santa Clause, který se s lidmi fotil za peníze - Týdeník Policie",
+      "politics": false
     }
   ],
   "slots": [
-    "2026-12-16 15:30",
     "2026-12-16 16:30",
     "2026-12-16 17:30",
     "2026-12-16 19:00",
@@ -1160,6 +1166,7 @@
     "2026-12-21 12:00",
     "2026-12-21 13:30",
     "2026-12-21 14:30",
-    "2026-12-21 16:30"
+    "2026-12-21 16:30",
+    "2026-12-21 17:30"
   ]
 }
