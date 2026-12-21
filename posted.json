@@ -1021,10 +1021,16 @@
       "headline": "",
       "source_title": "Vánoce v Česku proprší",
       "politics": false
+    },
+    {
+      "date": "2026-12-21",
+      "link": "https://prahatv.eu/zprava/praha-6-pokracuje-v-tradici-ziveho-betlema-letos-i-s-zivym-jeziskem/",
+      "headline": "Традиційний живий вертеп у Празі 6 зібрав 80 учасників",
+      "source_title": "Praha 6 pokračuje v tradici živého betléma: Letos i s živým Ježíškem - Praha TV",
+      "politics": false
     }
   ],
   "slots": [
-    "2026-12-16 09:30",
     "2026-12-16 11:00",
     "2026-12-16 12:00",
     "2026-12-16 13:30",
@@ -1083,6 +1089,7 @@
     "2026-12-20 20:00",
     "2026-12-20 21:00",
     "2026-12-21 08:30",
-    "2026-12-21 09:30"
+    "2026-12-21 09:30",
+    "2026-12-21 11:00"
   ]
 }
