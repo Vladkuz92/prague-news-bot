@@ -1084,10 +1084,23 @@
       "headline": "Над Чехією зійде найбільший супермісяць року: коли спостерігати явище",
       "source_title": "🌕 Різдвяне небо готує справжнє шоу: над Чехією зійде найбільший супермісяць року",
       "politics": false
+    },
+    {
+      "date": "2026-12-21",
+      "link": "https://www.novinky.cz/clanek/krimi-tak-zdarile-padelky-bankovek-v-obehu-dlouho-nebyly-policie-v-praze-obvinila-dva-podezrele-40615012",
+      "headline": "У Празі виявили якісні фальшиві купюри, які майже неможливо розпізнати",
+      "source_title": "Tak zdařilé padělky bankovek v oběhu dlouho nebyly. Policie v Praze obvinila dva podezřelé",
+      "politics": false
+    },
+    {
+      "date": "2026-12-21",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSFd2SmhVRVRQVlU2X3dKZzFuWnR0d1czeFBTdERJdXdKVk9GMEYxbllmZTdzdmJsQlJNTVNwY3pPMncxQmo4SW5QWEkzMEpTbjlLR0YwLTcyc2NzMDZ5c3RuV1I1cnZBT1pwZXJ5aGw5eGdTaEdydkNIenZXaFBBNE0xVVNJcUYxSzZPTDJoVEtyUHFELW9kUEZ5am1sQlN2YzFPb3BmUzlmdw?oc=5",
+      "headline": "",
+      "source_title": "Můžete je mít i ve své peněžence. Kvůli padělkům bankovek policie zadržela dva muže - iDNES.cz",
+      "politics": false
     }
   ],
   "slots": [
-    "2026-12-16 14:30",
     "2026-12-16 15:30",
     "2026-12-16 16:30",
     "2026-12-16 17:30",
@@ -1146,6 +1159,7 @@
     "2026-12-21 11:00",
     "2026-12-21 12:00",
     "2026-12-21 13:30",
-    "2026-12-21 14:30"
+    "2026-12-21 14:30",
+    "2026-12-21 16:30"
   ]
 }
