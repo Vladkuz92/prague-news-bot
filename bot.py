@@ -365,6 +365,32 @@ def _tg_clean(fragment):
     return html.unescape(fragment).strip()
 
 
+def _tg_views(raw):
+    raw = raw.strip().replace(",", ".").upper()
+    mult = 1000 if raw.endswith("K") else 1_000_000 if raw.endswith("M") else 1
+    try:
+        return int(float(raw.rstrip("KM")) * mult)
+    except ValueError:
+        return None
+
+
+TG_HOT_RATIO = 1.5  # с 22.12.2026: пост канала набрал в 1,5 раза больше просмотров в час, чем обычно у этого канала → 🔥
+
+
+def mark_tg_hot(items, channel):
+    """С 22.12.2026 (решение пользователя): популярное в Telegram-каналах — 🔥 для ИИ.
+    Каналы разного размера, а свежие посты ещё не набрали просмотров, поэтому сравниваем
+    «просмотры в час» с серединой (медианой) по этому каналу."""
+    own = [it for it in items if it.get("tg_channel") == channel and it.get("tg_views")]
+    if len(own) < 3:
+        return
+    rate = {id(it): it["tg_views"] / max(it["age_h"], 1.0) for it in own}
+    middle = sorted(rate.values())[len(rate) // 2]
+    for it in own:
+        if it["age_h"] >= 1 and rate[id(it)] >= middle * TG_HOT_RATIO:
+            it["hot"] = f"популярне в Telegram: {it['tg_views']} переглядів"
+
+
 def fetch_telegram(max_age_hours=MAX_AGE_HOURS):
     """Свежие посты открытых Telegram-каналов (страница t.me/s/<канал>) — как новости для выбора ИИ."""
     now = dt.datetime.now(dt.timezone.utc)
@@ -411,7 +437,9 @@ def fetch_telegram(max_age_hours=MAX_AGE_HOURS):
                 title = clean_text(text.split("\n")[0], 200)
             if not title or len(text) < 60:
                 continue
+            views_m = re.search(r'<span class="tgme_widget_message_views">([^<]+)</span>', block)
             item = {
+                "tg_views": _tg_views(views_m.group(1)) if views_m else None,
                 "priority": priority,
                 "title": title,
                 "summary": clean_text(text, 300),
@@ -431,8 +459,61 @@ def fetch_telegram(max_age_hours=MAX_AGE_HOURS):
                             tg_only=True, tg_source=named)
             items.append(item)
             count += 1
+        mark_tg_hot(items, channel)
         print(f"[ok] Telegram {channel}: {count} свежих постов (отброшено реклама/репосты/дайджесты: {skipped})")
     return items
+
+
+TRENDS_RSS = "https://trends.google.com/trending/rss?geo=CZ"  # с 22.12.2026: что сейчас ищут в Чехии
+
+
+def fetch_trends():
+    """Google Trends «Trending now» по Чехии: темы, которые ищут больше обычного, и статьи к ним.
+    Возвращает (список тем, список статей-новостей). Ошибка — пустые списки, пост выходит без трендов."""
+    try:
+        r = requests.get(TRENDS_RSS, headers=BROWSER_HEADERS, timeout=20)
+        r.raise_for_status()
+        xml = r.text
+    except Exception as e:
+        print(f"[!] Google Trends: не удалось загрузить ({e})")
+        return [], []
+    topics, items = [], []
+    for block in re.findall(r"<item>(.*?)</item>", xml, re.S):
+        term = re.search(r"<title>(.*?)</title>", block, re.S)
+        if not term:
+            continue
+        term = html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", term.group(1))).strip()
+        traffic = re.search(r"<ht:approx_traffic>(.*?)</ht:approx_traffic>", block)
+        traffic = traffic.group(1).strip() if traffic else ""
+        topics.append(term)
+        for news in re.findall(r"<ht:news_item>(.*?)</ht:news_item>", block, re.S)[:2]:
+            t = re.search(r"<ht:news_item_title>(.*?)</ht:news_item_title>", news, re.S)
+            u = re.search(r"<ht:news_item_url>(.*?)</ht:news_item_url>", news, re.S)
+            if not (t and u):
+                continue
+            link = html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", u.group(1))).strip()
+            title = clean_text(re.sub(r"<!\[CDATA\[|\]\]>", "", t.group(1)), 200)
+            if WORLD_RE.search(link):
+                continue
+            items.append({"priority": False, "title": title, "link": link,
+                          "source": urlparse(link).netloc.replace("www.", ""), "summary": title,
+                          "rss_text": "", "image": "", "age_h": None,
+                          "hot": f"тренд Google у Чехії: «{term}» {traffic}".strip()})
+    print(f"[ok] Google Trends: {len(topics)} тем, {len(items)} статей")
+    return topics, items
+
+
+def mark_trend_hot(items, topics):
+    """Новость, в заголовке которой есть тема из трендов Google по Чехии, — тоже 🔥."""
+    for it in items:
+        if it.get("hot"):
+            continue
+        title = (it.get("title") or "").lower()
+        for term in topics:
+            words = [w for w in re.findall(r"\w+", term.lower()) if len(w) >= 4]
+            if words and all(w[:6] in title for w in words):
+                it["hot"] = f"тренд Google у Чехії: «{term}»"
+                break
 
 
 def normalize_link(link):
@@ -773,7 +854,8 @@ def news_list(items):
     for i, it in enumerate(items):
         age = f"{it['age_h']:.0f} год. тому" if it["age_h"] is not None else "нещодавно"
         star = "⭐ " if it.get("priority") else ""
-        lines.append(f"[{i}] {star}({it['source']}, {age}) {it['title']} — {it['summary'][:200]}")
+        hot = f"🔥 [{it['hot']}] " if it.get("hot") else ""
+        lines.append(f"[{i}] {star}{hot}({it['source']}, {age}) {it['title']} — {it['summary'][:200]}")
     return "\n".join(lines)
 
 
@@ -851,6 +933,9 @@ def pick_prompt(items, recent_titles, style, politics_today=0, calm=False, want_
 Новини зі зірочкою ⭐ — з сайтів, що пишуть саме для українців у Чехії (ProUkrainu, Vinegret, 420on,
 Інтеграційний центр Праги). Якщо серед них є так само цікава свіжа
 новина — віддай їй перевагу (але не обирай нудну новину лише через зірочку).
+Новини з 🔥 зараз популярні: багато переглядів у Telegram-каналах про Чехію або тема в трендах пошуку Google у Чехії.
+Якщо 🔥-новина підходить за всіма правилами нижче (Прага/Чехія, не спорт, не плітки, не політика понад норму) -
+обирай її першою. Нудну чи непідходящу не бери лише через 🔥.
 Обери {PICK_WHAT[style]}
 
 НЕ НОВИНА (не обирай): довідкові статті та інструкції («як оформити…», «що потрібно знати про…»),
@@ -1429,7 +1514,8 @@ def main():
 
     posted_links = {normalize_link(p["link"]) for p in state["posted"]}
     seen, items, skipped = set(), [], 0
-    for it in fetch_news() + fetch_telegram():
+    trend_topics, trend_items = fetch_trends()
+    for it in fetch_news() + fetch_telegram() + trend_items:
         key = normalize_link(it["link"])
         if key in seen:
             continue
@@ -1439,7 +1525,9 @@ def main():
             continue
         items.append(it)
     print(f"[ok] Отброшено как уже опубликованное (та же статья или та же история): {skipped}")
-    items = sorted(items, key=lambda x: (not x.get("priority"),
+    mark_trend_hot(items, trend_topics)
+    print(f"[ok] Популярное сейчас (🔥): {sum(1 for it in items if it.get('hot'))}")
+    items = sorted(items, key=lambda x: (not x.get("priority") and not x.get("hot"),
                                          x["age_h"] if x["age_h"] is not None else 99))[:MAX_ITEMS_FOR_AI]
     if not items:
         print("Новых новостей не нашлось — пропускаем этот раз.")
