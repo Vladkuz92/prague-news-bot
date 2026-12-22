@@ -55,7 +55,7 @@ GEMINI_MODEL = os.getenv("GEMINI_MODEL", "")  # можно задать вруч
 GEMINI_API = "https://generativelanguage.googleapis.com/v1beta"
 PREFERRED_MODELS = [m.strip() for m in os.getenv("PREFERRED_MODELS", "gemini-3.8-flash,gemini-3.6-flash,gemini-3-flash-preview").split(",") if m.strip()]
 GEMINI_TIME_BUDGET = 8 * 60  # не дольше 8 минут на один запрос к ИИ
-GEMINI_ROUNDS = 2            # кругов по моделям при перегрузке (было 4)
+GEMINI_ROUNDS = 1            # кругов по моделям при перегрузке (было 4, с 14.12 — 2, с 22.12 — 1: неудачные попытки Google тоже засчитывает в дневной лимит; дальше ждём будильника-повтора через 40 мин)
 GEMINI_PAUSE = 13            # секунд между попытками: бесплатно 5 запросов в минуту на модель
 GEMINI_TIMEOUT = 120         # сколько секунд ждать ответа одной модели (длинный пост пишется долго)
 
