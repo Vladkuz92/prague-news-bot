@@ -1212,10 +1212,18 @@
       "politics": false,
       "incident": true,
       "hot": null
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://www.metro.cz/praha/jak-pojede-prazska-mhd-o-vanocich-a-na-silvestra-prehled-zmen-az-do-noveho-roku.A261201_104419_metro-praha_isim",
+      "headline": "Розклад руху MHD у Празі зміниться на свята. Коли зупиниться транспорт",
+      "source_title": "Na Štědrý den už v šest večer. Pražská MHD chystá sváteční změny - Metro.cz",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-17 16:30",
     "2026-12-17 17:30",
     "2026-12-17 19:00",
     "2026-12-17 20:00",
@@ -1274,6 +1282,7 @@
     "2026-12-22 15:30",
     "2026-12-22 16:30",
     "2026-12-22 17:30",
-    "2026-12-22 19:00"
+    "2026-12-22 19:00",
+    "2026-12-22 20:00"
   ]
 }
