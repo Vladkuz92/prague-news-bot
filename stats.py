@@ -11,7 +11,8 @@ stats.json:
   "posts": {
      "123": {"id": 123, "published": "2026-12-18T21:01:30+01:00", "slot": "21:00", "kind": "news",
              "headline": "...", "tags": ["#Безпека", ...], "views": 41, "forwards_hint": null,
-             "history": {"2026-12-19": 41}}
+             "history": {"2026-12-19": 41},
+             "hot": "популярне в Telegram: 1200 переглядів" | null, "incident": true/false}   # с 22.12.2026, из posted.json
   }
 }
 """
@@ -127,6 +128,24 @@ def fetch_all():
     return found
 
 
+def _norm(text):
+    return re.sub(r"[^\w]+", " ", (text or "").lower()).strip()[:60]
+
+
+def bot_flags():
+    """С 22.12.2026: метки бота из posted.json (🔥 популярное, происшествие) — по нашему заголовку поста."""
+    try:
+        with open("posted.json", encoding="utf-8") as f:
+            posted = json.load(f).get("posted", [])
+    except (FileNotFoundError, ValueError):
+        return {}
+    flags = {}
+    for p in posted:
+        if p.get("headline") and ("hot" in p or "incident" in p):
+            flags[_norm(p["headline"].replace("*", "").rstrip("!"))] = (p.get("hot"), bool(p.get("incident")))
+    return flags
+
+
 def main():
     try:
         with open(STATS_FILE, encoding="utf-8") as f:
@@ -138,11 +157,15 @@ def main():
         print("[!] Не удалось прочитать ни одного поста — страница канала изменилась или недоступна")
         sys.exit(1)
     today = dt.datetime.now(TZ).date().isoformat()
+    flags = bot_flags()
     for pid, p in found.items():
         rec = stats["posts"].setdefault(str(pid), {"id": pid, "history": {}})
         slot, kind = guess_slot(dt.datetime.fromisoformat(p["published"]))
         rec.update({k: p[k] for k in ("published", "headline", "tags", "length", "has_photo")})
         rec["slot"], rec["kind"] = slot, kind
+        flag = flags.get(_norm(p["headline"]))
+        if flag:
+            rec["hot"], rec["incident"] = flag
         if p["views"] is not None:
             rec["views"] = p["views"]
             rec["history"][today] = p["views"]
@@ -152,6 +175,9 @@ def main():
         json.dump(stats, f, ensure_ascii=False, indent=1, sort_keys=False)
     views = [r.get("views") or 0 for r in stats["posts"].values()]
     print(f"[ok] Постов в статистике: {len(views)}, просмотров всего: {sum(views)}")
+    marked = [r for r in stats["posts"].values() if "incident" in r]
+    print(f"[ok] С метками бота: {len(marked)} (🔥 {sum(1 for r in marked if r.get('hot'))}, "
+          f"происшествий {sum(1 for r in marked if r.get('incident'))})")
 
 
 if __name__ == "__main__":

@@ -1621,6 +1621,8 @@ def main():
             "source_title": it["title"],
             "politics": is_politics if it is item else False,
             "incident": is_incident if it is item else False,
+            # с 22.12.2026: почему выбрана — 🔥 популярное (Telegram/тренды Google); для недельной проверки в stats.py
+            "hot": item.get("hot") if it is item else None,
         })
     state["slots"].append(slot)
     save_state(state)
