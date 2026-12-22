@@ -104,6 +104,8 @@ FEEDS = {
     "Google News: AroundPrague": _gnews("site:aroundprague.cz", "cs", 2),
     "Google News: New in Prague": _gnews("site:newinprague.cz", "cs", 7),
     "Google News: iDNES Praha": _gnews("site:idnes.cz Praha"),
+    # с 22.12.2026: происшествия в Праге (решение пользователя: ~30% постов)
+    "Google News: události Praha": _gnews("Praha (nehoda OR požár OR krádež OR policie OR hasiči OR záchranáři OR zadržel OR vykradl)"),
     # добавлено 13.12.2026: сбои транспорта PID (берём только крупное в самой Праге, см. FEED_FILTERS)
     "PID mimořádnosti": "https://pid.cz/feed/rss-mimoradnosti",
 }
@@ -784,6 +786,24 @@ def is_calm_slot(slot):
     return hhmm < CALM_UNTIL
 
 
+INCIDENT_SHARE = 0.3  # с 22.12.2026: ~30% постов — происшествия в Праге (решение пользователя)
+
+
+def incidents_needed(slot, incidents_today):
+    """Сколько происшествий должно было выйти к этому слоту (считая его) — норма растёт по дню.
+    Утренние спокойные слоты не считаются. Возвращает True, если сейчас стоит взять происшествие."""
+    times = sorted({t for t in MORNING_TIMES + LIVELY_TIMES + NEWS_TIMES}, key=lambda t: [int(x) for x in t.split(":")])
+    active = [t for t in times if f"{int(t.split(':')[0]):02d}:{t.split(':')[1]}" >= CALM_UNTIL]
+    found = re.search(r" (\d\d):(\d\d)", slot or "")
+    now_hm = f"{found.group(1)}:{found.group(2)}" if found else dt.datetime.now(TIMEZONE).strftime("%H:%M")
+    if now_hm < CALM_UNTIL or not active:
+        return False
+    done = sum(1 for t in active if f"{int(t.split(':')[0]):02d}:{t.split(':')[1]}" <= now_hm)
+    per_day = round(len(times) * INCIDENT_SHARE)
+    target = -(-per_day * done // len(active))  # округление вверх
+    return incidents_today < target
+
+
 MAX_POLITICS_PER_DAY = 1  # с 19.12.2026: политика — не больше ~10% постов (решение пользователя)
 
 ROLE = "Ти — редактор Telegram-каналу новин для українців, які живуть у Празі (Чехія)."
@@ -813,7 +833,12 @@ PICK_WHAT = {
 }
 
 
-def pick_prompt(items, recent_titles, style, politics_today=0, calm=False):
+def pick_prompt(items, recent_titles, style, politics_today=0, calm=False, want_incident=False):
+    incident_rule = ("\nЗАРАЗ ПОТРІБНА ПРИГОДА В ПРАЗІ (власник каналу хоче ~30% таких дописів, сьогодні їх ще мало):\n"
+                     "першою назви свіжу подію в Празі - НП, аварію чи ДТП, пожежу, крадіжку, затримання, розшук поліцією,\n"
+                     "порятунок. Тільки те, що справді сталося в Празі за останні дні; без смакування жертв.\n"
+                     "Якщо такої свіжої празької пригоди в списку немає - обирай звичайну новину за правилами.\n"
+                     if want_incident else "")
     calm_rule = ("\nЗАРАЗ РАНОК: НЕ обирай важкі теми - пригоди з постраждалими, напади, смерті, ДТП й аварії, війну,\n"
                  "катастрофи, жорсткі злочини. Обирай спокійне й корисне: місто, транспорт, події, документи, ціни, погода.\n"
                  if calm else "")
@@ -834,7 +859,7 @@ def pick_prompt(items, recent_titles, style, politics_today=0, calm=False):
 Уникай: реклами, результатів спортивних матчів, світських пліток,
 новин, що не стосуються Чехії (якщо вони не дуже важливі для українців у Чехії).
 ПОЛІТИКА (партії, уряд, парламент, суперечки політиків, вибори, зовнішня політика) - не більше ОДНІЄЇ новини на день.
-{politics_rule}{calm_rule}
+{politics_rule}{calm_rule}{incident_rule}
 Закони й рішення, що прямо змінюють життя людей (тимчасовий захист, виплати, ціни, транспорт), - не політика, а користь.
 
 ДУЖЕ ВАЖЛИВО: не обирай історію, яка вже була в каналі — навіть якщо про неї пише інше джерело
@@ -856,9 +881,10 @@ def pick_prompt(items, recent_titles, style, politics_today=0, calm=False):
 Поверни ТІЛЬКИ JSON:
 {{"picks": [
   {{"index": <номер новини>, "related": [<номери інших новин про ту саму історію>],
-   "politics": <true, якщо новина політична, інакше false>}},
-  {{"index": ..., "related": [...], "politics": ...}},
-  {{"index": ..., "related": [...], "politics": ...}}
+   "politics": <true, якщо новина політична, інакше false>,
+   "incident": <true, якщо це пригода/НП/аварія/пожежа/крадіжка/затримання в Празі, інакше false>}},
+  {{"index": ..., "related": [...], "politics": ..., "incident": ...}},
+  {{"index": ..., "related": [...], "politics": ..., "incident": ...}}
 ]}}"""
 
 
@@ -1293,7 +1319,7 @@ MAX_PICK_REQUESTS = 2  # с 20.12.2026: не больше 2 запросов н�
 
 
 def parse_picks(pick, items):
-    """Ответ ИИ → список (новость, связанные новости, политика) по порядку. Номера сразу превращаем в новости,
+    """Ответ ИИ → список (новость, связанные новости, политика, происшествие) по порядку. Номера сразу превращаем в новости,
     потому что список items потом меняется."""
     raw = pick.get("picks")
     if not isinstance(raw, list):  # старый формат ответа {"index": ...}
@@ -1308,7 +1334,7 @@ def parse_picks(pick, items):
         seen.add(i)
         related = [items[j] for j in p.get("related", []) or []
                    if isinstance(j, int) and 0 <= j < len(items) and j != i]
-        result.append((items[i], related, bool(p.get("politics"))))
+        result.append((items[i], related, bool(p.get("politics")), bool(p.get("incident"))))
     return result
 
 
@@ -1423,6 +1449,9 @@ def main():
     today_str = dt.datetime.now(TIMEZONE).strftime("%Y-%m-%d")
     politics_today = sum(1 for p in state["posted"] if p.get("date") == today_str and p.get("politics"))
     print(f"[ok] Политических постов сегодня: {politics_today} из {MAX_POLITICS_PER_DAY}")
+    incidents_today = sum(1 for p in state["posted"] if p.get("date") == today_str and p.get("incident"))
+    want_incident = style != "weekend" and incidents_needed(slot, incidents_today)
+    print(f"[ok] Происшествий сегодня: {incidents_today}" + (" — сейчас нужно происшествие в Праге" if want_incident else ""))
     recent_titles = ([p["headline"] for p in recent if p.get("headline")][-20:]
                      + [p["source_title"] for p in recent if p.get("source_title")][-20:])
     calm = is_calm_slot(slot)
@@ -1438,13 +1467,13 @@ def main():
                 if not queue:
                     if pick_requests >= MAX_PICK_REQUESTS or not items:
                         raise RuntimeError("подходящей новой новости не нашлось")
-                    pick = ask_gemini(pick_prompt(items, recent_titles, style, politics_today, calm), "picks")
+                    pick = ask_gemini(pick_prompt(items, recent_titles, style, politics_today, calm, want_incident), "picks")
                     pick_requests += 1
                     queue = parse_picks(pick, items)
                     if not queue:
                         raise ValueError(f"ИИ не назвал ни одной новости: {pick}")
                     print(f"[ok] ИИ предложил {len(queue)} новости по порядку")
-                cand, related, is_politics = queue.pop(0)
+                cand, related, is_politics, is_incident = queue.pop(0)
                 if cand not in items:
                     continue  # уже отброшена раньше
                 reason, article_text, page_image, published, how = check_candidate(cand, state)
@@ -1503,6 +1532,7 @@ def main():
             "headline": choice.get("headline") if it is item else "",
             "source_title": it["title"],
             "politics": is_politics if it is item else False,
+            "incident": is_incident if it is item else False,
         })
     state["slots"].append(slot)
     save_state(state)
