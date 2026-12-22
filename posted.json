@@ -1203,10 +1203,18 @@
       "politics": false,
       "incident": false,
       "hot": "популярне в Telegram: 3210 переглядів"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://www.blesk.cz/clanek/regiony-praha/855502/auto-na-hlavkove-moste-srazilo-chodkyni-zena-nadychala-tri-promile.html",
+      "headline": "На Hlávkův most у Празі авто збило пішохідку: у неї виявили 3 проміле алкоголю",
+      "source_title": "Auto na Hlávkově mostě srazilo chodkyni. Žena nadýchala tři promile! - Blesk.cz",
+      "politics": false,
+      "incident": true,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-17 15:30",
     "2026-12-17 16:30",
     "2026-12-17 17:30",
     "2026-12-17 19:00",
@@ -1265,6 +1273,7 @@
     "2026-12-22 14:30",
     "2026-12-22 15:30",
     "2026-12-22 16:30",
-    "2026-12-22 17:30"
+    "2026-12-22 17:30",
+    "2026-12-22 19:00"
   ]
 }
