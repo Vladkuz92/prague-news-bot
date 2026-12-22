@@ -1140,10 +1140,27 @@
       "headline": "Вхід до Zoo Praha коштуватиме 100 крон на період зимових свят",
       "source_title": "Vánoční sleva je zpět: do Zoo Praha za stovku až do konce prázdnin! - Zoo Praha",
       "politics": false
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://www.158.zone/zlodej-na-chodove-ukradl-auto-za-600-tisic-pred-policisty-ujizdel-pres-140-km-h-zastavil-ho-az-pit-manevr",
+      "headline": "Погоня на швидкості понад 140 км/год та PIT-маневр на Chodov",
+      "source_title": "Zloděj na Chodově ukradl auto za 600 tisíc. Před policisty ujížděl přes 140 km/h, zastavil ho až PIT manévr - 158.zone",
+      "politics": false,
+      "incident": true,
+      "hot": null
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQMW1RbnBXMnRoenBGdnBWdmEyRmtZTmRuNnVuVXpnQU5OTmF6RTdwM3p1cDM0NFJlUmJLSTlHNkRnVkhndmJ0S29jMVF4dVVqOEpLTGh6X2hac3g5WGtvNGNjbUFOU1dFX082V1JRZ3hIQmY4YV82clNNZHZtUjNzclk2anhidVlybFNmZlI5Xy1jR29pU0hjWjNDdmFhdEp0ZEJaMjQ1Qnhxdw?oc=5",
+      "headline": "",
+      "source_title": "Mladík v Praze ujížděl policii v ukradeném autě pro rozvoz jídla - České noviny",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-17 08:30",
     "2026-12-17 09:30",
     "2026-12-17 11:00",
     "2026-12-17 12:00",
@@ -1202,6 +1219,7 @@
     "2026-12-21 21:00",
     "2026-12-22 08:30",
     "2026-12-22 09:30",
-    "2026-12-22 11:00"
+    "2026-12-22 11:00",
+    "2026-12-22 12:00"
   ]
 }
