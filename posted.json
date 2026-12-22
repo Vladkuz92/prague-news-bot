@@ -1167,10 +1167,18 @@
       "politics": false,
       "incident": true,
       "hot": "популярне в Telegram: 2040 переглядів"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://www.novinky.cz/clanek/internet-a-pc-bezpecnost-obeti-falesnych-bankeru-dostanou-penize-zpet-zaplati-je-banka-40614242",
+      "headline": "Чеські банки повертатимуть гроші жертвам фальшивих банкірів",
+      "source_title": "Oběti falešných bankéřů dostanou peníze zpět. Zaplatí je banka",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-17 11:00",
     "2026-12-17 12:00",
     "2026-12-17 13:30",
     "2026-12-17 14:30",
@@ -1229,6 +1237,7 @@
     "2026-12-22 09:30",
     "2026-12-22 11:00",
     "2026-12-22 12:00",
-    "2026-12-22 13:30"
+    "2026-12-22 13:30",
+    "2026-12-22 14:30"
   ]
 }
