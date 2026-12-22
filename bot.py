@@ -1237,7 +1237,7 @@ def format_post(choice, item, style="news", weather=""):
         parts.append(f"☀️ <b>Доброго ранку, Прага! · {now.day} {MONTHS_UK[now.month - 1]}</b>")
         if weather:
             parts.append(weather)
-        parts.append("📌 <b>Новина дня</b>")
+        # с 22.12.2026 (решение пользователя): надписи «📌 Новина дня» нет — в 8:30 день только начался
     headline = EMOJI_RE.sub("", str(choice.get("headline") or "")).strip()  # заголовок без эмодзи (правило 13.12.2026)
     headline = headline.replace("*", "").rstrip("!").strip()  # заголовок и так жирный; без «!» (правило 13.12.2026)
     parts += [
