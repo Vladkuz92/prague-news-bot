@@ -1347,10 +1347,36 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://t.me/the_cesko/37779",
+      "headline": "Головний вокзал Праги перетворився на концертну залу",
+      "source_title": "🎄 Главный вокзал Праги превратился в концертный зал.",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://www.novinky.cz/clanek/domaci-zpravy-hlavni-mesto-praha-rybovka-zaplnila-prazske-hlavni-nadrazi-40615368",
+      "headline": "",
+      "source_title": "Rybovka zaplnila pražské hlavní nádraží",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQWkRWSEhMLXVvTENMZFg2ZTYxWFpqQzR5dVVUWVhHX2NOOVZfeGUwblpPMlZCTW1VM0ZsR3J0LXdTWjZkZFFSLXRWbDRIQ29tOEtkYUozZ1d2UmN0bzlEckpaTE1Od0tvd1EzbUtyaC04cEgzc3ltMEw0YmFSSWRJQ0JvXzY2WDdKOGllVkRLUnNYQXNHQUJWU0duQ1kyVGd3OU9OSXk2QlI?oc=5",
+      "headline": "",
+      "source_title": "Cestovní spěch na hlavním nádraží ustal, halou zněla Rybova Česká mše vánoční - iDNES.cz",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-18 14:30",
     "2026-12-18 15:30",
     "2026-12-18 16:30",
     "2026-12-18 17:00",
@@ -1409,6 +1435,7 @@
     "2026-12-23 13:30",
     "2026-12-23 14:30",
     "2026-12-23 15:30",
-    "2026-12-23 16:30"
+    "2026-12-23 16:30",
+    "2026-12-23 17:30"
   ]
 }
