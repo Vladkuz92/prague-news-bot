@@ -1329,10 +1329,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-lide-mohli-v-prodejnach-penny-koupit-kureci-prsni-rizky-z-polska-se-salmonelou-323669",
+      "headline": "У магазинах Penny Market виявили 16 тонн курятини з сальмонелою",
+      "source_title": "Lidé mohli v prodejnách Penny koupit kuřecí prsní řízky z Polska se salmonelou",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-18 12:00",
     "2026-12-18 13:30",
     "2026-12-18 14:30",
     "2026-12-18 15:30",
@@ -1391,6 +1399,7 @@
     "2026-12-23 11:00",
     "2026-12-23 12:00",
     "2026-12-23 13:30",
-    "2026-12-23 14:30"
+    "2026-12-23 14:30",
+    "2026-12-23 15:30"
   ]
 }
