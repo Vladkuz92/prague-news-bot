@@ -1320,10 +1320,18 @@
       "politics": false,
       "incident": true,
       "hot": null
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://www.novinky.cz/clanek/domaci-vstupy-zdarma-do-galerii-budou-pokracovat-i-pristi-rok-oznamil-klempir-40615339",
+      "headline": "Безкоштовний вхід до музеїв та замків Чехії продовжили на наступний рік",
+      "source_title": "Vstupy zdarma do galerií budou pokračovat i příští rok, oznámil Klempíř",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-18 11:00",
     "2026-12-18 12:00",
     "2026-12-18 13:30",
     "2026-12-18 14:30",
@@ -1382,6 +1390,7 @@
     "2026-12-23 09:30",
     "2026-12-23 11:00",
     "2026-12-23 12:00",
-    "2026-12-23 13:30"
+    "2026-12-23 13:30",
+    "2026-12-23 14:30"
   ]
 }
