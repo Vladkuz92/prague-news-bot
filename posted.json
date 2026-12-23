@@ -1284,10 +1284,36 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://www.novinky.cz/clanek/domaci-zpravy-hlavni-mesto-praha-modry-proud-svetla-z-zizkovskeho-vysilace-kritizuji-prazane-na-kilometry-daleko-40615292",
+      "headline": "Промінь миру на Жижковській вежі викликав масові скарги через світловий смог",
+      "source_title": "Modrý proud světla z žižkovského vysílače kritizují Pražané na kilometry daleko",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOY1ZjV29NbEsteDB2ZUhPZE9iRlZHZkxVUUZPckRkMk9hSEdBN0VBVlZVLWRiak9DR2RwMkZrc2ZrT3ZPbnNNZVVuNkFPdk1uMHZJTGZDN3ZtalVpeEQ0ZjFSS1VKNzFwMHhqQ1lfQ19qOVJ2NWFxRnEwNTBjUE9maVlQeW5LdkY0TzFaNFJ5M0s1amFDWlBnODUzMTJDR0cyTkNvZE5IcTNCV29MNThzZTd1S19jQXZPeGRET0l0bFZhc2FDbkppLXFVTm9TVEFxbUdPOFFn?oc=5",
+      "headline": "",
+      "source_title": "Zhasněte „paprsek míru“ na Žižkově. Ekologové kritizují environmentální dopad - iDNES.cz",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNeEtRbkhNakFYeWY1cEo0ZVF2ZzI3RHdJcklKY05CdDFkTVF2OC1lVGNYNEcxLXZnRkJCeWw0SVJxN0dSMi0zWTgxUFdEaGdWM1FLbXBudERVUTNMcnFlMUd1VkR5OWZHSm9FMVFUVzA0WHFXcEdGNXlIcnpNT01MVmhSM0hhWXJGbHdtTzV3engyS3VnWjBMQVI3d3dWNGpvOERmeVpRelkzUkVmMEYtZ2J5Zm1pVVZ2WFNQbkZSbnVCakRoTURJdFBXUGFiRTJtQ2VIQWlmR195U3NiY28yMlJUa0NsUQ?oc=5",
+      "headline": "",
+      "source_title": "Modrý proud světla z žižkovského vysílače kritizují Pražané na kilometry daleko - Novinky",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-18 08:30",
     "2026-12-18 09:30",
     "2026-12-18 11:00",
     "2026-12-18 12:00",
@@ -1346,6 +1372,7 @@
     "2026-12-22 21:00",
     "2026-12-23 08:30",
     "2026-12-23 09:30",
-    "2026-12-23 11:00"
+    "2026-12-23 11:00",
+    "2026-12-23 12:00"
   ]
 }
