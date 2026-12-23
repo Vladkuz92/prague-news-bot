@@ -1374,10 +1374,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://www.abicko.cz/clanek/abc-zoo/34016/snehobily-zazrak-v-zoo-praha-rezervace-dja-hlasi-dve-mladata-guerez-plastikovych.html",
+      "headline": "У Празькому зоопарку народилися білосніжні мавпенята: як побачити їх зі знижкою",
+      "source_title": "Sněhobílý zázrak v Zoo Praha: Rezervace Dja hlásí dvě mláďata gueréz pláštíkových - Ábíčko.cz",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-18 15:30",
     "2026-12-18 16:30",
     "2026-12-18 17:00",
     "2026-12-18 17:30",
@@ -1436,6 +1444,7 @@
     "2026-12-23 14:30",
     "2026-12-23 15:30",
     "2026-12-23 16:30",
-    "2026-12-23 17:30"
+    "2026-12-23 17:30",
+    "2026-12-23 19:00"
   ]
 }
