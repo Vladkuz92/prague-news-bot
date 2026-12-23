@@ -1311,10 +1311,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://tydenikpolicie.cz/kriminaliste-zadrzeli-muze-ktery-odcizil-luxusni-parfem-v-obchodnim-dome-v-praze-1-znamy-jim-byl-ale-necim-jinym/",
+      "headline": "У центрі Праги затримали іноземця за крадіжку парфумів та валютні махінації",
+      "source_title": "Kriminalisté zadrželi muže, který odcizil luxusní parfém v obchodním domě v Praze 1. Známý jim byl ale něčím jiným - Týdeník Policie",
+      "politics": false,
+      "incident": true,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-18 09:30",
     "2026-12-18 11:00",
     "2026-12-18 12:00",
     "2026-12-18 13:30",
@@ -1373,6 +1381,7 @@
     "2026-12-23 08:30",
     "2026-12-23 09:30",
     "2026-12-23 11:00",
-    "2026-12-23 12:00"
+    "2026-12-23 12:00",
+    "2026-12-23 13:30"
   ]
 }
