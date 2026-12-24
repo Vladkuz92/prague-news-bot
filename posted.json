@@ -1410,10 +1410,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://www.novinky.cz/clanek/pocasi-o-vanocich-se-otepli-a-zaprsi-40615349",
+      "headline": "На Різдво в Чехії потеплішає до 11 градусів і пройдуть дощі",
+      "source_title": "O Vánocích se oteplí a zaprší",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-18 19:00",
     "2026-12-18 20:00",
     "2026-12-18 21:00",
     "2026-12-19 08:30",
@@ -1472,6 +1480,7 @@
     "2026-12-23 19:00",
     "2026-12-23 20:00",
     "2026-12-23 21:00",
-    "2026-12-24 08:30"
+    "2026-12-24 08:30",
+    "2026-12-24 09:30"
   ]
 }
