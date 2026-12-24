@@ -1518,10 +1518,27 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://versal.media/okamura-proponuye-zaboronyty-ukrayinczyam-kupuvaty-kvartyry-v-chehiyi/",
+      "headline": "У Чехії пропонують заборонити продаж квартир українцям",
+      "source_title": "Чехія може обмежити купівлю квартир українцями - https://versal.media/",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPaHhXMDZSQW14S0U4Nlc1SF9ieWZIVkVmMERtd1dLZlIxRzYxZWRZcUhKdFctMWIzelZaTDNoNXJrcmJLVmduWE9CeUlxQkc1QkhHa1RVdlNQY3ByZGFLNWJrU0JvUVk0eU9Wb255b3JlU0dqNXh0Nmo2ZW5kNERXa3F0bkN2dEVzLUhPVXFHVTdlVW5Ya1AyVUJ6d3BFaHlhSDFQbU40bzlzWGtZeEE0WVVybWYzb3JGeTd2LUdpY0ZHTFhZa2dDblR3U0REQ09Md1RsUjNkbU1SYWFWS2pkSEZUbktka3hMOXlxUDY4VHRaeXBPNndVS0NPd9IB_wFBVV95cUxPVnp3NjRBQ280N2xBSTZncHlMejdyRHZ0VjZralo5cWZCcGN6SXY4Q1NkUC1FdXZWWHRvc3o1Y2dQWkdNb1Q2TGc4NFh0VVVzLWpNS1I2Q2U4c3Z3V05veXlzcmZfR3FLQkJKN21pZm5ySkZTc0ZNbzFpcnljMExQY0xjbHN3ZHhvRjA4Ym9XZllxcHd4d1hNdVRnY0R0QzZwOEVZbUZFeTZxQjduMHppbVE1bGY4eEJsRERPWTZiS3Bta2hsTGpva0w0RkNRYjYwZG1vZWxCRnI3YkNkeHdTc3lKQm5BY1BQU2xxUktNSS1qUS02cTRwNHlwLVJUNTg?oc=5",
+      "headline": "",
+      "source_title": "Українцям можуть заборонити купувати житло в країні ЄС: що стало причиною - OBOZ.UA",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-19 13:30",
     "2026-12-19 14:30",
     "2026-12-19 15:30",
     "2026-12-19 16:30",
@@ -1580,6 +1597,7 @@
     "2026-12-24 13:30",
     "2026-12-24 14:30",
     "2026-12-24 15:30",
-    "2026-12-24 16:30"
+    "2026-12-24 16:30",
+    "2026-12-24 17:30"
   ]
 }
