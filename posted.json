@@ -1419,10 +1419,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://ct24.ceskatelevize.cz/clanek/domaci/kapra-a-bramborovy-salat-pro-osamele-lidi-nabizi-komunitni-stedrovecerni-vecere-380600",
+      "headline": "У Празі влаштовують спільнотні різдвяні вечері. Хто може приєднатися",
+      "source_title": "Kapra a bramborový salát pro osamělé lidi nabízí komunitní štědrovečerní večeře",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-18 20:00",
     "2026-12-18 21:00",
     "2026-12-19 08:30",
     "2026-12-19 09:30",
@@ -1481,6 +1489,7 @@
     "2026-12-23 20:00",
     "2026-12-23 21:00",
     "2026-12-24 08:30",
-    "2026-12-24 09:30"
+    "2026-12-24 09:30",
+    "2026-12-24 11:00"
   ]
 }
