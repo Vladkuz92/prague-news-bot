@@ -1473,10 +1473,54 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://www.seznamzpravy.cz/clanek/obrazem-foto-rozlevani-rybi-polevky-prilakalo-na-staromestskem-namesti-stovky-lidi-323697",
+      "headline": "На Староміській площі роздали 2000 порцій юшки. Рецепт містить особливі інгредієнти",
+      "source_title": "Foto: Rozlévání rybí polévky přilákalo na Staroměstském náměstí stovky lidí",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPTVB4bi1YakZCOWdMRjRBd1RIRVhUTFVyMnBYTDRjalpyUWhrQU5TdTVsY0dHNUdOTTBSd3hSU0JUNFJoeWV3Q3FOVEV6WVBsWUs4eWtNWVFnTmEwRzJxaU9WZVN6QXVFUUt3TFhSTUJSb2ZNRVJuZklEcndWX2hfbTZtQURsSVhmTjNFbXhHSk5nQVNfVFlrbEx1U0didGtNZHlMMDdRV2k3dWJBTGNENzFIa2dIS29XSnBpWGhENWZqRGZHZTFVMEZsSUYzeGJJRE9ZYTdBaFQyYW03dzZXMnk2QQ?oc=5",
+      "headline": "",
+      "source_title": "Diskuse: Staroměstské náměstí: Rozlévání rybí polévky přilákalo stovky lidí - iDNES.cz",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOeGNZcmdRUS1QU19uV2V1b3JwMlZoc1JVbGh5V1lPUjRydG9DM1FaeDJ5bnlHUXZzMGlIM3pRLVY1TFMxUHV2dGNSRGxTc081SGtrVlNWZ2NlTS1XSWhTZHVhVjNsS2x2WWEwVlNCdGx2WHJQdE1VSEQ1VWJfeUFhbW9xRHVib0FvS2lMSC1DUkwtMDdCMVFqRWdjUi00QWpCU09hOEVsaDdJNGRoWXRWQVlBamxCeXdteTZiS24tcHBKOTBvUVJFMDhRMVZsYThNMlprMUFNX18?oc=5",
+      "headline": "",
+      "source_title": "Rozlévání rybí polévky na Staroměstském náměstí přilákalo opět stovky lidí - iDNES.cz",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPNjJqbXZ3RENXYXZCSnQxdnN5QXBoY1lkQ3BscUxFdXJHaHNxNFplN2dOMjkyNW1uR05Rd3dfUm1TUjd0MlBxVmFJRmlpZDAtd1dxN1hQUnE5RUVjTm9OR1JyeDctU3hNSTFkOHp6RUJNeW5zRGoxdHBMWkloY0hsSXZaUFFnb2ZmNEJDZ2gxTldGQTJJcHc?oc=5",
+      "headline": "",
+      "source_title": "Rybí polévku v Praze letos nerozdával primátor - iDNES.tv",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://www.irozhlas.cz/zpravy-domov/rybi-polevka-na-staromestskem-namesti-prilakala-davy-lidi-portlik-a-nacher_2612241245_ako",
+      "headline": "",
+      "source_title": "Rybí polévka na Staroměstském náměstí přilákala davy lidí. Portlík a Nacher nasadili kuchařské čepice",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-19 12:00",
     "2026-12-19 13:30",
     "2026-12-19 14:30",
     "2026-12-19 15:30",
@@ -1535,6 +1579,7 @@
     "2026-12-24 12:00",
     "2026-12-24 13:30",
     "2026-12-24 14:30",
-    "2026-12-24 15:30"
+    "2026-12-24 15:30",
+    "2026-12-24 16:30"
   ]
 }
