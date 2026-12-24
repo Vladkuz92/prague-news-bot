@@ -1554,10 +1554,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://prazska.drbna.cz/spolecnost/909407-betlemske-svetlo-bude-na-nove-radnici-na-marianskem-namesti-az-do-zitrka.html",
+      "headline": "У Празі роздають Вифлеємський вогонь. Де і доки його можна забрати",
+      "source_title": "Betlémské světlo bude na Nové radnici na Mariánském náměstí až do zítřka - Pražská Drbna",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-19 15:30",
     "2026-12-19 16:30",
     "2026-12-19 17:30",
     "2026-12-19 21:00",
@@ -1616,6 +1624,7 @@
     "2026-12-24 15:30",
     "2026-12-24 16:30",
     "2026-12-24 17:30",
-    "2026-12-24 19:00"
+    "2026-12-24 19:00",
+    "2026-12-24 20:00"
   ]
 }
