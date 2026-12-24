@@ -1437,10 +1437,27 @@
       "politics": false,
       "incident": true,
       "hot": null
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://www.novinky.cz/clanek/ekonomika-utocnici-ukradli-prihlasovaci-udaje-klientu-patria-finance-40615343",
+      "headline": "Хакери викрали логіни клієнтів Patria Finance: як захистити свій рахунок",
+      "source_title": "Útočníci ukradli přihlašovací údaje klientů Patria Finance",
+      "politics": false,
+      "incident": true,
+      "hot": "тренд Google у Чехії: «finance» 100+"
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://smmbox.com/uploads/temp/a52d61fee8e9319b1ac67f8ec5176b1d.jpeg",
+      "headline": "",
+      "source_title": "Хакеры украли логины клиентов Patria Finance",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-19 08:30",
     "2026-12-19 09:30",
     "2026-12-19 11:00",
     "2026-12-19 12:00",
@@ -1499,6 +1516,7 @@
     "2026-12-24 08:30",
     "2026-12-24 09:30",
     "2026-12-24 11:00",
-    "2026-12-24 12:00"
+    "2026-12-24 12:00",
+    "2026-12-24 13:30"
   ]
 }
