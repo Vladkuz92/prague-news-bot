@@ -1455,10 +1455,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://www.novinykraje.cz/reklamni-clanek/praha-upozornuje-na-zakaz-odpalovani-pyrotechniky/",
+      "headline": "У Празі заборонили салюти на Новий рік. Штрафи сягають 100 тисяч крон",
+      "source_title": "Praha upozorňuje na zákaz odpalování pyrotechniky - Noviny kraje",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-19 09:30",
     "2026-12-19 11:00",
     "2026-12-19 12:00",
     "2026-12-19 13:30",
@@ -1517,6 +1525,7 @@
     "2026-12-24 09:30",
     "2026-12-24 11:00",
     "2026-12-24 12:00",
-    "2026-12-24 13:30"
+    "2026-12-24 13:30",
+    "2026-12-24 14:30"
   ]
 }
