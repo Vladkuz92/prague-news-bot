@@ -1536,10 +1536,27 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://prazska.drbna.cz/zpravy/909411-hasici-v-podvecer-likvidovala-pozar-adventniho-vence-v-praze.html",
+      "headline": "Пожежа через адвентний вінок у Празі 2 та правила безпеки від рятувальників",
+      "source_title": "Hasiči v podvečer likvidovali požár adventního věnce v Praze 2 - Pražská Drbna",
+      "politics": false,
+      "incident": true,
+      "hot": null
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPQmxRWHFoeFJLX1hHVzlROVN2RHhoZlVjUjlnZWhadXBZd2F6R1d1Q3dLQzdJeFlka2h0WkNDSkxYZjhiLTZQanBKMEJjc2R6alJTWUMteVJCaVZXNnp4eGtzNDZjQUY5ZjltRmF2Z3d5VDVldHNzdndBcS1fVGw5VnRueU01dS02WFEtSWMyOENZTm5xamhWMGdkWnRNRE9veEJNSEM5dFl6V2J5OFFRczBIVjlrT1k?oc=5",
+      "headline": "",
+      "source_title": "Pražští hasiči zasahovali na Štědrý den u požáru vánočního věnce na Vinohradech - POŽÁRY.cz",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-19 14:30",
     "2026-12-19 15:30",
     "2026-12-19 16:30",
     "2026-12-19 17:30",
@@ -1598,6 +1615,7 @@
     "2026-12-24 14:30",
     "2026-12-24 15:30",
     "2026-12-24 16:30",
-    "2026-12-24 17:30"
+    "2026-12-24 17:30",
+    "2026-12-24 19:00"
   ]
 }
