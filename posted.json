@@ -1428,10 +1428,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://tydenikpolicie.cz/straznikum-v-praze-ujizdel-ridic-se-zakazem-rizeni-dalsiho-prozradilo-nervozni-chovani/",
+      "headline": "Поліція Праги затримала водіїв-порушників: один намагався втекти від погоні",
+      "source_title": "Strážníkům v Praze ujížděl řidič se zákazem řízení. Dalšího prozradilo nervózní chování - Týdeník Policie",
+      "politics": false,
+      "incident": true,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-18 21:00",
     "2026-12-19 08:30",
     "2026-12-19 09:30",
     "2026-12-19 11:00",
@@ -1490,6 +1498,7 @@
     "2026-12-23 21:00",
     "2026-12-24 08:30",
     "2026-12-24 09:30",
-    "2026-12-24 11:00"
+    "2026-12-24 11:00",
+    "2026-12-24 12:00"
   ]
 }
