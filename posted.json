@@ -1563,10 +1563,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://www.novinky.cz/clanek/krimi-v-praze-hledaji-ve-vltave-cloveka-40615428",
+      "headline": "Пошуки людини у Влтаві на Святвечір виявилися п'яною сваркою біля Hlávkův most",
+      "source_title": "Z pátrání po člověku ve Vltavě se vyklubala opilecká hádka partnerů",
+      "politics": false,
+      "incident": true,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-19 16:30",
     "2026-12-19 17:30",
     "2026-12-19 21:00",
     "2026-12-20 08:30",
@@ -1625,6 +1633,7 @@
     "2026-12-24 16:30",
     "2026-12-24 17:30",
     "2026-12-24 19:00",
-    "2026-12-24 20:00"
+    "2026-12-24 20:00",
+    "2026-12-24 21:00"
   ]
 }
