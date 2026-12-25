@@ -1662,10 +1662,27 @@
       "politics": false,
       "incident": false,
       "hot": "тренд Google у Чехії: «cestování»"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://prazska.drbna.cz/zdravi/909437-prazane-mohou-tyden-zadarmo-sportovat-otevrely-se-desitky-zarizeni.html",
+      "headline": "Безкоштовний тиждень спорту в Празі: як відвідати 40 локацій",
+      "source_title": "Pražané mohou týden zadarmo sportovat. Otevřely se desítky zařízení - Pražská Drbna",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZUt1bG5FamhlaE1rcDVCbTBlMHoyWEllU3ZiRTlqN3pHS1FNV1pfWlhxZnRiZ01uaURaenczUG1nODJNOWJfU2p3ZE9kMWt3TFFKM3FCS1NESVRZWG1XandGYVZ6ZURsNUZ6Y2xFUWY3S3lHWEdUVXlhSlV3Z3lyOWJYcm9NdzFxRlhLSUlVdXFZRXotZVFqOGtnWG5NaVcyQ2ZhX2dnVlRvaEtLaVpTbQ?oc=5",
+      "headline": "",
+      "source_title": "Paintball, baseball i bruslení zdarma. Praha otevře 40 sportovišť - PrahaIN",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-20 14:30",
     "2026-12-20 15:30",
     "2026-12-20 16:30",
     "2026-12-20 17:30",
@@ -1724,6 +1741,7 @@
     "2026-12-25 12:00",
     "2026-12-25 13:30",
     "2026-12-25 14:30",
-    "2026-12-25 15:30"
+    "2026-12-25 15:30",
+    "2026-12-25 16:30"
   ]
 }
