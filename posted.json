@@ -1581,10 +1581,27 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://www.novinky.cz/clanek/krimi-auto-vam-nedam-zalobce-chce-85lete-ridicce-zabavit-sportak-40615140",
+      "headline": "Прокуратура Праги хоче конфіскувати спорткар у 85-річної водійки. Вона їздила без прав",
+      "source_title": "Auto vám nedám! Žalobce chce 85leté řidičce zabavit sporťák",
+      "politics": false,
+      "incident": true,
+      "hot": "тренд Google у Чехії: «žalobce»"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://www.blesk.cz/clanek/regiony-praha/855498/seniorka-85-porusila-zakaz-rizeni-sedmkrat-piratka-silnic-muze-prijit-o-auto.html",
+      "headline": "",
+      "source_title": "Seniorka z Břevnova řídila přes zákaz posedmé. Hrozí jí ztráta auta",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-19 21:00",
     "2026-12-20 08:30",
     "2026-12-20 09:30",
     "2026-12-20 11:00",
@@ -1643,6 +1660,7 @@
     "2026-12-24 19:00",
     "2026-12-24 20:00",
     "2026-12-24 21:00",
-    "2026-12-25 08:30"
+    "2026-12-25 08:30",
+    "2026-12-25 09:30"
   ]
 }
