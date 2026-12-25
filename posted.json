@@ -1626,10 +1626,36 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://www.novinky.cz/clanek/krimi-s-bmw-skoncil-ve-vypustenem-rybnice-u-prahy-ven-mu-hasici-pomohli-po-zebriku-40615438",
+      "headline": "Біля Праги BMW застряг у спущеному ставку: водія діставали по драбині",
+      "source_title": "S BMW skončil ve vypuštěném rybníce u Prahy. Ven mu hasiči pomohli po žebříku",
+      "politics": false,
+      "incident": true,
+      "hot": null
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNNUdvbzF5QUgycjhndVRGcWpxbDNkazdJUGcxVzNTeHFDQWFFQWJmdHlrWnlWSE95MVllUnc3Y1V1eENRVm9HRy1xQWV3WWQ5ZEg5NjJlOW5ORU5sYkdSbm10ZmJSaEZlV2R1UGpwNnE3OFhTcGU4MERGNXFiQ3NDUmJGbENMNEpQckIzYVdGLUJqdW1mTGkxMzlvbzB6anFIanpMaUZBZ3BfTlRKQkFYdjZfQnpJNDdJMUQzYURkemh2ZVBGYTRmN0J3?oc=5",
+      "headline": "",
+      "source_title": "Diskuse: Ve Slušticích u Prahy skončilo auto ve vypuštěném rybníce - iDNES.cz",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNOUdUazhaWElGV3Z2ck5hbDVjSThxTU05a2ViOWtsWkNhdmtxZE9JWDBmczRiTkdQZjZ0Y0c5eWUxcmZFanhXNy1nbnpjY2l1VWlKT3ZBcFZvdlRDdUZYaWR3Q3BKcnpXdHRFQVhIaGZpLWN2MXkxRjJSWnRwd3JfVGNxYzlyakhRT3Q3OWloQWl5b3ltWU9KSXdFclRIYm1HUzdBanNZUlRzWEdvekFnbzdUMXVRWTc1ekxXcTFKWQ?oc=5",
+      "headline": "",
+      "source_title": "Auto skončilo ve vypuštěném rybníce. Řidič uvázl v bahně, pomohli mu až hasiči - iDNES.cz",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-20 12:00",
     "2026-12-20 13:30",
     "2026-12-20 14:30",
     "2026-12-20 15:30",
@@ -1688,6 +1714,7 @@
     "2026-12-25 09:30",
     "2026-12-25 11:00",
     "2026-12-25 12:00",
-    "2026-12-25 13:30"
+    "2026-12-25 13:30",
+    "2026-12-25 14:30"
   ]
 }
