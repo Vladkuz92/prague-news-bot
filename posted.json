@@ -1680,10 +1680,39 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://praha.karabas.com/tradytsiynyy-ukrains-kyy-rizdvyanyy-festyval-nashe-rizdvo-2026/",
+      "headline": "",
+      "source_title": "Традиційний український різдвяний фестиваль «НАШЕ РІЗДВО 2026»"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://allevents.in/prague/memoriál-alfreda-nikodéma-80-ročník/200031273539517",
+      "headline": "",
+      "source_title": "Memoriál Alfreda Nikodéma 80. ročník"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://www.kudyznudy.cz/akce/vanoce-v-divadle-minor",
+      "headline": "",
+      "source_title": "Vánoce v divadle Minor"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://allevents.in/prague/vÁnoČnÍ-galakoncert/200031275903059",
+      "headline": "",
+      "source_title": "VÁNOČNÍ GALAKONCERT"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://allevents.in/prague/louskÁČek/200031363046227",
+      "headline": "",
+      "source_title": "LOUSKÁČEK"
     }
   ],
   "slots": [
-    "2026-12-20 15:30",
     "2026-12-20 16:30",
     "2026-12-20 17:30",
     "2026-12-20 19:00",
@@ -1742,6 +1771,7 @@
     "2026-12-25 13:30",
     "2026-12-25 14:30",
     "2026-12-25 15:30",
-    "2026-12-25 16:30"
+    "2026-12-25 16:30",
+    "2026-12-25 17:00"
   ]
 }
