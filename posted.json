@@ -1710,10 +1710,72 @@
       "link": "https://allevents.in/prague/louskÁČek/200031363046227",
       "headline": "",
       "source_title": "LOUSKÁČEK"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://www.novinky.cz/clanek/domaci-modry-paprsek-ze-zizkovske-veze-po-stiznostech-prazanu-zhasl-40615460",
+      "headline": "Лазер на Жижковській телебашні вимкнули і його майбутнє під питанням",
+      "source_title": "Modrý paprsek ze žižkovské věže zhasl",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://smmbox.com/uploads/temp/35a6570939916922efce975ce2fc2959.jpeg",
+      "headline": "",
+      "source_title": "Лазерный луч на Жижковской телебашне выключили",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQWkZ4WUV2SFdZVnhnbHI5cTJpR01zTFk3c1Z1cF9iNGdHNGJLRzhCRF8tMENSYWwwalVMYnM4NENoX0ZKMTNBWVZaak5wMW0yb1VkUUQwbFRBQ2ZKTktTTkRLdllfRXdPc2RFd0tPOEMwM1hPTTg0NWFsbDl5Q3R4MWM1V1kwOGNDYzU2eFJrT3FaTlJGSkEwSjk0d3dpQ1YyVXBwTExQOFZ2YklqUDlPbU8xSWNmX0U?oc=5",
+      "headline": "",
+      "source_title": "Laser na žižkovské věži je vypnutý: co bude dál s paprskem - Around Prague",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxObEZMcHpYekJTRVZCSWY5TkhtTVFwWC1tazM5ajZXRjJDcGRNX1FPLVVlYU5wM2JGZTk4ZnVOUmluX2VaeEVpcGMxZlFOM0tBVUd3YTdxeE8tQzZHS2ZQQVI5VEtNSlM0c1prZm1kcTktcFB1bWJVdTAzbnZod3ItQktEa01vNmdCeGhDYVNFdDNudEh2T0wzdVdHYkhqSGM5TVJEMXVnenZMUQ?oc=5",
+      "headline": "",
+      "source_title": "Modrý paprsek ze žižkovské věže po stížnostech Pražanů zhasl - Novinky",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPY0VuRllNZVNjQWk4QTFCR3RIekJ0cmNOZVdMaGxIUWZDM0FSOTBlUlZabHZJdUhMT2xzOTNzQldSMUw2T01lNlgtcnBFOUtCOHVnUjlkaXRFbFJQdEx4RFJWT2N0Z0Y5UmYzX0hieWJsa0wxQWVWWkx1M2Y3WUNSZVgwcXFxaXZnVnZpQjVib2lJZjJvX29PREZOZG5PREFhLUoxLXpDcEpvNzNBRUlFM093?oc=5",
+      "headline": "",
+      "source_title": "Laserový paprsek na žižkovské věži zhasl. O jeho budoucnosti se bude jednat - iDNES.cz",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-laserovy-paprsek-na-zizkovske-vezi-je-vypnuty-firma-ho-chce-ale-znovu-zpustit-323723",
+      "headline": "",
+      "source_title": "Laserový paprsek na žižkovské věži je vypnutý, firma ho chce ale znovu spustit",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://www.irozhlas.cz/zpravy-domov/kritizovany-laserovy-paprsek-na-prazske-zizkovske-vezi-je-vypnuty-o-jeho_2612251529_med",
+      "headline": "",
+      "source_title": "Kritizovaný laserový paprsek na pražské žižkovské věži je vypnutý. O jeho budoucnosti se bude jednat",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-20 16:30",
     "2026-12-20 17:30",
     "2026-12-20 19:00",
     "2026-12-20 20:00",
@@ -1772,6 +1834,7 @@
     "2026-12-25 14:30",
     "2026-12-25 15:30",
     "2026-12-25 16:30",
-    "2026-12-25 17:00"
+    "2026-12-25 17:00",
+    "2026-12-25 17:30"
   ]
 }
