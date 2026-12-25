@@ -1617,10 +1617,18 @@
       "politics": false,
       "incident": true,
       "hot": null
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://prazska.drbna.cz/praha-6/909418-nejkrasnejsi-vanocni-strom-ma-podle-ctenaru-drbny-praha-6.html",
+      "headline": "Найкрасивіша різдвяна ялинка Праги. Praha 8 втратила лідерство",
+      "source_title": "Nejkrásnější vánoční strom má podle čtenářů Drbny Praha 6 - Pražská Drbna",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-20 11:00",
     "2026-12-20 12:00",
     "2026-12-20 13:30",
     "2026-12-20 14:30",
@@ -1679,6 +1687,7 @@
     "2026-12-25 08:30",
     "2026-12-25 09:30",
     "2026-12-25 11:00",
-    "2026-12-25 12:00"
+    "2026-12-25 12:00",
+    "2026-12-25 13:30"
   ]
 }
