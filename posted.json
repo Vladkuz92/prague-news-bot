@@ -1773,10 +1773,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-je-nove-znaceni-stanic-v-metru-spatne-videt-ocari-zhodnotili-viralni-video-323297",
+      "headline": "Нові таблички в метро Праги розкритикували через видимість: оцінка офтальмологів",
+      "source_title": "Je nové značení stanic v metru špatně vidět? Očaři zhodnotili virální video",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-20 17:30",
     "2026-12-20 19:00",
     "2026-12-20 20:00",
     "2026-12-20 21:00",
@@ -1835,6 +1843,7 @@
     "2026-12-25 15:30",
     "2026-12-25 16:30",
     "2026-12-25 17:00",
-    "2026-12-25 17:30"
+    "2026-12-25 17:30",
+    "2026-12-25 19:00"
   ]
 }
