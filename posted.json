@@ -1782,10 +1782,81 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://www.impuls.cz/zpravy/regiony/praha/hasici-podoli-praha-4-svah-automobil-jerab/",
+      "headline": "У празькому Podolí пожежники витягали авто з прірви за допомогою крана",
+      "source_title": "Auto samovolně sjelo ze svahu v pražském Podolí. Hasiči zasahovali s jeřábem - Rádio Impuls",
+      "politics": false,
+      "incident": true,
+      "hot": null
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPeno4TjE1VFM1Y1QxMjZma1ZPNkVnTk5acjB3TWxYcE5QbWRRSUhnMnVPU05URzRhZE40ZmRRN3BFTURCazBDVWFMZ21SMVBIV2FWWnowNlBzNExqcVB1NmhJcUpRMm9Wa09WU05GTW1FTEp2UlNvUWh3WEQwVmpYOXdKekkwRWJhUGd1Vi02SlhVWlFE?oc=5",
+      "headline": "",
+      "source_title": "Foto: Řidič v Praze špatně zabrzdil auto, to se zřítilo ze svahu - https://crnehody.cz/",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://news.google.com/rss/articles/CBMimwJBVV95cUxNYllpbXMtcVZCeUpyR0k3ejdodXc3eDNVNUo3eXVCckNFUlczQVE5bVpBNXVsTGdQZTBQLWIyRVpaUjdCYVUzQnYxTkJjNUMwSDNtVG9HemZSOEF6QldFU2hTN3JhMThMWHE4UGlSdElfVm9hc0tkLWRidUJDNENtZVEwMXJMNFhZUWVxdUNCOVE1Z0M2ZEVIbEl2bHZZZWt0d3c4VDluMlNyWEtkRWk1MHdMamo0M25NTVZ3NFMySmpVaUt5SkUyZzBBMjFtYmMzTjFUbGJYNWI2dGVhVEVKRFpWejRXajlwcVlyS215cEtlWlFQRVlHZjBlUy1LMFBDZ29tSXZmOElPUXB6aDFmM1ZRdXM0cnZ4UnNv?oc=5",
+      "headline": "",
+      "source_title": "Volkswagen sjel v Podolí ze srázu do rokle, vysvobodili ho hasiči s jeřábem - Pražský deník",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://www.novinky.cz/clanek/krimi-auto-v-praze-se-samovolne-rozjelo-a-zritilo-se-ze-strane-40615462",
+      "headline": "",
+      "source_title": "Auto v Praze se samovolně rozjelo a zřítilo se ze stráně",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOd3ViRzF3bFM5THVWNmRkYk1WdTMta1hjVlZ5R094RDgzbXJ2MWpoTmI5dnQ5N0d4bW10SEpWLUJqeGZncDduRmRPck9qRFdJMHFxYTN6c1NRTTRNYnJKSlhua0czRjVvNmJMX1cxUi0zV0dPanZqN3VXNmhYQlloUWprS2d5eFU1Tm1GeWRJRGpzNmkyaXdVcGp1VW0yUDlxcXF3?oc=5",
+      "headline": "",
+      "source_title": "Auto v Praze se samovolně rozjelo a zřítilo se ze stráně - Novinky",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNRklNT2hjbGdPZ0FvMzFBYzFlODg2MzMtZDB1WmZ4aWlXVTk1eUxjY1NCTFpaYklVRkVWNlM1R1ZFb3ZYaVJ4OVJlQlZZS0x0VTI5aXFwTENZLVdUSC12YWlTSWEzOGtMbENSWGVKZ0p2RlNadEpuMmRiUjRtaWlQUDE5dlZyV3RjeVlxTU1tOExoS19udXlQWHdXQ0ljeno0OXAza3pMcE13RVhRc0E?oc=5",
+      "headline": "",
+      "source_title": "Auto samovolně sjelo ze svahu v pražském Podolí. Hasiči zasahovali s jeřábem - iDNES.cz",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOMWN6aUFRX3RFVG90emJBeFBFVWg4ZjhmRDJlR0p5aXZyUkxzWTY4WF9wMk1OLTdlTEtreWlEU3d3MHR5VXhhanlQY2tDY3BwQm5NcTFIN1BqZ1ZidUhSRlQ1TTlfUENzc2YyY3kwTWdUV1pjLUdZOVkyUFd4a1V0b1RiZmtIbFp3X21DTw?oc=5",
+      "headline": "",
+      "source_title": "Auto samovolně sjelo ze svahu v pražském Podolí. Hasiči zasahovali s jeřábem - iDNES.tv",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPSkFMUGFUY0FnZENTWmsxNV9QRlRLdUFfWC1rdFFJU0pkR2t1M0lZYnBZcGhrZDZDMVVFdEQ1QzNrRjQ2eXhlRS04cGMyQzYzcUxSYmVvV1VrWFFwSnlmNTR2M2QwTDl6NWd6ZXhrbUN6MzFzYTRiYm9qaWVreXFfMXhJS2Z5aGhKRUV5THppU3NnamtjWjFfeTVnWkI?oc=5",
+      "headline": "",
+      "source_title": "Dvě jednotky pražských hasičů zasahovaly v ulici Ve Svahu u automobilu, který se samovolně rozjel a sjel ze svahu. - POŽÁRY.cz",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-20 19:00",
     "2026-12-20 20:00",
     "2026-12-20 21:00",
     "2026-12-21 08:30",
@@ -1844,6 +1915,7 @@
     "2026-12-25 16:30",
     "2026-12-25 17:00",
     "2026-12-25 17:30",
-    "2026-12-25 19:00"
+    "2026-12-25 19:00",
+    "2026-12-25 20:00"
   ]
 }
