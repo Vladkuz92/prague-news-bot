@@ -1908,10 +1908,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-26",
+      "link": "https://www.novinky.cz/clanek/ekonomika-v-kurecich-stehnech-z-lidlu-se-nasla-salmonela-40615480",
+      "headline": "У курятині з празького Lidl знайшли сальмонелу. Важливе попередження інспекції",
+      "source_title": "V kuřecích stehnech z Lidlu se našla salmonela",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-21 11:00",
     "2026-12-21 12:00",
     "2026-12-21 13:30",
     "2026-12-21 14:30",
@@ -1970,6 +1978,7 @@
     "2026-12-25 21:00",
     "2026-12-26 08:30",
     "2026-12-26 09:30",
-    "2026-12-26 11:00"
+    "2026-12-26 11:00",
+    "2026-12-26 12:00"
   ]
 }
