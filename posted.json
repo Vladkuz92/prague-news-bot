@@ -1953,10 +1953,27 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-26",
+      "link": "https://www.seznamzpravy.cz/clanek/obrazem-obrazem-otuzilci-ve-vltave-hlavni-zavod-vyhral-olympionik-kozubek-323746",
+      "headline": "У Празі понад 300 людей пірнули у річку Vltava. Для участі вимагали медичну довідку",
+      "source_title": "Obrazem: Otužilci ve Vltavě. Do studené vody se odhodlalo přes 300 lidí",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-26",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNQkFQcDEzX1dTRWg3dXY0Q193UUJDbXJvbnYtMlRNWUlIM2lWbjRnT3hnd2RVanZLSndHTElHRjJUQURTY29KSHZLeFFTMmdjYXExclpxQ1R4WWNrWTdXUDlCRVdFU1FDUkFFOE4zQldRQkNicEdPTFNXdGpMM2owTTNqWjR3QU9CckE3UzhZTkdTSjBHT1lucGZTbmZnZ1Nidk1wZ05WT0dEZ1V6MlJqd2Vocw?oc=5",
+      "headline": "",
+      "source_title": "V Praze ve Vltavě plavalo 311 otužilců, hlavní závod vyhrál olympionik Kozubek - iDNES.cz",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-21 14:30",
     "2026-12-21 16:30",
     "2026-12-21 17:30",
     "2026-12-21 19:00",
@@ -2015,6 +2032,7 @@
     "2026-12-26 11:00",
     "2026-12-26 12:00",
     "2026-12-26 13:30",
-    "2026-12-26 14:30"
+    "2026-12-26 14:30",
+    "2026-12-26 15:30"
   ]
 }
