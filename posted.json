@@ -1971,10 +1971,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-26",
+      "link": "https://www.novinky.cz/clanek/domaci-zpravy-stredocesky-kraj-od-cukrovi-za-zviraty-stredoceske-zooparky-lakaji-na-program-ktery-potesi-deti-i-rodinny-rozpocet-40615493",
+      "headline": "Зоопарки біля Праги підготували знижки на свята: куди поїхати з дітьми",
+      "source_title": "Od cukroví za zvířaty. Středočeské zooparky lákají na program, který potěší děti i rodinný rozpočet",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-21 16:30",
     "2026-12-21 17:30",
     "2026-12-21 19:00",
     "2026-12-21 21:00",
@@ -2033,6 +2041,7 @@
     "2026-12-26 12:00",
     "2026-12-26 13:30",
     "2026-12-26 14:30",
-    "2026-12-26 15:30"
+    "2026-12-26 15:30",
+    "2026-12-26 16:30"
   ]
 }
