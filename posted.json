@@ -1926,10 +1926,36 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-26",
+      "link": "https://www.idnes.cz/spotrebitel/test/nakoupite-na-stepana-oteviraci-doba-obchodu-v-sobotu-26-prosince-2026.A261215_162256_test_hrat",
+      "headline": "Графік роботи магазинів у Чехії на День святого Степана 26 грудня 2026 року",
+      "source_title": "Nakoupíte na Štěpána? Otevírací doba obchodů v sobotu 26. prosince 2026 - iDNES.cz",
+      "politics": false,
+      "incident": false,
+      "hot": "тренд Google у Чехії: «otevírací doba obchodů»"
+    },
+    {
+      "date": "2026-12-26",
+      "link": "https://www.idnes.cz/spotrebitel/test/nakoupite-na-stepana-oteviraci-doba-obchodu-v-sobotu-26-prosince-2026.A261215_162256_test_hrat",
+      "headline": "",
+      "source_title": "Nakoupíte na Štěpána? Otevírací doba obchodů v sobotu 26. prosince 2026",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-26",
+      "link": "https://brnensky.denik.cz/zpravy-region/brno-obchody-vanoce-svatky-jak-kde-bude-otevreno/",
+      "headline": "",
+      "source_title": "Kam v Brně o svátcích do obchodu: toto jsou otevírací doby brněnských prodejen",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-21 13:30",
     "2026-12-21 14:30",
     "2026-12-21 16:30",
     "2026-12-21 17:30",
@@ -1988,6 +2014,7 @@
     "2026-12-26 09:30",
     "2026-12-26 11:00",
     "2026-12-26 12:00",
-    "2026-12-26 13:30"
+    "2026-12-26 13:30",
+    "2026-12-26 14:30"
   ]
 }
