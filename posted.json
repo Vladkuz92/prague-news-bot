@@ -1872,10 +1872,27 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-26",
+      "link": "https://www.nasepraha.cz/v-centru-prahy-si-muzete-vypestovat-vlastni-urodu-jak-ziskat-zahon/",
+      "headline": "Власна грядка в центрі Праги 2: як отримати місце для врожаю",
+      "source_title": "V centru Prahy si můžete vypěstovat vlastní úrodu. Jak získat záhon? - NašePraha",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-26",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOQ1N1V0JIbGRCN2hLbVZYZjVueVQ0c3RERkVoYXZpMXVzX1JrMkJrcndqLUdxaW0td2F1bXhTdHRrMGZzcWJnNEF0a2xzVnQtS2ZUakR4ejRNcFhPVmFLU3E3SEl6RVZDd2EzQndnNXBrWEZQdHlXNjVtSlBKdjdfTFItZzEtR3dSZm9aRUR4T2d0Z21KbEhJZDg3d29obHg2T2l2OEliQnU?oc=5",
+      "headline": "",
+      "source_title": "Les Řáholec v centru Prahy: Mariánské náměstí zve na vánoční trhy s Večerníčkem - Praha TV",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-21 08:30",
     "2026-12-21 09:30",
     "2026-12-21 11:00",
     "2026-12-21 12:00",
@@ -1934,6 +1951,7 @@
     "2026-12-25 19:00",
     "2026-12-25 20:00",
     "2026-12-25 21:00",
-    "2026-12-26 08:30"
+    "2026-12-26 08:30",
+    "2026-12-26 09:30"
   ]
 }
