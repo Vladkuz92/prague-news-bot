@@ -1890,10 +1890,27 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-26",
+      "link": "https://www.idnes.cz/praha/zpravy/podvodnik-prijel-na-vanoce-za-rodici-v-praze-policie-ho-zadrzela.A261226_100418_praha-zpravy_zdo",
+      "headline": "У Празі затримали розшукуваного за шахрайство: він приїхав до батьків на свята",
+      "source_title": "Podvodník z ciziny přijel na Vánoce za rodiči v Praze, policie ho zadržela - iDNES.cz",
+      "politics": false,
+      "incident": true,
+      "hot": null
+    },
+    {
+      "date": "2026-12-26",
+      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxObzR1bTRISV80Z0U0Z3VYTUJJQXMwYkQwckd3eWhENFZJaThYdE5IS2I1RVl6ZzZkckZvOXN5VDZSS012dW9Jdmg4U3BTTjFXZ0NhelotR25Idi1yV20tZl9vY3ZMdGtEZlJqeHYxTTZ0N2Y3RmZiLVRtOHIxa2lhSUxPOXpTRzVwYlFYdTNyWHFmQ1lMWHVVdEVGbEprTUZnLWRPN05pU1BIMFVWVG9XRjlnSmF3RlJVYVdmcTAyclZidkVzQ0RhU01ER2gtN3FnQ0RDMWR3?oc=5",
+      "headline": "",
+      "source_title": "Kriminalisté dopadli Ukrajince hledaného v souvislosti s podvody. Z Polska se na Vánoce vrátil za rodiči do Prahy - Týdeník Policie",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-21 09:30",
     "2026-12-21 11:00",
     "2026-12-21 12:00",
     "2026-12-21 13:30",
@@ -1952,6 +1969,7 @@
     "2026-12-25 20:00",
     "2026-12-25 21:00",
     "2026-12-26 08:30",
-    "2026-12-26 09:30"
+    "2026-12-26 09:30",
+    "2026-12-26 11:00"
   ]
 }
