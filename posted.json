@@ -2025,10 +2025,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-27",
+      "link": "https://ct24.ceskatelevize.cz/clanek/domaci/internetovi-prodejci-se-pripravuji-na-zavedeni-specialniho-tlacitka-na-vraceni-zbozi-380767",
+      "headline": "Інтернет-магазини в Чехії змінять правила повернення. З'явиться спеціальна кнопка",
+      "source_title": "Internetoví prodejci se připravují na zavedení speciálního tlačítka na vrácení zboží",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-22 11:00",
     "2026-12-22 12:00",
     "2026-12-22 13:30",
     "2026-12-22 14:30",
@@ -2087,6 +2095,7 @@
     "2026-12-26 19:00",
     "2026-12-26 20:00",
     "2026-12-26 21:00",
-    "2026-12-27 08:30"
+    "2026-12-27 08:30",
+    "2026-12-27 09:06 manual"
   ]
 }
