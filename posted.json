@@ -2160,10 +2160,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-27",
+      "link": "https://www.seznamzpravy.cz/clanek/kultura-wilco-koncert-2027-roxy-323768",
+      "headline": "Американський рок-гурт Wilco виступить у Празі після 17 років перерви",
+      "source_title": "Návrat držitelů Grammy. Po letech v Praze zahraje rocková kapela Wilco",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-23 08:30",
     "2026-12-23 09:30",
     "2026-12-23 11:00",
     "2026-12-23 12:00",
@@ -2222,6 +2230,7 @@
     "2026-12-27 15:30",
     "2026-12-27 16:30",
     "2026-12-27 17:30",
-    "2026-12-27 19:00"
+    "2026-12-27 19:00",
+    "2026-12-27 20:00"
   ]
 }
