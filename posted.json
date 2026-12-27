@@ -2079,10 +2079,18 @@
       "politics": false,
       "incident": false,
       "hot": "популярне в Telegram: 1450 переглядів"
+    },
+    {
+      "date": "2026-12-27",
+      "link": "https://www.novinky.cz/clanek/krimi-uprchlemu-vezni-se-na-trzich-v-brne-udelalo-zle-privolal-si-zachranku-a-skoncil-za-mrizemi-40615535",
+      "headline": "Втікач з в'язниці викликав швидку в центрі Брно та видавав себе за брата",
+      "source_title": "Uprchlému vězni se na trzích v Brně udělalo zle. Přivolal si záchranku a skončil za mřížemi",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-22 17:30",
     "2026-12-22 19:00",
     "2026-12-22 20:00",
     "2026-12-22 21:00",
@@ -2141,6 +2149,7 @@
     "2026-12-27 11:00",
     "2026-12-27 12:00",
     "2026-12-27 13:30",
-    "2026-12-27 14:30"
+    "2026-12-27 14:30",
+    "2026-12-27 15:30"
   ]
 }
