@@ -2016,10 +2016,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-27",
+      "link": "https://www.metro.cz/praha/prazska-zoo-laka-na-vstupne-za-stovku-v-zime-jsou-nektera-zvirata-aktivnejsi-nez-v-lete.A261216_125518_metro-praha_hyr",
+      "headline": "До Празького зоопарку за 100 крон. Акція діє лише кілька днів",
+      "source_title": "V létě se tu stojí fronty, teď máte výhodu. Pražská zoo navíc zlevnila - Metro.cz",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-22 09:30",
     "2026-12-22 11:00",
     "2026-12-22 12:00",
     "2026-12-22 13:30",
@@ -2078,6 +2086,7 @@
     "2026-12-26 17:30",
     "2026-12-26 19:00",
     "2026-12-26 20:00",
-    "2026-12-26 21:00"
+    "2026-12-26 21:00",
+    "2026-12-27 08:30"
   ]
 }
