@@ -2088,10 +2088,36 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-27",
+      "link": "https://prazska.drbna.cz/zpravy/909535-zaparkovany-autobus-zachvatil-pozar-na-misto-vyrazily-tri-jednotky-hasicu.html",
+      "headline": "Пожежа автобуса на вулиці Přeštínská у Празі",
+      "source_title": "Zaparkovaný autobus zachvátil požár. Na místo vyrazily tři jednotky hasičů - Pražská Drbna",
+      "politics": false,
+      "incident": true,
+      "hot": null
+    },
+    {
+      "date": "2026-12-27",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPQmZCX1dPZ3lpcjgzRHZqOGI0emxGZ0N3dndzbEl5LWJzazJVZGpJU050QnBWckpJV3RGc1BDNFFMc2J6aUhqdFlsX0F4aUdGU1NlYVo3b2R2bGJIa0NuUmhlRXlxQUthbGNuVTVLSnQ4UGlYZmxwb0xHVkx0ZTN2VTd4MEFsb3BFbkZOcGpPeTg3VzQwVE94MUN1c0VWWWw1ZU1JOGRHYXI?oc=5",
+      "headline": "",
+      "source_title": "Autobus v Praze zachvátily plameny. Poplach zburcoval několik jednotek hasičů - CNN Prima NEWS",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-27",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQSGd4NFd0NE9RTHF1d2R6U0FZRGtIN1NqVjdOOW9ScTd4cEtZYkNfR2p0YlBaalVGX2Z2SXkxdDdSUmtMd0pfS2E1RnYzN29JdWZnc2xheFdpTy1pMXdrNWN4R3RlVi1PTC1XVTdrZmhvUlRUbHFHbW5Mazk3QmlFZkthMi1vdTJYZmYtbk9qeThLUlU5QUNuVUs4XzBSS0VyRTZGNA?oc=5",
+      "headline": "",
+      "source_title": "V Praze hořel zaparkovaný autobus, hasiči nasadili tři proudy vody - POŽÁRY.cz",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-22 19:00",
     "2026-12-22 20:00",
     "2026-12-22 21:00",
     "2026-12-23 08:30",
@@ -2150,6 +2176,7 @@
     "2026-12-27 12:00",
     "2026-12-27 13:30",
     "2026-12-27 14:30",
-    "2026-12-27 15:30"
+    "2026-12-27 15:30",
+    "2026-12-27 16:30"
   ]
 }
