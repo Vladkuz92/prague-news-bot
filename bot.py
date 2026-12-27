@@ -999,7 +999,8 @@ NEWS_TASK = """Напиши пост {lang} з двох частин (перек
 STYLE_RULES = """ПРАВИЛА СТИЛЮ (обов'язково):
 1. Пиши як спокійний живий редактор місцевого каналу в Празі, «свій у місті»: по суті, з фокусом на практичну користь
    для українців у Чехії. Одразу відповідай на питання «як це стосується мене» (запис, документи, транспорт, гроші).
-2. ЗАБОРОНЕНО: жарти, іронія, мораль у кінці, заклики «стежте за оновленнями», знаки оклику, запитання до читачів.
+2. ЗАБОРОНЕНО: жарти, іронія, мораль у кінці, заклики «стежте за оновленнями», знаки оклику, запитання до читачів,
+   відсилання «подробиці у джерелі», «деталі за посиланням», «більше — на сайті» (з 27.12.2026). Мало фактів — коротший текст.
    Закінчуй текст останнім корисним фактом.
 3. Заголовок — БЕЗ емодзі, просто зміст новини.
 4. У тексті — максимум ОДНЕ емодзі і лише там, де воно справді доречне (можна й без жодного).
@@ -1343,6 +1344,15 @@ COLLAPSE_FULL_TEXT = True
 COLLAPSE_STYLES = ("news", "lively")
 
 
+FILLER_RE = re.compile(r"[^.!?\n]*(?:у джерелі|в джерелі|у першоджерелі|за посиланням|на сайті джерела|"
+                       r"більше\s+—?\s*на сайті)[^.!?\n]*[.!?]?\s*[\U0001F000-\U0001FFFF\u2600-\u27BF]*", re.I)
+
+
+def strip_filler(text):
+    """С 27.12.2026: вырезаем фразы-отговорки «подробиці у джерелі» и т.п."""
+    return re.sub(r"[ \t]+\n", "\n", FILLER_RE.sub("", str(text or ""))).strip()
+
+
 def _summary(choice):
     s = str(choice.get("summary") or "").strip()
     if s:
@@ -1368,7 +1378,7 @@ def format_post(choice, item, style="news", weather=""):
         # с 22.12.2026 (решение пользователя): надписи «📌 Новина дня» нет — в 8:30 день только начался
     headline = EMOJI_RE.sub("", str(choice.get("headline") or "")).strip()  # заголовок без эмодзи (правило 13.12.2026)
     headline = headline.replace("*", "").rstrip("!").strip()  # заголовок и так жирный; без «!» (правило 13.12.2026)
-    body = bold_marks(esc(choice.get("body")))
+    body = bold_marks(esc(strip_filler(choice.get("body"))))
     if COLLAPSE_FULL_TEXT and style in COLLAPSE_STYLES and body and _summary(choice):
         body = f"{esc(_summary(choice).replace('*', ''))}\n\n<blockquote expandable>{body}</blockquote>"
     parts += [
@@ -1443,6 +1453,50 @@ def parse_picks(pick, items):
     return result
 
 
+def is_junk_link(link):
+    path = urlparse(link).path
+    return path in ("", "/") or bool(re.search(r"/galerie/|/gallery/|/fotogalerie/|[?&]foto=", link, re.I))
+
+
+ENRICH_UNDER = 1000  # с 27.12.2026: статья короче — добираем текст из статей о том же событии (без запросов к ИИ)
+
+
+def _story_words(title):
+    return {w[:5] for w in re.findall(r"\w+", (title or "").lower()) if len(w) >= 5}
+
+
+def same_story(a, b):
+    return len(_story_words(a) & _story_words(b)) >= 2
+
+
+def enrich_text(item, article_text, related, rejected):
+    """С 27.12.2026 (решение пользователя: «пост кажется ненастоящим без подробностей»): если статья короткая,
+    добавляем тексты 1–2 других статей о том же событии; у страниц без текста (видео) — хотя бы заголовок и описание."""
+    if len(article_text) >= ENRICH_UNDER:
+        return article_text
+    extra, used = [], 0
+    pool = list(related) + [r for r in rejected if same_story(r["title"], item["title"])]
+    for other in pool:
+        if used >= 2 or other is item:
+            continue
+        text = ""
+        if other.get("tg_only"):
+            text = other.get("rss_text", "")
+        elif not other.get("_loaded"):
+            try:
+                link = resolve_google_link(other["link"]) if "news.google.com" in other["link"] else other["link"]
+                text, _img, _pub, how = load_article(link)
+                text = "" if how == ARTICLE_FAILED else (text or "")
+            except Exception:
+                text = ""
+        piece = text[:1500] if len(text) >= 150 else f"{other['title']}. {other.get('summary', '')}"
+        extra.append(f"\n\n[Ще одне джерело про цю ж подію — {other['source']}]\n{piece}")
+        used += 1
+    if extra:
+        print(f"[ok] Статья короткая — добавлены ещё {used} источника о том же событии")
+    return article_text + "".join(extra)
+
+
 def check_candidate(item, state):
     """Проверка выбранной новости без ИИ: повтор, статья открылась, есть текст, не старая.
     Возвращает (причина отказа или "", текст, картинка, дата, как узнали дату)."""
@@ -1451,6 +1505,9 @@ def check_candidate(item, state):
         print(f"[ok] Настоящая ссылка: {item['link']}")
     if WORLD_RE.search(item["link"]):
         return "мировая новость, не про Чехию", "", "", None, ""
+    if is_junk_link(item["link"]):
+        # с 27.12.2026: главная страница сайта или фотогалерея — не статья
+        return "не статья (главная страница или галерея)", "", "", None, ""
     # Ссылка Google News раскрывается только теперь — проверяем, не публиковали ли эту статью
     if already_posted(item["title"], item["link"], state):
         return "это уже было в канале", "", "", None, ""
@@ -1569,6 +1626,7 @@ def main():
         # с 20.12.2026: ИИ за ОДИН запрос называет 3 новости по порядку; пустая статья → следующая без нового запроса
         # (раньше каждый перевыбор стоил запрос к Gemini — 19.12 так уходило ~12 запросов в день)
         queue, pick_requests, item = [], 0, None
+        rejected = []  # с 27.12.2026: отброшенные (пустые) статьи — их заголовки помогут дополнить короткую
         for heavy_try in (1, 2):
             item = None
             while item is None:
@@ -1587,6 +1645,8 @@ def main():
                 reason, article_text, page_image, published, how = check_candidate(cand, state)
                 if reason:
                     print(f"[!] Не подходит ({reason}): {cand['link']} — берём следующую новость")
+                    if "мало текста" in reason or "почти нет текста" in reason or "не открылся" in reason:
+                        rejected.append(cand)
                     items.remove(cand)
                     continue
                 item = cand
@@ -1596,6 +1656,7 @@ def main():
             if len(article_text) < 300 and len(item.get("rss_text", "")) > len(article_text):
                 article_text = item["rss_text"]
             print(f"[ok] Текст статьи: {len(article_text)} символов")
+            article_text = enrich_text(item, article_text, related, rejected)
 
             choice = ask_gemini(write_prompt(item, related, article_text, style),
                                 "body")
