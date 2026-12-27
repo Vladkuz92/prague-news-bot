@@ -1029,9 +1029,12 @@ STYLE_RULES = """ПРАВИЛА СТИЛЮ (обов'язково):
     (напр. «До Празького зоопарку - за 1 крону. Але є одна умова»). Тільки правда зі статті, без клікбейту,
     без емодзі і без знаку оклику."""
 
-_JSON_SHAPE = """Поверни ТІЛЬКИ JSON такого вигляду:
+_JSON_SHAPE = """Окремо "summary" — 1-2 короткі речення (до 200 символів): суть для тих, хто не розгортає повний текст
+(з 27.12.2026 текст "body" в каналі згорнутий, видно лише заголовок і "summary"). Не повторюй дослівно перше речення "body".
+Поверни ТІЛЬКИ JSON такого вигляду:
 {{
   "headline": "<заголовок без емодзі, до 90 символів>",
+  "summary": "<1-2 речення суті, до 200 символів>",
   "body": "<текст: короткі абзаци, розділені порожнім рядком; списки через «- »; головні факти в **зірочках**>",
   "hashtags": ["#Прага", "..."]
 }}
@@ -1334,6 +1337,20 @@ def bold_marks(text):
     return text.replace("**", "")
 
 
+# с 27.12.2026 (решение пользователя): в новостях и живых постах видно заголовок + 1-2 предложения сути,
+# полный текст — в свёрнутой цитате Telegram (раскрывается по нажатию). Утро и афиша — открытые.
+COLLAPSE_FULL_TEXT = True
+COLLAPSE_STYLES = ("news", "lively")
+
+
+def _summary(choice):
+    s = str(choice.get("summary") or "").strip()
+    if s:
+        return s
+    m = re.match(r"(.+?[.!?])(\s|$)", str(choice.get("body") or "").replace("*", "").strip(), re.S)
+    return m.group(1).strip() if m else ""
+
+
 def format_post(choice, item, style="news", weather=""):
     esc = lambda s: html.escape(str(s or "").strip())
     tags = esc(tag_line(choice.get("hashtags")))
@@ -1351,9 +1368,12 @@ def format_post(choice, item, style="news", weather=""):
         # с 22.12.2026 (решение пользователя): надписи «📌 Новина дня» нет — в 8:30 день только начался
     headline = EMOJI_RE.sub("", str(choice.get("headline") or "")).strip()  # заголовок без эмодзи (правило 13.12.2026)
     headline = headline.replace("*", "").rstrip("!").strip()  # заголовок и так жирный; без «!» (правило 13.12.2026)
+    body = bold_marks(esc(choice.get("body")))
+    if COLLAPSE_FULL_TEXT and style in COLLAPSE_STYLES and body and _summary(choice):
+        body = f"{esc(_summary(choice).replace('*', ''))}\n\n<blockquote expandable>{body}</blockquote>"
     parts += [
         f"<b>{esc(headline)}</b>",
-        bold_marks(esc(choice.get("body"))),
+        body,
         f"{source}\n{tags}" if source else tags,
     ]
     return "\n\n".join(p for p in parts if p)
