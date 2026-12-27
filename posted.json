@@ -2061,10 +2061,18 @@
       "politics": false,
       "incident": false,
       "hot": "тренд Google у Чехії: «drahý kov»"
+    },
+    {
+      "date": "2026-12-27",
+      "link": "https://www.novinky.cz/clanek/krimi-policiste-se-samopaly-zasahuji-v-thomayerove-nemocnici-v-praze-kvuli-vyhruzce-40615529",
+      "headline": "Поліція зі зброєю прибула до Fakultní Thomayerova nemocnice у Празі",
+      "source_title": "Policisté se samopaly zasahují v Thomayerově nemocnici v Praze kvůli výhrůžce",
+      "politics": false,
+      "incident": true,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-22 15:30",
     "2026-12-22 16:30",
     "2026-12-22 17:30",
     "2026-12-22 19:00",
@@ -2123,6 +2131,7 @@
     "2026-12-27 09:06 manual",
     "2026-12-27 09:30",
     "2026-12-27 11:00",
-    "2026-12-27 12:00"
+    "2026-12-27 12:00",
+    "2026-12-27 13:30"
   ]
 }
