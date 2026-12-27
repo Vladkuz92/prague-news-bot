@@ -2052,10 +2052,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-27",
+      "link": "https://www.idnes.cz/praha/zpravy/skola-prijimacky-umela-inteligence.A261123_987816_domaci_pluh",
+      "headline": "Підготовка до вступних іспитів без репетиторів за допомогою ШІ",
+      "source_title": "Přijímačky bez drahých kurzů. Nová aplikace s AI žáky provede matematikou i češtinou - iDNES.cz",
+      "politics": false,
+      "incident": false,
+      "hot": "тренд Google у Чехії: «drahý kov»"
     }
   ],
   "slots": [
-    "2026-12-22 14:30",
     "2026-12-22 15:30",
     "2026-12-22 16:30",
     "2026-12-22 17:30",
@@ -2114,6 +2122,7 @@
     "2026-12-27 08:30",
     "2026-12-27 09:06 manual",
     "2026-12-27 09:30",
-    "2026-12-27 11:00"
+    "2026-12-27 11:00",
+    "2026-12-27 12:00"
   ]
 }
