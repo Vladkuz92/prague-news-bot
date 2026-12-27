@@ -2034,10 +2034,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-27",
+      "link": "https://proukrainu.blesk.cz/dovhozyteljka-z-ternopolja-zalysyla-cesjkij-derzavi-majze-300-tysjac-kron-u-spadok/",
+      "headline": "102-річна довгожителька з України залишила Чехії майже 300 тисяч крон спадку",
+      "source_title": "Довгожителька з Тернополя залишила чеській державі майже 300 тисяч крон у спадок",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-22 12:00",
     "2026-12-22 13:30",
     "2026-12-22 14:30",
     "2026-12-22 15:30",
@@ -2096,6 +2104,7 @@
     "2026-12-26 20:00",
     "2026-12-26 21:00",
     "2026-12-27 08:30",
-    "2026-12-27 09:06 manual"
+    "2026-12-27 09:06 manual",
+    "2026-12-27 09:30"
   ]
 }
