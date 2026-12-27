@@ -2115,10 +2115,27 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-27",
+      "link": "https://t.me/icizinec/18738",
+      "headline": "Музеї Сметани та Дворжака в Празі закривають. У вас залишилося кілька днів",
+      "source_title": "Музеи Сметаны и Дворжака в Праге закрываются, их будущее неясно",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-27",
+      "link": "https://www.seznamzpravy.cz/clanek/kultura-muzeum-bedricha-smetany-muzeum-antonina-dvoraka-uzavreni-323765",
+      "headline": "",
+      "source_title": "Zavírají expozice ve Smetanově a Dvořákově muzeu, další osud je nejistý",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-22 20:00",
     "2026-12-22 21:00",
     "2026-12-23 08:30",
     "2026-12-23 09:30",
@@ -2177,6 +2194,7 @@
     "2026-12-27 13:30",
     "2026-12-27 14:30",
     "2026-12-27 15:30",
-    "2026-12-27 16:30"
+    "2026-12-27 16:30",
+    "2026-12-27 17:30"
   ]
 }
