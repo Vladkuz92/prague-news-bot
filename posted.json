@@ -2259,10 +2259,18 @@
       "politics": false,
       "incident": false,
       "hot": "популярне в Telegram: 1720 переглядів"
+    },
+    {
+      "date": "2026-12-28",
+      "link": "https://www.nasepraha.cz/prazska-mhd-na-silvestra-zmeni-rezim-pozor-na-nocni-prestupy/",
+      "headline": "Транспорт Праги на Сильвестр змінить графік роботи",
+      "source_title": "Pražská MHD na Silvestra změní režim. Pozor na noční přestupy - NašePraha",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-23 17:30",
     "2026-12-23 19:00",
     "2026-12-23 20:00",
     "2026-12-23 21:00",
@@ -2321,6 +2329,7 @@
     "2026-12-28 11:00",
     "2026-12-28 12:00",
     "2026-12-28 13:30",
-    "2026-12-28 14:30"
+    "2026-12-28 14:30",
+    "2026-12-28 15:30"
   ]
 }
