@@ -438,7 +438,9 @@ def fetch_telegram(max_age_hours=MAX_AGE_HOURS):
             if not title or len(text) < 60:
                 continue
             views_m = re.search(r'<span class="tgme_widget_message_views">([^<]+)</span>', block)
+            photo_m = re.search(r"tgme_widget_message_photo_wrap[^>]*background-image:url\('([^']+)'\)", block)
             item = {
+                "tg_photo": photo_m.group(1) if photo_m else "",
                 "tg_views": _tg_views(views_m.group(1)) if views_m else None,
                 "priority": priority,
                 "title": title,
@@ -1412,14 +1414,65 @@ def send_to_telegram(text, image=""):
 EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D\u2B00-\u2BFF]+")
 
 
-def publish(text, image):
+def publish(text, image, crop=False):
     text = text.replace("—", "-").replace("–", "-")  # длинное тире → дефис (правило 13.12.2026)
     print("\n----- ПОСТ -----\n" + text + "\n----------------\n")
-    print(f"[ok] Картинка: {image or 'нет'}")
+    print(f"[ok] Картинка: {image or 'нет'}" + (" (из Telegram-канала, края обрезаются)" if crop else ""))
     if DRY_RUN:
+        if crop:
+            photo = cropped_photo(image)
+            print(f"DRY_RUN: обрезанное фото — {len(photo) if photo else 0} байт, подпись {visible_len(text)} символов")
         print("DRY_RUN: в Telegram не отправляем.")
         return False
-    send_to_telegram(text, image)
+    if crop and send_cropped_photo(text, image):
+        return True
+    send_to_telegram(text, "" if crop else image)  # фото канала без обрезки не ставим
+    return True
+
+
+CROP_SHARE = 0.10  # с 28.12.2026: обрезаем по 10% с каждого края фото из Telegram-канала (водяные знаки в углах/внизу)
+CAPTION_LIMIT = 1024  # Telegram: подпись к фото — не больше 1024 видимых символов
+
+
+def visible_len(text):
+    return len(html.unescape(re.sub(r"<[^>]+>", "", text)))
+
+
+def cropped_photo(url):
+    """Скачиваем фото из Telegram-канала и обрезаем края. Ошибка — None."""
+    try:
+        from io import BytesIO
+        from PIL import Image
+        r = requests.get(url, headers=BROWSER_HEADERS, timeout=20)
+        r.raise_for_status()
+        img = Image.open(BytesIO(r.content)).convert("RGB")
+        w, h = img.size
+        dx, dy = int(w * CROP_SHARE), int(h * CROP_SHARE)
+        img = img.crop((dx, dy, w - dx, h - dy))
+        out = BytesIO()
+        img.save(out, "JPEG", quality=90)
+        return out.getvalue()
+    except Exception as e:
+        print(f"[!] Фото канала не удалось обрезать: {e}")
+        return None
+
+
+def send_cropped_photo(text, url):
+    """С 28.12.2026: фото из канала с обрезанными краями — отдельным фото с подписью (ссылкой-превью нельзя:
+    обрезанный файл негде разместить). Не влезает подпись или ошибка — False, пост уйдёт без картинки."""
+    if visible_len(text) > CAPTION_LIMIT:
+        print(f"[!] Текст длиннее {CAPTION_LIMIT} символов — фото канала не ставим")
+        return False
+    photo = cropped_photo(url)
+    if not photo:
+        return False
+    data = requests.post(f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendPhoto",
+                         data={"chat_id": TELEGRAM_CHAT, "caption": text, "parse_mode": "HTML"},
+                         files={"photo": ("photo.jpg", photo, "image/jpeg")}, timeout=60).json()
+    if not data.get("ok"):
+        print(f"[!] Фото с подписью не отправилось ({data.get('description')}), отправляю без картинки")
+        return False
+    print("[ok] Пост опубликован в канале (фото канала, края обрезаны)")
     return True
 
 
@@ -1515,7 +1568,8 @@ def check_candidate(item, state):
         # с 19.12.2026: пост Telegram-канала без ссылки — пишем по тексту поста, картинки нет
         text = item["rss_text"]
         reason = f"в посте канала мало текста ({len(text)} символов)" if len(text) < MIN_ARTICLE_CHARS else ""
-        return reason, text, "", item["tg_published"].date(), "пост Telegram"
+        # с 28.12.2026 (решение пользователя): фото из поста канала, края обрезаются (водяные знаки) — см. send_to_telegram
+        return reason, text, item.get("tg_photo", ""), item["tg_published"].date(), "пост Telegram"
     article_text, page_image, published, how = load_article(item["link"])
     if how == ARTICLE_FAILED:
         # с 13.12.2026 (решение пользователя): по одному заголовку не пишем — лучше пропустить слот
@@ -1688,9 +1742,10 @@ def main():
     # С 13.12.2026: сначала большая картинка со страницы статьи (og:image), картинка из RSS — только если её нет
     # (в RSS часто маленькая миниатюра, и Telegram показывает её значком сбоку, а не крупно над текстом)
     image = page_image or item.get("image")
+    crop = bool(item.get("tg_only") and image)
     # С 19.12.2026 (решение пользователя): картинку ИИ НЕ проверяем совсем — экономим лимит Gemini; тест.
     # Если проскочит жёсткое фото — вернуть image_ok для тяжёлых тем (HEAVY_WORDS). Утром тяжёлых тем нет вообще.
-    if not publish(text, image):
+    if not publish(text, image, crop):
         return
 
     today = dt.datetime.now(TIMEZONE).strftime("%Y-%m-%d")
