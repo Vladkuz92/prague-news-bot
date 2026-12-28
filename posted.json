@@ -2286,10 +2286,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-28",
+      "link": "https://www.novinky.cz/clanek/krimi-nehoda-kamionu-zablokovala-prazsky-vyjezd-na-d6-40615791",
+      "headline": "Виїзд із Праги на трасу D6 заблоковано через ДТП з вантажівкою",
+      "source_title": "Nehoda kamionu zablokovala pražský výjezd na D6",
+      "politics": false,
+      "incident": true,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-23 21:00",
     "2026-12-24 08:30",
     "2026-12-24 09:30",
     "2026-12-24 11:00",
@@ -2348,6 +2356,7 @@
     "2026-12-28 14:30",
     "2026-12-28 15:30",
     "2026-12-28 16:30",
-    "2026-12-28 17:30"
+    "2026-12-28 17:30",
+    "2026-12-28 19:00"
   ]
 }
