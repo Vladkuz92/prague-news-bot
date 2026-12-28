@@ -2304,10 +2304,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-28",
+      "link": "https://www.novinky.cz/clanek/internet-a-pc-bezpecnost-donio-varuje-darce-utocnik-se-dostal-k-udajum-o-jejich-platbach-40615807",
+      "headline": "Витік даних на платформі Donio. Чи потрібно блокувати банківські картки",
+      "source_title": "Donio varuje dárce. Útočník se dostal k údajům o jejich platbách",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-24 09:30",
     "2026-12-24 11:00",
     "2026-12-24 12:00",
     "2026-12-24 13:30",
@@ -2366,6 +2374,7 @@
     "2026-12-28 16:30",
     "2026-12-28 17:30",
     "2026-12-28 19:00",
-    "2026-12-28 20:00"
+    "2026-12-28 20:00",
+    "2026-12-28 21:00"
   ]
 }
