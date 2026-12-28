@@ -2205,10 +2205,27 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-28",
+      "link": "https://www.e15.cz/byznys/obchod-a-sluzby/eet-ma-mouchy-postupne-se-resi-vetsina-podnikatelu-odklada-registraci-na-leden-1438283",
+      "headline": "У Чехії відновлюють реєстрацію виторгу EET та нові умови для бізнесу",
+      "source_title": "EET má mouchy, postupně se řeší. Většina podnikatelů odkládá registraci na leden",
+      "politics": false,
+      "incident": false,
+      "hot": "тренд Google у Чехії: «sleva» 200+"
+    },
+    {
+      "date": "2026-12-28",
+      "link": "https://www.irozhlas.cz/ekonomika/eet-se-od-ledna-vrati-nova-elektronicka-evidence-trzeb-ma-byt-snazsi-a-mene_2612280800_vdv",
+      "headline": "",
+      "source_title": "EET se od ledna vrátí. Nová elektronická evidence tržeb má být snazší a méně zatěžující",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-23 12:00",
     "2026-12-23 13:30",
     "2026-12-23 14:30",
     "2026-12-23 15:30",
@@ -2267,6 +2284,7 @@
     "2026-12-27 19:00",
     "2026-12-27 20:00",
     "2026-12-27 21:00",
-    "2026-12-28 08:30"
+    "2026-12-28 08:30",
+    "2026-12-28 09:30"
   ]
 }
