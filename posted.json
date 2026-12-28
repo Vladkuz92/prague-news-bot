@@ -2277,10 +2277,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-28",
+      "link": "https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-ukrajina-dostane-od-ceska-darem-sest-lokomotiv-uz-jsou-na-ceste-323849",
+      "headline": "Чехія передає Україні шість локомотивів з Праги",
+      "source_title": "Ukrajina dostane od Česka darem šest lokomotiv, už jsou na cestě",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-23 20:00",
     "2026-12-23 21:00",
     "2026-12-24 08:30",
     "2026-12-24 09:30",
@@ -2339,6 +2347,7 @@
     "2026-12-28 13:30",
     "2026-12-28 14:30",
     "2026-12-28 15:30",
-    "2026-12-28 16:30"
+    "2026-12-28 16:30",
+    "2026-12-28 17:30"
   ]
 }
