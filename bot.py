@@ -1430,7 +1430,7 @@ def publish(text, image, crop=False):
     return True
 
 
-CROP_SHARE = 0.10  # с 28.12.2026: обрезаем по 10% с каждого края фото из Telegram-канала (водяные знаки в углах/внизу)
+CROP_SHARE = 0.10  # обрезка краёв фото канала — пробовали 28.12.2026, пользователь отказался (не используется, crop=False)
 CAPTION_LIMIT = 1024  # Telegram: подпись к фото — не больше 1024 видимых символов
 
 
@@ -1568,7 +1568,7 @@ def check_candidate(item, state):
         # с 19.12.2026: пост Telegram-канала без ссылки — пишем по тексту поста, картинки нет
         text = item["rss_text"]
         reason = f"в посте канала мало текста ({len(text)} символов)" if len(text) < MIN_ARTICLE_CHARS else ""
-        # с 28.12.2026 (решение пользователя): фото из поста канала, края обрезаются (водяные знаки) — см. send_to_telegram
+        # с 28.12.2026 (решение пользователя): фото из поста канала как есть (без обрезки; логотип канала может остаться)
         return reason, text, item.get("tg_photo", ""), item["tg_published"].date(), "пост Telegram"
     article_text, page_image, published, how = load_article(item["link"])
     if how == ARTICLE_FAILED:
@@ -1742,7 +1742,7 @@ def main():
     # С 13.12.2026: сначала большая картинка со страницы статьи (og:image), картинка из RSS — только если её нет
     # (в RSS часто маленькая миниатюра, и Telegram показывает её значком сбоку, а не крупно над текстом)
     image = page_image or item.get("image")
-    crop = bool(item.get("tg_only") and image)
+    crop = False  # с 28.12.2026 (решение пользователя): фото канала без обрезки, как обычная картинка над текстом
     # С 19.12.2026 (решение пользователя): картинку ИИ НЕ проверяем совсем — экономим лимит Gemini; тест.
     # Если проскочит жёсткое фото — вернуть image_ok для тяжёлых тем (HEAVY_WORDS). Утром тяжёлых тем нет вообще.
     if not publish(text, image, crop):
