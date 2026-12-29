@@ -2457,10 +2457,36 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://www.novinky.cz/clanek/domaci-nechodte-sem-a-chovejte-se-nenapadne-budou-tu-demonstrace-varuje-ambasada-americany-v-praze-40615940",
+      "headline": "Посольство США у Празі попереджає про протести та обмеження руху",
+      "source_title": "Nechoďte sem a chovejte se nenápadně, budou tu demonstrace, varuje ambasáda Američany v Praze",
+      "politics": true,
+      "incident": false,
+      "hot": "тренд Google у Чехії: «demonstrace»"
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://www.idnes.cz/zpravy/domaci/demonstrace-kscm-utok-na-kubu-velvyslanectvi-usa-varovani.A261229_151544_domaci_jira",
+      "headline": "",
+      "source_title": "Buďte nenápadní, informujte své blízké. Vypuknou demonstrace, varuje Američany ambasáda",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://zpravy.aktualne.cz/domaci/kvuli-kube-jdou-cesi-protestovat-pred-ambasadu-usa-vede-je-politik-ktery-si-vysvetluje-mir-po-svem/r~aaa298ea1a619a1cf116605102e07d9d/",
+      "headline": "",
+      "source_title": "Kvůli Kubě jdou Češi protestovat před ambasádu USA. Vede je politik, který si vysvětluje mír po svém",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-24 20:00",
     "2026-12-24 21:00",
     "2026-12-25 08:30",
     "2026-12-25 09:30",
@@ -2519,6 +2545,7 @@
     "2026-12-29 13:30",
     "2026-12-29 14:30",
     "2026-12-29 15:30",
-    "2026-12-29 16:30"
+    "2026-12-29 16:30",
+    "2026-12-29 17:30"
   ]
 }
