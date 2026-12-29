@@ -2340,10 +2340,45 @@
       "politics": false,
       "incident": false,
       "hot": "тренд Google у Чехії: «praha»"
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://t.me/czech_info/26970",
+      "headline": "Технічні збої у Česká spořitelna та UniCredit Bank: які послуги недоступні",
+      "source_title": "⚠️ В работе двух крупных банков Чехии, Česká spořitelna и UniCredit Bank, зафиксированы серьезные технические сбои.",
+      "politics": false,
+      "incident": false,
+      "hot": "тренд Google у Чехії: «spořitelna»"
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://www.zive.cz/clanky/tak-uz-i-ceska-sporitelna-odrizla-dulezitou-platebni-cestu-utok-vsak-odmita/sc-3-a-245252/default.aspx",
+      "headline": "",
+      "source_title": "Tak už i Česká spořitelna. Odřízla důležitou platební cestu, útok však odmítá",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://www.ceskenoviny.cz/zpravy/platby-z-uctu-na-ucet-v-ramci-platebnich-bran-u-ceske-sporitelny-jsou-nedostupne/2920547",
+      "headline": "",
+      "source_title": "Platby z účtu na účet v rámci platebních bran u České spořitelny jsou nedostupné",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://ct24.ceskatelevize.cz/clanek/domaci/rada-firem-v-cesku-celila-v-poslednich-dnech-kybernetickym-utokum-380808",
+      "headline": "",
+      "source_title": "Řada firem v Česku čelí v posledních dnech kybernetickým útokům",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-24 13:30",
     "2026-12-24 14:30",
     "2026-12-24 15:30",
     "2026-12-24 16:30",
@@ -2402,6 +2437,7 @@
     "2026-12-28 20:00",
     "2026-12-28 21:00",
     "2026-12-29 08:30",
-    "2026-12-29 09:30"
+    "2026-12-29 09:30",
+    "2026-12-29 11:00"
   ]
 }
