@@ -2430,10 +2430,27 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://proukrainu.blesk.cz/prodovzhennya-tymchasovogo-zahystu-v-chehiyi-u-2027-roczi-shho-vidomo-pro-novi-terminy/",
+      "headline": "Реєстрація на продовження тимчасового захисту затримується: що відомо",
+      "source_title": "Продовження тимчасового захисту у 2027 році: що відомо про нові терміни?",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://mv.gov.cz/_vypadek/krizova-pracoviste-pro-cizince.html",
+      "headline": "",
+      "source_title": "⚠️ МВД Чехии сообщило первые подробности продления временной защиты в 2027 году и получения специального ВНЖ.",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-24 17:30",
     "2026-12-24 19:00",
     "2026-12-24 20:00",
     "2026-12-24 21:00",
@@ -2492,6 +2509,7 @@
     "2026-12-29 11:00",
     "2026-12-29 12:00",
     "2026-12-29 13:30",
-    "2026-12-29 14:30"
+    "2026-12-29 14:30",
+    "2026-12-29 15:30"
   ]
 }
