@@ -2484,10 +2484,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://www.blesk.cz/clanek/regiony-praha/855768/prazske-knihovny-cekaji-zmeny-karlin-se-mozna-docka-vlastni-pobocky-po-vice-nez-20-letech.html",
+      "headline": "Міська бібліотека Праги змінює правила. Хто зареєструється безкоштовно",
+      "source_title": "Městská knihovna v Praze mění pravidla. Registrace zdarma do 17 let - Blesk.cz",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-24 21:00",
     "2026-12-25 08:30",
     "2026-12-25 09:30",
     "2026-12-25 11:00",
@@ -2546,6 +2554,7 @@
     "2026-12-29 14:30",
     "2026-12-29 15:30",
     "2026-12-29 16:30",
-    "2026-12-29 17:30"
+    "2026-12-29 17:30",
+    "2026-12-29 19:00"
   ]
 }
