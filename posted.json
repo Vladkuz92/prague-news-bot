@@ -2376,10 +2376,36 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://t.me/czech_info/26974",
+      "headline": "Стрілянина на залізничному вокзалі в Гавіржові: поліція розкрила деталі",
+      "source_title": "На железнодорожном вокзале в Гавиржове сегодня утром произошла стрельба.",
+      "politics": false,
+      "incident": false,
+      "hot": "популярне в Telegram: 1820 переглядів"
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://www.seznamzpravy.cz/clanek/domaci-na-nadrazi-v-havirove-postrelil-muz-pribuznou-a-pak-spachal-sebevrazdu-323897",
+      "headline": "",
+      "source_title": "Na nádraží v Havířově postřelil muž příbuznou. A pak spáchal sebevraždu",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://www.novinky.cz/clanek/krimi-strelba-na-havirovskem-nadrazi-40615823",
+      "headline": "",
+      "source_title": "Muž na havířovském nádraží postřelil svou manželku, pak spáchal sebevraždu",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-24 14:30",
     "2026-12-24 15:30",
     "2026-12-24 16:30",
     "2026-12-24 17:30",
@@ -2438,6 +2464,7 @@
     "2026-12-28 21:00",
     "2026-12-29 08:30",
     "2026-12-29 09:30",
-    "2026-12-29 11:00"
+    "2026-12-29 11:00",
+    "2026-12-29 12:00"
   ]
 }
