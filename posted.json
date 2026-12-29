@@ -2331,10 +2331,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://prahatv.eu/zprava/pred-narodnim-muzeem-stoji-obri-hlavolam-sochar-umistil-do-klece-misto-jezka-protitankovy-rozsochac/",
+      "headline": "Перед Національним музеєм у Празі встановили гігантську головоломку",
+      "source_title": "Před Národním muzeem stojí obří hlavolam: Sochař umístil do klece místo ježka protitankový rozsocháč - Praha TV",
+      "politics": false,
+      "incident": false,
+      "hot": "тренд Google у Чехії: «praha»"
     }
   ],
   "slots": [
-    "2026-12-24 12:00",
     "2026-12-24 13:30",
     "2026-12-24 14:30",
     "2026-12-24 15:30",
@@ -2393,6 +2401,7 @@
     "2026-12-28 19:00",
     "2026-12-28 20:00",
     "2026-12-28 21:00",
-    "2026-12-29 08:30"
+    "2026-12-29 08:30",
+    "2026-12-29 09:30"
   ]
 }
