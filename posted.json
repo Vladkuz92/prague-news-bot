@@ -2313,10 +2313,27 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://ct24.ceskatelevize.cz/clanek/domaci/chripkova-epidemie-pokracuje-siri-se-i-dalsi-respiracni-nemoci-380805",
+      "headline": "Епідемія грипу в Чехії триває та супроводжується спалахами інших хвороб",
+      "source_title": "Chřipková epidemie pokračuje. Šíří se i další respirační nemoci",
+      "politics": false,
+      "incident": false,
+      "hot": "тренд Google у Чехії: «chřipka»"
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://ct24.ceskatelevize.cz/video/udalosti-chripkova-epidemie-v-cesku-263449",
+      "headline": "",
+      "source_title": "Události: Chřipková epidemie v Česku",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-24 11:00",
     "2026-12-24 12:00",
     "2026-12-24 13:30",
     "2026-12-24 14:30",
@@ -2375,6 +2392,7 @@
     "2026-12-28 17:30",
     "2026-12-28 19:00",
     "2026-12-28 20:00",
-    "2026-12-28 21:00"
+    "2026-12-28 21:00",
+    "2026-12-29 08:30"
   ]
 }
