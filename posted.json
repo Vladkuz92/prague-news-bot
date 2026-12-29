@@ -2412,10 +2412,27 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://www.novinky.cz/clanek/krimi-muze-jehoz-telo-se-naslo-u-prechodu-v-letnanech-zrejme-srazil-autobus-policie-hleda-cestujici-z-linky-158-40615938",
+      "headline": "Смертельна ДТП у Letňany: поліція шукає пасажирів автобуса 158",
+      "source_title": "Muže, jehož tělo se našlo v Letňanech, zřejmě srazil autobus. Policie hledá cestující z linky 158",
+      "politics": false,
+      "incident": true,
+      "hot": null
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPeFo3VEJCVmUzZ3hrWVVwdjVTNkpjcDl2ODNYRTJXY0ZXaVQ5ZjdkT2RrZmZaT19WYWFtY2U0LWN5ZHZ2VWFaTGNGVDgtcmh3SmpZdHJhRGUzUEY3Y3V5dndZbnpkaWFXekpsckpKTGF2QjNUWjNoU2JYdUNsaEtJMHloTUFBWUdyY3Axd2YxUHVzdUNXSGZUMzNWT2diRzNLa2pGQXhSWnBFUTFOSFBWeHdYQXd3R3hmSUFzUnFRdkZJY2t2N1U5ejBSVk1NLWlQWHI5T1Rud2UyblBDSEExT0FlWQ?oc=5",
+      "headline": "",
+      "source_title": "Muž zemřel v Letňanech. Policie hledá záznam z palubních kamer - Blesk.cz",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-24 16:30",
     "2026-12-24 17:30",
     "2026-12-24 19:00",
     "2026-12-24 20:00",
@@ -2474,6 +2491,7 @@
     "2026-12-29 09:30",
     "2026-12-29 11:00",
     "2026-12-29 12:00",
-    "2026-12-29 13:30"
+    "2026-12-29 13:30",
+    "2026-12-29 14:30"
   ]
 }
