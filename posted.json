@@ -2592,10 +2592,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://www.novinky.cz/clanek/ekonomika-zmeny-2027-zeny-budou-moci-cerpat-rodicovsky-prispevek-uz-pred-narozenim-ditete-40616127",
+      "headline": "Виплати на дитину в Чехії можна буде отримати ще до пологів. Але є нюанс",
+      "source_title": "ZMĚNY 2027: Ženy budou moci čerpat rodičovský příspěvek už před narozením dítěte",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-25 16:30",
     "2026-12-25 17:00",
     "2026-12-25 17:30",
     "2026-12-25 19:00",
@@ -2654,6 +2662,7 @@
     "2026-12-30 09:30",
     "2026-12-30 11:00",
     "2026-12-30 12:00",
-    "2026-12-30 13:30"
+    "2026-12-30 13:30",
+    "2026-12-30 14:30"
   ]
 }
