@@ -2637,10 +2637,36 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://www.seznamzpravy.cz/clanek/ekonomika-firmy-hackeri-se-poprve-dostali-dovnitr-ceske-banky-omezeni-sluzeb-dal-trva-323972",
+      "headline": "Хакери вперше зламали систему чеського банку та викрали гроші",
+      "source_title": "Hackeři se poprvé dostali dovnitř české banky. Omezení služeb dál trvá",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://www.novinky.cz/clanek/internet-a-pc-bezpecnost-po-googlu-take-anthropic-hackeri-utoci-na-tvurce-umele-inteligence-40616193",
+      "headline": "",
+      "source_title": "Po Googlu také Anthropic. Hackeři útočí na tvůrce umělé inteligence",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://t.me/czech_info/27000",
+      "headline": "",
+      "source_title": "— Не боишься этих хакерских атак на банки?",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-25 21:00",
     "2026-12-26 08:30",
     "2026-12-26 09:30",
     "2026-12-26 11:00",
@@ -2699,6 +2725,7 @@
     "2026-12-30 15:30",
     "2026-12-30 16:30",
     "2026-12-30 17:30",
-    "2026-12-30 19:00"
+    "2026-12-30 19:00",
+    "2026-12-30 21:00"
   ]
 }
