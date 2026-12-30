@@ -2520,10 +2520,45 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://www.parlamentnilisty.cz/zpravy/tiskovezpravy/MHMP-Praha-opet-nabidne-na-Novy-rok-zvyhodnene-vstupne-801483",
+      "headline": "Пільговий вхід до зоопарку та музеїв Праги на Новий рік",
+      "source_title": "MHMP: Praha opět nabídne na Nový rok zvýhodněné vstupné - ParlamentniListy.cz",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQRjRJOU1fYUVtVG5xZWd4U3FTZENRblZxeGp5eGFKdjVpVl9XVjFCdW5ZSjFzNVdLN2RSaDZweldnVnRKMjJfT0tMc1QycFIyb2ozdmNHX2VDWUpLRXl3NzdqS2wzRUZGeDhvdVlvdTZVMWZEUk1Dc2FuTjBCQXUyamk1b1RUcUpH?oc=5",
+      "headline": "",
+      "source_title": "Praha na Nový rok zlevní vstup do zoo, zahrad i památek - Praha TV",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNR0o5YnlFUUtJM250U3VDQnE2cTlEbUhSNDh1T2NuY2JZNzIyUHgzM2EyQ0k5RGJEeUZqSkUybGJEbFV3d0lPREl0WUlOejViYWJQN0xmUFIxeDhSU3ZrZzdzcXphTzU2YW5EeTdPTlJsUDVSTEVwMkNSOHRrX1BfRHdPdGJjOEZnUEpvb0dWVjJJb2kzbGZZWjFsSldKOGM1UlJXVmlRVzNVZw?oc=5",
+      "headline": "",
+      "source_title": "Tipy na volné dny v Praze: Program v Zoo Praha, Ice Magic, Story of Lights nebo výstavy - Rádio Praha",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1uUE80OE14SFdRMXJnT0FWUHlJOGhDZno2TzA5SVBXX0ZFVHFrbDFKSlp6VV9OTHUxZEhRZmxKTy14OXdUSUNCX3YyaGtRTTRxamtDZVk3R0laVmJOQXdiSzM1Z3FSWGFaZ2c?oc=5",
+      "headline": "",
+      "source_title": "Kam o víkendu v Praze a okolí: 1.–3. ledna za výstavami a posledními vánočními zážitky - Proti šedi",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-25 12:00",
     "2026-12-25 13:30",
     "2026-12-25 14:30",
     "2026-12-25 15:30",
@@ -2582,6 +2617,7 @@
     "2026-12-29 19:00",
     "2026-12-29 20:00",
     "2026-12-29 21:00",
-    "2026-12-30 08:30"
+    "2026-12-30 08:30",
+    "2026-12-30 09:30"
   ]
 }
