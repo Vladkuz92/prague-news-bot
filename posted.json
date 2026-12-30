@@ -2583,10 +2583,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://zdopravy.cz/praha-nakoupi-20-elektrickych-midibusu-kriteriem-bude-i-sirka-karoserie-kvuli-preplnenym-ulicim-314242/",
+      "headline": "Прага закупить 20 нових електроавтобусів. Вузький кузов став важливим критерієм",
+      "source_title": "Praha nakoupí 20 elektrických midibusů. Kritériem bude i šířka karoserie kvůli přeplněným ulicím - Zdopravy.cz",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-25 15:30",
     "2026-12-25 16:30",
     "2026-12-25 17:00",
     "2026-12-25 17:30",
@@ -2645,6 +2653,7 @@
     "2026-12-30 08:30",
     "2026-12-30 09:30",
     "2026-12-30 11:00",
-    "2026-12-30 12:00"
+    "2026-12-30 12:00",
+    "2026-12-30 13:30"
   ]
 }
