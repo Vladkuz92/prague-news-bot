@@ -2565,10 +2565,27 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://proukrainu.blesk.cz/dva-ostanni-dni-na-podatkovu-znyzhku-dlya-pidtrymky-ukrayiny/",
+      "headline": "Податкова знижка на підтримку України діє останні два дні",
+      "source_title": "Два останні дні на податкову знижку для підтримки України. Благодійники не остерігаються зниження кількості донорів",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQbThxZEpRenV1amZwbkhiRTVnNVU5dkRycVl5cHA2OVowdHVINnM0b0JtUGxjOC1MdHc2MUNIWXk1dm9XQnZES0ZMWHhGS0xfSDdLaGl4a1Zib3VtVFE0Z09aRHdkVld0YjJncUxBaldRSnIwb293UVotaHo3ZU8wYjNic08xbnl3OS1qVzdSOVQ4SXBuRnFFUHByTlFiMmZidUQtSg?oc=5",
+      "headline": "",
+      "source_title": "Lex Ukrajina končí, neziskovky se ale úbytku dárců nebojí - Novinky",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-25 14:30",
     "2026-12-25 15:30",
     "2026-12-25 16:30",
     "2026-12-25 17:00",
@@ -2627,6 +2644,7 @@
     "2026-12-29 21:00",
     "2026-12-30 08:30",
     "2026-12-30 09:30",
-    "2026-12-30 11:00"
+    "2026-12-30 11:00",
+    "2026-12-30 12:00"
   ]
 }
