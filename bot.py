@@ -549,6 +549,32 @@ def recent_posted(state, days=REPEAT_DAYS):
     return [p for p in state["posted"] if p.get("date", "") >= border]
 
 
+# с 30.12.2026 (решение пользователя: «слишком много новостей про зоопарк, все про скидки» — 7 постов за 18–30.12):
+# тема не чаще одного поста за TOPIC_DAYS дней; список можно расширять
+TOPIC_DAYS = 7
+TOPIC_LIMITS = {
+    "зоопарк": re.compile(r"zoo|зоопарк|зоосад", re.I),
+}
+
+
+def topic_of(text):
+    for name, rx in TOPIC_LIMITS.items():
+        if rx.search(text or ""):
+            return name
+    return None
+
+
+def topic_used(item, state):
+    """Название темы, если пост на эту тему уже был за TOPIC_DAYS дней, иначе None."""
+    topic = topic_of(" ".join([item.get("title", ""), item.get("link", "")]))
+    if not topic:
+        return None
+    for p in recent_posted(state, TOPIC_DAYS):
+        if topic_of(" ".join([p.get("headline", ""), p.get("source_title", ""), p.get("link", "")])) == topic:
+            return topic
+    return None
+
+
 def already_posted(item_title, link, state):
     """True, если эта статья или эта же история уже выходили за последние дни."""
     key = normalize_link(link)
@@ -952,6 +978,9 @@ def pick_prompt(items, recent_titles, style, politics_today=0, calm=False, want_
 ДУЖЕ ВАЖЛИВО: не обирай історію, яка вже була в каналі — навіть якщо про неї пише інше джерело
 або заголовок звучить інакше. Та сама історія = той самий закон, та сама подія, те саме рішення
 (наприклад, «зміни до Lex Ukrajina в Палаті депутатів» — це одна історія, хоч би як її називали).
+Акція, знижка, пільговий вхід, розпродаж в одному місці (зоопарк, музей, мережа магазинів) — ТЕЖ одна історія:
+«вхід за 100 крон», «знижки на свята», «пільговий вхід на Новий рік» в тому ж місці = повтор, навіть з іншої статті.
+Нова новість про це місце — лише справді нова подія (народилося звіря, відкрили новий павільйон, закриття).
 Виняток — НОВИЙ ЕТАП: закон схвалив Сенат, підписав президент, набрав чинності, з'явилися нові конкретні дати
 чи суми. Тоді це нова новість — і в ній треба прямо згадати, що змінилося.
 Вже опубліковано за останні дні (наші заголовки й заголовки статей):
@@ -1567,6 +1596,8 @@ def check_candidate(item, state):
     # Ссылка Google News раскрывается только теперь — проверяем, не публиковали ли эту статью
     if already_posted(item["title"], item["link"], state):
         return "это уже было в канале", "", "", None, ""
+    if topic_used(item, state):
+        return f"тема «{topic_used(item, state)}» уже была за {TOPIC_DAYS} дней", "", "", None, ""
     if item.get("tg_only"):
         # с 19.12.2026: пост Telegram-канала без ссылки — пишем по тексту поста, картинки нет
         text = item["rss_text"]
@@ -1647,7 +1678,7 @@ def main():
             print(f"[!] Не удалось получить погоду: {e}")
 
     posted_links = {normalize_link(p["link"]) for p in state["posted"]}
-    seen, items, skipped = set(), [], 0
+    seen, items, skipped, topic_skipped = set(), [], 0, 0
     trend_topics, trend_items = fetch_trends()
     for it in fetch_news() + fetch_telegram() + trend_items:
         key = normalize_link(it["link"])
@@ -1657,8 +1688,12 @@ def main():
         if key in posted_links or already_posted(it["title"], it["link"], state):
             skipped += 1
             continue
+        if topic_used(it, state):
+            topic_skipped += 1
+            continue
         items.append(it)
     print(f"[ok] Отброшено как уже опубликованное (та же статья или та же история): {skipped}")
+    print(f"[ok] Отброшено по лимиту темы (зоопарк и т.п. — не чаще раза в {TOPIC_DAYS} дн.): {topic_skipped}")
     mark_trend_hot(items, trend_topics)
     print(f"[ok] Популярное сейчас (🔥): {sum(1 for it in items if it.get('hot'))}")
     items = sorted(items, key=lambda x: (not x.get("priority") and not x.get("hot"),
