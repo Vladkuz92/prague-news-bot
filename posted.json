@@ -2619,10 +2619,18 @@
       "politics": false,
       "incident": false,
       "hot": "тренд Google у Чехії: «daň» 500+"
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://www.novinky.cz/clanek/krimi-zlodeji-v-brne-se-sypaly-penize-z-trenek-40616090",
+      "headline": "Крадіжка в автосервісі Брно: зловмисник згубив документи і ховав гроші в білизні",
+      "source_title": "Zloději v Brně se sypaly peníze z trenek",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-25 19:00",
     "2026-12-25 20:00",
     "2026-12-25 21:00",
     "2026-12-26 08:30",
@@ -2681,6 +2689,7 @@
     "2026-12-30 13:30",
     "2026-12-30 14:30",
     "2026-12-30 15:30",
-    "2026-12-30 16:30"
+    "2026-12-30 16:30",
+    "2026-12-30 17:30"
   ]
 }
