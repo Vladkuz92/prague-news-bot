@@ -2556,10 +2556,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://proukrainu.blesk.cz/speczialnyj-dozvil-na-dovgostrokove-perebuvannya-yak-kiberataka-vplynula-na-proczeduru-otrymannya/",
+      "headline": "Отримання дозволу на перебування в Чехії змінено через кібератаку",
+      "source_title": "Спеціальний дозвіл на довгострокове перебування: як кібератака вплинула на процедуру отримання?",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-25 13:30",
     "2026-12-25 14:30",
     "2026-12-25 15:30",
     "2026-12-25 16:30",
@@ -2618,6 +2626,7 @@
     "2026-12-29 20:00",
     "2026-12-29 21:00",
     "2026-12-30 08:30",
-    "2026-12-30 09:30"
+    "2026-12-30 09:30",
+    "2026-12-30 11:00"
   ]
 }
