@@ -2610,10 +2610,18 @@
       "politics": false,
       "incident": true,
       "hot": null
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://www.novinky.cz/clanek/ekonomika-benzin-pred-silvestrem-podrazi-40615917",
+      "headline": "Перед Новим роком у Чехії подорожчає бензин. Але є зміни з 1 січня",
+      "source_title": "Benzín před silvestrem podraží",
+      "politics": false,
+      "incident": false,
+      "hot": "тренд Google у Чехії: «daň» 500+"
     }
   ],
   "slots": [
-    "2026-12-25 17:30",
     "2026-12-25 19:00",
     "2026-12-25 20:00",
     "2026-12-25 21:00",
@@ -2672,6 +2680,7 @@
     "2026-12-30 12:00",
     "2026-12-30 13:30",
     "2026-12-30 14:30",
-    "2026-12-30 15:30"
+    "2026-12-30 15:30",
+    "2026-12-30 16:30"
   ]
 }
