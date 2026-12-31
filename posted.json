@@ -2709,10 +2709,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-31",
+      "link": "https://www.nasepraha.cz/v-cimickem-haji-nasli-uzeninu-se-ziletkou-radnice-varuje-pejskare/",
+      "headline": "У парку Čimický háj знайшли ковбасу з лезом: Praha 8 попередила власників собак",
+      "source_title": "V Čimickém háji našli uzeninu se žiletkou. Radnice varuje pejskaře - NašePraha",
+      "politics": false,
+      "incident": true,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-26 13:30",
     "2026-12-26 14:30",
     "2026-12-26 15:30",
     "2026-12-26 16:30",
@@ -2771,6 +2779,7 @@
     "2026-12-31 08:30",
     "2026-12-31 09:30",
     "2026-12-31 11:00",
-    "2026-12-31 12:00"
+    "2026-12-31 12:00",
+    "2026-12-31 13:30"
   ]
 }
