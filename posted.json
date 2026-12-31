@@ -2781,10 +2781,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-31",
+      "link": "https://ct24.ceskatelevize.cz/clanek/regiony/po-uzavreni-stanice-metra-hradcanska-pojede-vic-tramvaji-i-autobusu-380875",
+      "headline": "Станцію метро Hradčanská закривають на рік: як зміниться рух транспорту",
+      "source_title": "Po uzavření stanice metra Hradčanská pojede víc tramvají i autobusů",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-26 19:00",
     "2026-12-26 20:00",
     "2026-12-26 21:00",
     "2026-12-27 08:30",
@@ -2843,6 +2851,7 @@
     "2026-12-31 14:30",
     "2026-12-31 15:30",
     "2026-12-31 16:30",
-    "2026-12-31 17:30"
+    "2026-12-31 17:30",
+    "2026-12-31 19:00"
   ]
 }
