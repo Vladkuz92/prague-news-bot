@@ -2772,10 +2772,18 @@
       "politics": false,
       "incident": true,
       "hot": "тренд Google у Чехії: «pobodání» 500+"
+    },
+    {
+      "date": "2026-12-31",
+      "link": "https://www.novinky.cz/clanek/krimi-nezletilemu-chlapci-na-zlinsku-explodovala-petarda-primo-v-ruce-40616303",
+      "headline": "На Злінську неповнолітньому в руці вибухнула петарда",
+      "source_title": "Nezletilému chlapci na Zlínsku explodovala petarda přímo v ruce",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-26 17:30",
     "2026-12-26 19:00",
     "2026-12-26 20:00",
     "2026-12-26 21:00",
@@ -2834,6 +2842,7 @@
     "2026-12-31 13:30",
     "2026-12-31 14:30",
     "2026-12-31 15:30",
-    "2026-12-31 16:30"
+    "2026-12-31 16:30",
+    "2026-12-31 17:30"
   ]
 }
