@@ -2718,10 +2718,45 @@
       "politics": false,
       "incident": true,
       "hot": null
+    },
+    {
+      "date": "2026-12-31",
+      "link": "https://www.novinky.cz/clanek/pocasi-meteorologove-varuji-pred-silnym-vetrem-a-vydatnym-snezenim-40616247",
+      "headline": "Чехію накриють штормовий вітер і снігопади через бурю Eric",
+      "source_title": "Česko zasáhne vydatné sněžení a silný vítr",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-31",
+      "link": "https://www.novinky.cz/clanek/pocasi-evropu-zasahne-novorocni-boure-eric-40616225",
+      "headline": "",
+      "source_title": "Evropu zasáhne novoroční bouře Eric",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-31",
+      "link": "https://www.irozhlas.cz/zpravy-domov/od-patku-hrozi-na-sumave-v-jesenikach-beskydech-a-brdech-silny-vitr-napadnout-ma_2612311309_bva",
+      "headline": "",
+      "source_title": "Od pátku hrozí na Šumavě, v Jeseníkách, Beskydech a Brdech silný vítr. Napadnout má 30 centimetrů sněhu",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2026-12-31",
+      "link": "https://t.me/the_cesko/37819",
+      "headline": "",
+      "source_title": "⚠️ В Чехии объявлено предупреждение об очень сильном ветре, снегопадах и снежных заносах.",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-26 14:30",
     "2026-12-26 15:30",
     "2026-12-26 16:30",
     "2026-12-26 17:30",
@@ -2780,6 +2815,7 @@
     "2026-12-31 09:30",
     "2026-12-31 11:00",
     "2026-12-31 12:00",
-    "2026-12-31 13:30"
+    "2026-12-31 13:30",
+    "2026-12-31 14:30"
   ]
 }
