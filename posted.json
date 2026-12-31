@@ -2691,10 +2691,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-31",
+      "link": "https://www.nasepraha.cz/z-auta-v-dejvicich-zmizela-vzacna-bible-kupujici-byla-policistka/",
+      "headline": "Поліцейська у Празі під виглядом покупця повернула вкрадену рідкісну біблію",
+      "source_title": "Z auta v Dejvicích zmizela vzácná bible. Kupující byla policistka - NašePraha",
+      "politics": false,
+      "incident": true,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-26 11:00",
     "2026-12-26 12:00",
     "2026-12-26 13:30",
     "2026-12-26 14:30",
@@ -2753,6 +2761,7 @@
     "2026-12-30 19:00",
     "2026-12-30 21:00",
     "2026-12-31 08:30",
-    "2026-12-31 09:30"
+    "2026-12-31 09:30",
+    "2026-12-31 11:00"
   ]
 }
