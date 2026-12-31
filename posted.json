@@ -2664,10 +2664,27 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-31",
+      "link": "https://www.novinky.cz/clanek/domaci-prehledne-mesta-se-vzdavaji-silvestrovskych-ohnostroju-kde-budou-40615757",
+      "headline": "Міста Чехії відмовляються від феєрверків: що чекає на Прагу",
+      "source_title": "PŘEHLEDNĚ: Města se vzdávají silvestrovských ohňostrojů. Kde budou?",
+      "politics": false,
+      "incident": false,
+      "hot": "тренд Google у Чехії: «silvester»"
+    },
+    {
+      "date": "2026-12-31",
+      "link": "https://www.irozhlas.cz/zpravy-domov/prehled-silvestrovskych-oslav-nad-pyrotechnikou-stale-casteji-vitezi-ohled-k_2612310505_mkm",
+      "headline": "",
+      "source_title": "Přehled silvestrovských oslav. Nad pyrotechnikou stále častěji vítězí ohled k přírodě a zvířatům",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-26 08:30",
     "2026-12-26 09:30",
     "2026-12-26 11:00",
     "2026-12-26 12:00",
@@ -2726,6 +2743,7 @@
     "2026-12-30 16:30",
     "2026-12-30 17:30",
     "2026-12-30 19:00",
-    "2026-12-30 21:00"
+    "2026-12-30 21:00",
+    "2026-12-31 08:30"
   ]
 }
