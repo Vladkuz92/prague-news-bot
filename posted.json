@@ -2763,10 +2763,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-31",
+      "link": "https://www.blesk.cz/clanek/regiony-praha/855874/krvavy-silvestr-v-nuslich-opila-zena-bodla-muze-nadychala-3-5-promile.html",
+      "headline": "Напад з ножем у празькому районі Nusle. Поліція затримала нападницю",
+      "source_title": "Krvavý Silvestr v Nuslích: Opilá žena bodla muže do nohy! Nadýchala 3,5 promile",
+      "politics": false,
+      "incident": true,
+      "hot": "тренд Google у Чехії: «pobodání» 500+"
     }
   ],
   "slots": [
-    "2026-12-26 16:30",
     "2026-12-26 17:30",
     "2026-12-26 19:00",
     "2026-12-26 20:00",
@@ -2825,6 +2833,7 @@
     "2026-12-31 12:00",
     "2026-12-31 13:30",
     "2026-12-31 14:30",
-    "2026-12-31 15:30"
+    "2026-12-31 15:30",
+    "2026-12-31 16:30"
   ]
 }
