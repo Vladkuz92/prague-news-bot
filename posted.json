@@ -2799,10 +2799,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2026-12-31",
+      "link": "https://www.novinky.cz/clanek/domaci-auto-vyletelo-z-d4-a-po-ctyriceti-metrech-dopadlo-na-parkoviste-40616306",
+      "headline": "Аварія на трасі D4 під Прагою: авто пролетіло 40 метрів до парковки",
+      "source_title": "Auto vyletělo z D4 a po čtyřiceti metrech dopadlo na parkoviště",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-26 21:00",
     "2026-12-27 08:30",
     "2026-12-27 09:06 manual",
     "2026-12-27 09:30",
@@ -2861,6 +2869,7 @@
     "2026-12-31 16:30",
     "2026-12-31 17:30",
     "2026-12-31 19:00",
-    "2026-12-31 20:00"
+    "2026-12-31 20:00",
+    "2026-12-31 21:00"
   ]
 }
