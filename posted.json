@@ -2700,10 +2700,18 @@
       "politics": false,
       "incident": true,
       "hot": null
+    },
+    {
+      "date": "2026-12-31",
+      "link": "https://www.novinky.cz/clanek/ekonomika-od-ledna-vice-dat-v-zahranici-polepsi-si-hlavne-lide-s-neomezenymi-tarify-40616243",
+      "headline": "Чеські оператори збільшують обсяг даних у роумінгу. Вигода для безлімітних тарифів",
+      "source_title": "Od ledna více dat v zahraničí. Polepší si hlavně lidé s neomezenými tarify",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-26 12:00",
     "2026-12-26 13:30",
     "2026-12-26 14:30",
     "2026-12-26 15:30",
@@ -2762,6 +2770,7 @@
     "2026-12-30 21:00",
     "2026-12-31 08:30",
     "2026-12-31 09:30",
-    "2026-12-31 11:00"
+    "2026-12-31 11:00",
+    "2026-12-31 12:00"
   ]
 }
