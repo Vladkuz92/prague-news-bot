@@ -2817,10 +2817,18 @@
       "politics": false,
       "incident": false,
       "hot": "тренд Google у Чехії: «důchodce» 500+"
+    },
+    {
+      "date": "2027-01-01",
+      "link": "https://zdopravy.cz/nejvetsi-tramvajova-rekonstrukce-ma-zhotovitele-vymena-koleji-na-zizkove-vyjde-na-679-milionu-potrva-rok-a-pul-314405/",
+      "headline": "Найбільший ремонт трамвайних колій на Žižkov: стали відомі терміни та вартість",
+      "source_title": "Největší tramvajová rekonstrukce má zhotovitele. Výměna kolejí na Žižkově vyjde na 679 milionů, potrvá rok a půl - Zdopravy.cz",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-27 09:06 manual",
     "2026-12-27 09:30",
     "2026-12-27 11:00",
     "2026-12-27 12:00",
@@ -2879,6 +2887,7 @@
     "2026-12-31 19:00",
     "2026-12-31 20:00",
     "2026-12-31 21:00",
-    "2027-01-01 08:30"
+    "2027-01-01 08:30",
+    "2027-01-01 09:30"
   ]
 }
