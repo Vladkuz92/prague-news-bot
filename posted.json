@@ -2835,10 +2835,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2027-01-01",
+      "link": "https://www.ahaonline.cz/clanek/zhave-drby/240486/smrtelna-nehoda-v-praze-muzi-se-stala-osudna-pyrotechnika.html",
+      "headline": "Смертельний інцидент з піротехнікою в празькому парку Riegrovy sady",
+      "source_title": "Smrtelná nehoda v Praze: Muži se stala osudná pyrotechnika - Ahaonline.cz",
+      "politics": false,
+      "incident": true,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-27 11:00",
     "2026-12-27 12:00",
     "2026-12-27 13:30",
     "2026-12-27 14:30",
@@ -2897,6 +2905,7 @@
     "2026-12-31 21:00",
     "2027-01-01 08:30",
     "2027-01-01 09:30",
-    "2027-01-01 11:00"
+    "2027-01-01 11:00",
+    "2027-01-01 12:00"
   ]
 }
