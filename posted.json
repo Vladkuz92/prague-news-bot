@@ -2808,10 +2808,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2027-01-01",
+      "link": "https://www.lidovky.cz/byznys/superdavka-na-bydleni-se-meni-normativy-rostou-az-o-15-procent-nikde-neklesaji.A261222_104838_ln_ekonomika_paza",
+      "headline": "Зміни в системі superdávka та нові нормативи виплат",
+      "source_title": "Další změna v superdávce. Kdo si polepší? Normativy se zvyšují, ale ne všude",
+      "politics": false,
+      "incident": false,
+      "hot": "тренд Google у Чехії: «důchodce» 500+"
     }
   ],
   "slots": [
-    "2026-12-27 08:30",
     "2026-12-27 09:06 manual",
     "2026-12-27 09:30",
     "2026-12-27 11:00",
@@ -2870,6 +2878,7 @@
     "2026-12-31 17:30",
     "2026-12-31 19:00",
     "2026-12-31 20:00",
-    "2026-12-31 21:00"
+    "2026-12-31 21:00",
+    "2027-01-01 08:30"
   ]
 }
