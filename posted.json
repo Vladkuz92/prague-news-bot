@@ -2844,10 +2844,27 @@
       "politics": false,
       "incident": true,
       "hot": null
+    },
+    {
+      "date": "2027-01-01",
+      "link": "https://www.novinky.cz/clanek/krimi-nehoda-peti-aut-v-praze-40616359",
+      "headline": "Рух у Bubenečský tunel повністю перекрито через масову ДТП з пожежею",
+      "source_title": "V Bubenečském tunelu se srazilo pět aut. Je plně uzavřen",
+      "politics": false,
+      "incident": true,
+      "hot": null
+    },
+    {
+      "date": "2027-01-01",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNVC1Rc1hQWVRLMVNZdE1oclkzdDlVa1ZYQkhkZkg5bEtOcGJYU0wzZ1VCM3p5WkZrVnFIRVJtWjNrS3MyQlFkR2o3TTkwb0hCenF5UEhnekRCdms5M0J4SEhlSHoxUzZYMGdtOUpTM3RrLTRqQ3ZSUnE1R0RLZTJGUThiWl9LTF92V2Jnenh3RXA5cFRicjJDTURn?oc=5",
+      "headline": "",
+      "source_title": "V Bubenečském tunelu se srazilo pět aut. Pak vypukl požár - Blesk.cz",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-27 12:00",
     "2026-12-27 13:30",
     "2026-12-27 14:30",
     "2026-12-27 15:30",
@@ -2906,6 +2923,7 @@
     "2027-01-01 08:30",
     "2027-01-01 09:30",
     "2027-01-01 11:00",
-    "2027-01-01 12:00"
+    "2027-01-01 12:00",
+    "2027-01-01 13:30"
   ]
 }
