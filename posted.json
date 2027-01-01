@@ -2871,10 +2871,18 @@
       "politics": false,
       "incident": true,
       "hot": "популярне в Telegram: 1770 переглядів"
+    },
+    {
+      "date": "2027-01-01",
+      "link": "https://www.novinky.cz/clanek/krimi-nalez-ohoreleho-tela-v-prazskych-holesovicich-pripadem-se-zabyva-policie-40616372",
+      "headline": "У празьких Holešovicích знайшли обгоріле тіло жінки. Поліція розпочала розслідування",
+      "source_title": "Nález ohořelého těla v pražských Holešovicích. Případem se zabývá policie",
+      "politics": false,
+      "incident": true,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-27 14:30",
     "2026-12-27 15:30",
     "2026-12-27 16:30",
     "2026-12-27 17:30",
@@ -2933,6 +2941,7 @@
     "2027-01-01 11:00",
     "2027-01-01 12:00",
     "2027-01-01 13:30",
-    "2027-01-01 14:30"
+    "2027-01-01 14:30",
+    "2027-01-01 15:30"
   ]
 }
