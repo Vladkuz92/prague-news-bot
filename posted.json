@@ -2919,10 +2919,18 @@
       "link": "https://allevents.in/prague/předpremiéra-lajna-konečně-film/200031378102616",
       "headline": "",
       "source_title": "Předpremiéra | Lajna - konečně film!"
+    },
+    {
+      "date": "2027-01-01",
+      "link": "https://www.railway.supply/uk/leo-express-skasovuie-poizdy-praha-bratyslava-do-kvitnia/",
+      "headline": "Leo Express скасовує поїзди з Праги до Словаччини. Як повернути кошти",
+      "source_title": "Leo Express скасовує поїзди Прага – Братислава до квітня - Railway Supply",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-27 17:30",
     "2026-12-27 19:00",
     "2026-12-27 20:00",
     "2026-12-27 21:00",
@@ -2981,6 +2989,7 @@
     "2027-01-01 14:30",
     "2027-01-01 15:30",
     "2027-01-01 16:30",
-    "2027-01-01 17:00"
+    "2027-01-01 17:00",
+    "2027-01-01 17:30"
   ]
 }
