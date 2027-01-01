@@ -2826,10 +2826,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2027-01-01",
+      "link": "https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-dopravni-stavba-na-kterou-lide-cekaji-dekady-jak-postupuje-prazsky-okruh-323451",
+      "headline": "Будівництво Празької кільцевої дороги та терміни відкриття нових ділянок",
+      "source_title": "Dopravní stavba, na kterou lidé čekají dekády. Jak postupuje Pražský okruh",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-27 09:30",
     "2026-12-27 11:00",
     "2026-12-27 12:00",
     "2026-12-27 13:30",
@@ -2888,6 +2896,7 @@
     "2026-12-31 20:00",
     "2026-12-31 21:00",
     "2027-01-01 08:30",
-    "2027-01-01 09:30"
+    "2027-01-01 09:30",
+    "2027-01-01 11:00"
   ]
 }
