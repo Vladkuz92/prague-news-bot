@@ -2889,10 +2889,39 @@
       "politics": false,
       "incident": false,
       "hot": "тренд Google у Чехії: «novorozenec»"
+    },
+    {
+      "date": "2027-01-01",
+      "link": "https://allevents.in/prague/novoroční-koncert-rozhlasových-symfoniků/200031413371550",
+      "headline": "",
+      "source_title": "Novoroční koncert rozhlasových symfoniků"
+    },
+    {
+      "date": "2027-01-01",
+      "link": "https://www.kudyznudy.cz/akce/show-s-kapalnym-dusikem-na-stefanikove-hvezdar-4",
+      "headline": "",
+      "source_title": "Na výlet do vesmíru"
+    },
+    {
+      "date": "2027-01-01",
+      "link": "https://www.kudyznudy.cz/akce/lov-na-starem-meste-rodinna-hra-v-ulicich-pr-7",
+      "headline": "",
+      "source_title": "Dobrodružná týmová hra v podvečerních ulicích Prahy"
+    },
+    {
+      "date": "2027-01-01",
+      "link": "https://allevents.in/prague/yogapets-jóga-se-štěňátky-koťátky/200031404866328",
+      "headline": "",
+      "source_title": "YOGAPETS Jóga se štěňátky / koťátky"
+    },
+    {
+      "date": "2027-01-01",
+      "link": "https://allevents.in/prague/předpremiéra-lajna-konečně-film/200031378102616",
+      "headline": "",
+      "source_title": "Předpremiéra | Lajna - konečně film!"
     }
   ],
   "slots": [
-    "2026-12-27 16:30",
     "2026-12-27 17:30",
     "2026-12-27 19:00",
     "2026-12-27 20:00",
@@ -2951,6 +2980,7 @@
     "2027-01-01 13:30",
     "2027-01-01 14:30",
     "2027-01-01 15:30",
-    "2027-01-01 16:30"
+    "2027-01-01 16:30",
+    "2027-01-01 17:00"
   ]
 }
