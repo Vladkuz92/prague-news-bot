@@ -1,24 +1,6 @@
 {
   "posted": [
     {
-      "date": "2026-12-08",
-      "link": "https://proukrainu.blesk.cz/u-chehiyi-mozhut-zmenshyty-gumanitarnu-dopomogu-simyam-yakshho-htos-iz-doroslyh-ne-praczyuye/",
-      "headline": "Зміни до Lex Ukrajina: у Чехії можуть посилити вимоги до гуманітарної допомоги",
-      "source_title": "У Чехії можуть зменшити гуманітарну допомогу сім’ям, якщо хтось із дорослих не працює – Lex Ukrajina. - ProUkrainu"
-    },
-    {
-      "date": "2026-12-09",
-      "link": "https://www.novinky.cz/clanek/ekonomika-v-nedeli-se-zmeni-jizdni-rady-ceske-drahy-zdrazi-ale-dopredu-jde-nakoupit-levneji-40612471",
-      "headline": "З неділі змінюється розклад поїздів та зростають ціни на квитки České dráhy",
-      "source_title": "V neděli se změní jízdní řády. České dráhy zdraží, ale dopředu jde nakoupit levněji"
-    },
-    {
-      "date": "2026-12-09",
-      "link": "https://www.irozhlas.cz/zivotni-styl/cestovani/zmeny-na-plzenskych-zeleznicich-linku-praha-mnichov-obslouzi-leo-express-plzen_2612090700_dci",
-      "headline": "",
-      "source_title": "Změny na plzeňských železnicích. Linku Praha-Mnichov obslouží Leo Express, Plzeň-Domažlice Arriva"
-    },
-    {
       "date": "2026-12-09",
       "link": "https://proukrainu.blesk.cz/dpp-dpc-chy-trudovyj-dogovir-yak-ukrayinczyam-ne-pomylytysya-z-oformlennyam-roboty-v-chehiyi/",
       "headline": "DPP, DPČ та трудовий договір: правила працевлаштування українців у Чехії",
@@ -3090,10 +3072,36 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://www.idnes.cz/kultura/divadlo/daniel-hulka-konci-v-muzikalu-monte-cristo-producentovi-s-nim-dosla-trpelivost.A270102_194255_divadlo_nh",
+      "headline": "Daniel Hůlka залишає мюзикл Monte Cristo через рішення продюсера",
+      "source_title": "Daniel Hůlka končí v muzikálu Monte Cristo, producentovi s ním došla trpělivost",
+      "politics": false,
+      "incident": false,
+      "hot": "тренд Google у Чехії: «daniel hulka» 1000+"
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://www.centrum.cz/clanek/daniel-hulka-sokujici-konec-v-muzikalu-monte-cristo-okamzity-vyhazov-376109",
+      "headline": "",
+      "source_title": "Daniel Hůlka: Šokující konec v muzikálu Monte Cristo, okamžitý vyhazov!",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQX1BJRmdSQWZsOWJuUWd3U2lsWXdhb2JGM1Y1X3NOZkRDc2hpaXVuNzNCTml6R2pib0FwM0h3TkpuRmtQQWM3ckxwSndUN0FWWHdGdW5zblRwdkV6MHl1eXpHNERub2JRT2RiQktiRFJ4Y04tTExVLVl2ZWJMQTh3ZW5qbkc3LWk3ZVljZzBBUmFNOWI4WXU4NWNaRW5Pa21oeUVDdFZJVmRMNzRMSzVqa3F4bEdyZ2lpWmVzXzlYYmhLNFdoTzFadFpLRkx5cGNYOXQzZ0tTUXg?oc=5",
+      "headline": "",
+      "source_title": "Daniel Hůlka končí v muzikálu Monte Cristo, producentovi s ním došla trpělivost - iDNES.cz",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-28 20:00",
     "2026-12-28 21:00",
     "2026-12-29 08:30",
     "2026-12-29 09:30",
@@ -3152,6 +3160,7 @@
     "2027-01-02 15:30",
     "2027-01-02 16:30",
     "2027-01-02 17:30",
-    "2027-01-02 19:00"
+    "2027-01-02 19:00",
+    "2027-01-02 20:00"
   ]
 }
