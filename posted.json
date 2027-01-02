@@ -2,12 +2,6 @@
   "posted": [
     {
       "date": "2026-12-07",
-      "link": "https://www.vinegret.cz/727675/bezkoshtovnii-pidgotovchii-kurs-dlia-ukrainskoi-molodi-v-prazi",
-      "headline": "Безкоштовна підготовча програма «0 Рік» для української молоді в Празі",
-      "source_title": "Безкоштовний підготовчий курс для української молоді в Празі - Vinegret.cz"
-    },
-    {
-      "date": "2026-12-07",
       "link": "https://www.novinykraje.cz/praha/2026/12/07/z-nakladniho-auta-spadla-na-jizni-spojku-garaz-nehoda-zpusobila-kolony/",
       "headline": "Хтось загубив цілий гараж просто на дорозі 🚛",
       "source_title": "Z nákladního auta spadla na Jižní spojku garáž. Nehoda způsobila kolony - Noviny kraje"
@@ -3072,10 +3066,18 @@
       "politics": false,
       "incident": true,
       "hot": null
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://www.novinky.cz/clanek/krimi-opily-cizinec-ponicil-pamatku-unesco-v-olomouci-lup-mu-vytrhla-kolemjdouci-40616457",
+      "headline": "Іноземець пошкодив пам'ятку ЮНЕСКО в Чехії та може потрапити до в'язниці",
+      "source_title": "Opilý cizinec poničil památku UNESCO v Olomouci, lup mu vytrhla kolemjdoucí",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-28 14:30",
     "2026-12-28 15:30",
     "2026-12-28 16:30",
     "2026-12-28 17:30",
@@ -3134,6 +3136,7 @@
     "2027-01-02 09:30",
     "2027-01-02 11:00",
     "2027-01-02 12:00",
-    "2027-01-02 13:30"
+    "2027-01-02 13:30",
+    "2027-01-02 14:30"
   ]
 }
