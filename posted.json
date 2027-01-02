@@ -2991,10 +2991,72 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-silny-vitr-pripravil-o-elektrinu-80-tisic-domacnosti-problemy-trvaji-dal-324059",
+      "headline": "Сильний вітер знеструмив тисячі осель та заблокував потяги до Праги",
+      "source_title": "Silný vítr připravil o elektřinu 100 tisíc domácností. Problémy trvají dál",
+      "politics": false,
+      "incident": true,
+      "hot": null
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOclFqUUJzWHRXSEVQXzdib2JHTlhBb0JRMldFeW1rdWJRRTVIYnotN05Da0U1WFRFM3RLclVZMFZLSHIwYUlWNkxSSVZHR0ViRURRZzlFeURsOUxBY2lDa0ZVS3hqcEw4WVpTTG5jWnRPYWxoeXZPWWNuZXVCX0FlRU56WUtHVHV2SHdxbkxNMG1IOVhTZGFkenMzaGhQN1EwVG5MZ0s3a1RVZU01bThVNnlB?oc=5",
+      "headline": "",
+      "source_title": "Vichřice Eric: výpadky elektřiny a komplikace na železnici - Around Prague",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNUktHNmlKZDQzN1VLQ2VNajA4bC1LV1QyZ1pEWFlaLXNJUFlEQW9jbXMzUGpVMEtTRnhtTG9RR0lBT3RCU2N1dWF1TTd4UllFcE1BQnZ5Wm5wU1ZSQzQwVjRqS0VrcG12OWJFMDZkOEgzWTlUNndvOURRY0RwcFo0SWlaSTl6YnRCeDRIN0Vtb2M4ZlhEZ0JIV2Y5cw?oc=5",
+      "headline": "",
+      "source_title": "Na Česko udeřila bouře Eric… Hasiči evidují zvýšené počty výjezdů - JV Press",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://www.irozhlas.cz/zpravy-domov/silny-vitr-v-cesku-pripravil-o-elektrinu-az-80-tisic-odbernych-mist-energetici_2701020905_tkp",
+      "headline": "",
+      "source_title": "Silný vítr v Česku připravil o elektřinu přes 100 tisíc odběrných míst. Energetici je postupně obnovují",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://www.irozhlas.cz/zpravy-domov/vlakovou-dopravu-v-noci-zkomplikoval-silny-vitr-na-34-mistech-byl-omezen-provoz_2701020844_lbl",
+      "headline": "",
+      "source_title": "Železniční dopravu v noci zkomplikoval silný vítr. Na 34 místech byl omezen provoz",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://www.novinky.cz/clanek/domaci-zpravy-zlinsky-kraj-silny-vitr-uraduje-problemy-jsou-v-doprave-i-v-dodavkach-proudu-40616403",
+      "headline": "",
+      "source_title": "Silný vítr úřaduje. Problémy jsou v dopravě i v dodávkách proudu",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://www.irozhlas.cz/zpravy-domov/ceskem-prechazi-silny-vistr-moravskoslezsti-hasici-v-noci-zasahovali-u-395_2701020720_lbl",
+      "headline": "",
+      "source_title": "Českem přechází silný vítr. Hasiči v noci zasahovali u více než 1700 událostí",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-28 11:00",
     "2026-12-28 12:00",
     "2026-12-28 13:30",
     "2026-12-28 14:30",
@@ -3053,6 +3115,7 @@
     "2027-01-01 20:00",
     "2027-01-01 21:00",
     "2027-01-02 08:30",
-    "2027-01-02 09:30"
+    "2027-01-02 09:30",
+    "2027-01-02 11:00"
   ]
 }
