@@ -2973,10 +2973,27 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://www.seznamzpravy.cz/clanek/radce-minimalni-mzda-2027-cista-hruba-323945",
+      "headline": "У Чехії зростає мінімальна зарплата. Зміняться податки та виплати",
+      "source_title": "Minimální mzda se zvyšuje. Ovlivní některé dávky i daňové a pojistné limity",
+      "politics": false,
+      "incident": false,
+      "hot": null
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://www.seznamzpravy.cz/clanek/ekonomika-finance-osobni-dane-2027-zmeny-slevy-limity-323214",
+      "headline": "",
+      "source_title": "Návrat slev a nové limity. Jak se mění daně v roce 2027",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-28 09:30",
     "2026-12-28 11:00",
     "2026-12-28 12:00",
     "2026-12-28 13:30",
@@ -3035,6 +3052,7 @@
     "2027-01-01 19:00",
     "2027-01-01 20:00",
     "2027-01-01 21:00",
-    "2027-01-02 08:30"
+    "2027-01-02 08:30",
+    "2027-01-02 09:30"
   ]
 }
