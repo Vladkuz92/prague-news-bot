@@ -2,12 +2,6 @@
   "posted": [
     {
       "date": "2026-12-08",
-      "link": "https://www.novinky.cz/clanek/krimi-policejni-sluzebnu-zablokoval-michac-sekl-se-pod-podjezdem-na-praze-8-40612674",
-      "headline": "Коли бетонозмішувач вирішив завітати до поліції 🚛",
-      "source_title": "Policejní služebnu zablokoval míchač, sekl se pod podjezdem na Praze 8"
-    },
-    {
-      "date": "2026-12-08",
       "link": "https://proukrainu.blesk.cz/u-chehiyi-mozhut-zmenshyty-gumanitarnu-dopomogu-simyam-yakshho-htos-iz-doroslyh-ne-praczyuye/",
       "headline": "Зміни до Lex Ukrajina: у Чехії можуть посилити вимоги до гуманітарної допомоги",
       "source_title": "У Чехії можуть зменшити гуманітарну допомогу сім’ям, якщо хтось із дорослих не працює – Lex Ukrajina. - ProUkrainu"
@@ -3087,10 +3081,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-lepsi-lecba-ale-take-zavirani-v-nemocnicich-co-ceka-v-novem-roce-pacienty-323778",
+      "headline": "Без паперових направлень, але із закриттям пологових: зміни в медицині Чехії",
+      "source_title": "Lepší léčba, ale také zavírání v nemocnicích. Co čeká v novém roce pacienty",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-28 19:00",
     "2026-12-28 20:00",
     "2026-12-28 21:00",
     "2026-12-29 08:30",
@@ -3149,6 +3151,7 @@
     "2027-01-02 14:30",
     "2027-01-02 15:30",
     "2027-01-02 16:30",
-    "2027-01-02 17:30"
+    "2027-01-02 17:30",
+    "2027-01-02 19:00"
   ]
 }
