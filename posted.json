@@ -2,12 +2,6 @@
   "posted": [
     {
       "date": "2026-12-07",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPQlNocnNOR1E1cjMtZEd4NFQ4Z1Q5bFdtVUl5UkN5S1Z2YjZERlEyNjdndHk3bHBaVEg5V2tWTVgwRXJRazhaTDBVWWpVdFlrdFpXbGkwZ1FmeW5McjZTdy1mUXpFWDFoZGVpd0l6RHNxVmkyelVjdkRKamdPV1pyNEZuOTRKY2JzdGJsVF9seWdhbWR5V2szMWJRQVJ6T0MyX01CV1Y0TXRtcW1CN0paYnBId1JaMkk?oc=5",
-      "headline": "",
-      "source_title": "Гараж упав з вантажівки на Південній магістралі в Празі - Around Prague"
-    },
-    {
-      "date": "2026-12-07",
       "link": "https://proukrainu.blesk.cz/u-chehiyi-mozhut-zmenshyty-gumanitarnu-dopomogu-simyam-yakshho-htos-iz-doroslyh-ne-praczyuye/",
       "headline": "Палата депутатів Чехії підтримала зміни до Lex Ukrajina щодо допомоги",
       "source_title": "У Чехії можуть зменшити гуманітарну допомогу сім’ям, якщо хтось із дорослих не працює – розбираємо новий Lex Ukrajina"
@@ -3078,10 +3072,18 @@
       "politics": false,
       "incident": false,
       "hot": null
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://t.me/czech_info/27047",
+      "headline": "МВС Чехії відновлює прийом на біометрію та видачу ВНЖ. Що варто зробити",
+      "source_title": "МВД Чехии возобновляет приём для сдачи биометрии и выдачи ВНЖ",
+      "politics": false,
+      "incident": false,
+      "hot": null
     }
   ],
   "slots": [
-    "2026-12-28 16:30",
     "2026-12-28 17:30",
     "2026-12-28 19:00",
     "2026-12-28 20:00",
@@ -3140,6 +3142,7 @@
     "2027-01-02 12:00",
     "2027-01-02 13:30",
     "2027-01-02 14:30",
-    "2027-01-02 15:30"
+    "2027-01-02 15:30",
+    "2027-01-02 16:30"
   ]
 }
